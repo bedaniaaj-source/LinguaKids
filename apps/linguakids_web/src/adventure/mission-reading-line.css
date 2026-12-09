@@ -1,0 +1,86 @@
+.mission-reading-line {
+  display: grid;
+  gap: 5px;
+}
+
+.mission-reading-label { color: #465d62; font-size: .86rem; font-weight: 700; }
+.mission-reading-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+
+.mission-reading-line .mission-reading-sentence {
+  min-block-size: 50px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 2px solid #b5d0ce;
+  border-radius: 12px;
+  background: #fffefa;
+  color: #183f43;
+  font-size: clamp(1.13rem, 2.3vw, 1.9rem);
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mission-reading-sentence mark {
+  padding-inline: .08em;
+  border-radius: .16em;
+  background: #fcd5d1;
+  color: #941b22;
+  text-decoration: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .14em;
+}
+
+.mission-reading-status:empty { padding: 0; }
+
+.mission-reading-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  font-size: .89rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.mission-reading-status[data-state="complete"] { background: #dff5e8; color: #155839; }
+.mission-reading-status[data-state="retry"] { background: #fbe7e1; color: #852820; }
+.mission-reading-status[data-state="unclear"] { background: #f9ebc9; color: #644919; }
+.mission-reading-status-icon { flex: 0 0 auto; font-size: 1em; font-weight: 900; }
+
+@media (max-width: 360px) {
+  .mission-reading-line .mission-reading-sentence { font-size: 1.06rem; }
+}
+
+.mission-reading-sentence [data-following="true"] {
+  border-radius: .18em;
+  background: #dceefc;
+  color: #164974;
+  box-shadow: 0 .12em #56a0c4;
+}
+
+.mission-practice-word {
+  min-block-size: 44px;
+  padding: 0 .08em;
+  border: 0;
+  border-radius: .18em;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: inherit;
+  cursor: pointer;
+}
+
+.mission-practice-word:hover { background: #f8bdb7; }
+.mission-practice-word:focus-visible { outline: 3px solid #0a6271; outline-offset: 2px; }
+.mission-practice-hint { color: #425b52; font-weight: 700; }
+
+.mission-echo-clue {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #e4f4ed;
+  color: #254a3e;
+  font-weight: 700;
+}

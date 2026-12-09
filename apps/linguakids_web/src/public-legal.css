@@ -1,0 +1,25 @@
+.public-legal {
+  width: min(100% - 2rem, 46rem);
+  margin: clamp(1rem, 4vw, 3rem) auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: #fffdf9;
+  border: 1px solid #d2e4db;
+  border-radius: 1.25rem;
+  color: #173c35;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.public-legal h1 { font-size: clamp(1.75rem, 4vw, 2.65rem); margin: .75rem 0; }
+.public-legal h2 { font-size: 1.2rem; margin: 1.25rem 0 .25rem; }
+.public-legal p { margin: 0; }
+.public-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem 1.2rem;
+  margin-top: .65rem;
+  font-size: .9rem;
+}
+.public-legal a, .public-legal-links a { color: #115c52; text-decoration: underline; text-underline-offset: .2em; }
+.public-legal-links a { display: inline-flex; align-items: center; min-height: 44px; }

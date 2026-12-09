@@ -1,0 +1,31 @@
+.app-release-update {
+  position: fixed;
+  z-index: 40;
+  inset-inline-end: 12px;
+  inset-block-end: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  max-inline-size: calc(100vw - 24px);
+  padding: 8px 10px 8px 14px;
+  border: 1px solid #afd4c6;
+  border-radius: 12px;
+  background: #f4fcf8;
+  color: #14483e;
+  box-shadow: 0 4px 20px #173c3426;
+  font-size: .875rem;
+}
+.app-release-update button {
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #115e59;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+body:has(dialog[open], .swal2-container) .app-release-update { display: none; }

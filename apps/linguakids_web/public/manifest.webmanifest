@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "LinguaKids \u2014 Learn together, grow together",
+  "short_name": "LinguaKids",
+  "description": "English and Filipino learning for Grades 1\u20136. Save the learning library once to use it offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#115e59",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/linguakids-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/linguakids-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/linguakids-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

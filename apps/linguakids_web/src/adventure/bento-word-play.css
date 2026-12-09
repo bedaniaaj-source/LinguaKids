@@ -1,0 +1,226 @@
+.bento-word-play {
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.bento-word-panel {
+  padding: 13px;
+  border: 2px solid #be8e4d;
+  border-radius: 15px;
+  background: linear-gradient(150deg, #69492f, #3b271f);
+  box-shadow: inset 0 0 0 1px #ffe1a748, 0 4px 0 #2b1c18;
+  color: #fff4d8;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.bento-word-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bento-word-heading > span { font-size: 1.15rem; }
+:root:root .bento-word-heading h3 { margin: 0; color: #ffdfa0; font-size: 1.25rem; line-height: 1.22; }
+.bento-word-directions, .bento-word-clue, .bento-letter-feedback { margin: 6px 0 0; line-height: 1.45; }
+.bento-word-directions { color: #ffedc8; font-size: .94rem; }
+.bento-word-clue strong { color: #ffe29e; }
+:root:root .bento-word-panel .bento-word-clue { color: #fff1d6; }
+
+.bento-word-list {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bento-word-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  padding: 5px 7px;
+  border: 1px solid #9e753e;
+  border-radius: 9px;
+  background: #2d1b16;
+}
+
+.bento-word-pair { display: grid; gap: 0; min-width: 0; }
+.bento-word-pair strong { font-size: 1.06rem; line-height: 1.25; }
+.bento-word-pair span { color: #ffe8b5; font-size: .95rem; line-height: 1.3; }
+.bento-word-audio, .bento-letter-line, .bento-letter-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.bento-letter-line, .bento-letter-actions { margin-top: 9px; }
+
+.bento-word-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 3px 6px;
+  border: 1px solid #dcad60;
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: #ffe7ac;
+  color: #3f2414;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bento-word-panel button:focus-visible { outline: 3px solid #ffce67; outline-offset: 2px; }
+.bento-word-panel button:hover:not(:disabled,[aria-disabled="true"]) { background: #fff4d7; }
+.bento-word-panel button:disabled,
+.bento-word-panel button[aria-disabled="true"] {
+  border-color: #bd9768;
+  background: #765b43;
+  color: #fff2d5;
+  cursor: default;
+}
+
+.bento-word-panel .bento-word-listen { font-size: .8rem; }
+.bento-word-listen svg { width: 14px; height: 14px; }
+.bento-word-listen .listen-spinner { width: 12px; height: 12px; }
+.bento-letter-panel { --bento-tile-size: clamp(3.25rem, 12vw, 3.65rem); }
+:root:root .bento-letter-panel .bento-word-heading h3 { font-size: 1.5rem; }
+.bento-letter-panel .bento-word-directions { font-size: 1rem; }
+
+.bento-word-clue {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid #ac7e46;
+  border-radius: 9px;
+  background: #2d1b16;
+  font-size: 1rem;
+}
+
+.bento-word-clue strong { font-size: 1.55rem; line-height: 1.2; }
+:root:root .bento-letter-panel .bento-letter-caption { margin: 12px 0 5px; color: #ffedc8; font-size: 1rem; font-weight: 800; }
+.bento-letter-line { gap: 7px; margin-top: 0; }
+.bento-letter-panel .bento-letter-line button,
+.bento-letter-answer > span {
+  inline-size: min(var(--bento-tile-size), 100%);
+  min-inline-size: min(var(--bento-tile-size), 100%);
+  block-size: var(--bento-tile-size);
+}
+
+.bento-letter-panel .bento-letter-line button {
+  border-color: #c48334;
+  border-bottom-width: 5px;
+  background: linear-gradient(#fff2bf, #ffcd72);
+  box-shadow: inset 0 1px 0 #fff8db, 0 2px 3px #2b1915aa;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.bento-letter-panel .bento-letter-line button[aria-disabled="true"] {
+  border-color: #997144;
+  background: #4e382a;
+  box-shadow: none;
+  color: #e1caaa;
+}
+
+.bento-letter-answer > span {
+  box-sizing: border-box;
+  border: 1px dashed #d3a96d;
+  background: #2d1b16;
+  border-radius: 8px;
+}
+
+.bento-letter-panel .bento-letter-answer button[aria-pressed="true"] {
+  outline: 3px solid #ffe7ac;
+  outline-offset: 2px;
+}
+
+.bento-letter-panel .bento-letter-reorder {
+  margin-block-start: 9px;
+  background: #4d3224;
+  color: #fff2d4;
+}
+
+.bento-letter-panel .bento-letter-reorder:hover { background: #65432d; }
+.bento-letter-actions[hidden] { display: none; }
+.bento-letter-actions button { min-block-size: 49px; padding-inline: 9px; font-size: 1rem; }
+.bento-letter-submit { align-items: stretch; gap: 7px; }
+
+.bento-letter-submit .bento-letter-check {
+  flex: 1 1 135px;
+  min-block-size: 52px;
+  border-bottom-width: 5px;
+  font-size: 1.1rem;
+}
+
+.bento-letter-submit .bento-letter-check:not(:disabled) {
+  background: linear-gradient(#ffe7a1, #ffc858);
+  color: #321d13;
+}
+
+.bento-letter-feedback:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 10px;
+  padding: 9px;
+  border: 2px solid #d3ab65;
+  border-radius: 10px;
+  background: #fff1d2;
+  color: #573517;
+  font-size: 1.03rem;
+  font-weight: 800;
+}
+
+.bento-letter-feedback:empty { margin: 0; }
+.bento-letter-feedback b {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 1.2rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.bento-letter-panel[data-result="correct"] .bento-letter-feedback {
+  border-color: #bdce86;
+  background: #eef8d3;
+  color: #233a1c;
+}
+
+.bento-letter-panel[data-result="correct"] .bento-letter-answer button {
+  border-color: #79a451;
+  background: #d8edae;
+  color: #263c1a;
+}
+
+.bento-word-success-check {
+  display: grid;
+  flex: 0 0 45px;
+  place-items: center;
+  min-block-size: 45px;
+  border: 2px solid #254f30;
+  border-radius: 50%;
+  background: #397442;
+  color: white;
+  box-shadow: inset 0 0 0 2px #c6e59a;
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) .bento-word-success-check {
+    animation: bento-letter-success-pop 340ms ease-out both;
+  }
+
+  :root:not([data-reduced-motion="true"]) .bento-letter-panel button:active:not(:disabled,[aria-disabled="true"]) {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes bento-letter-success-pop {
+  0% { transform: scale(.65); }
+  65% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}

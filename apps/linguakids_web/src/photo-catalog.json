@@ -1,0 +1,34 @@
+{
+  "products": [
+    {"name":"AlcoPlus","aliases":["alcoplus","alco plus","alc plus"],"kind":"alcohol","source":"https://www.sbrands.com.ph/product-type/alcoplus/"},
+    {"name":"Green Cross","aliases":["green cross","greencross"],"kind":"alcohol","require":["alcohol","ethanol","isopropyl","isopropanol"],"source":"https://greencross.com.ph/green-cross-alcohol-sanitizers/"},
+    {"name":"Casio ClassWiz","aliases":["classwiz","class wiz","casio fx"],"en":"scientific calculator","fil":"kalkulador na pang-agham","source":"https://edu.casio.com/intl/calculators/scientific/"},
+    {"name":"Crayola","aliases":["crayola"],"en":"art supplies","fil":"gamit sa pagguhit at pagkulay","source":"https://www.crayola.com/products"},
+    {"name":"FlexStick","aliases":["flexstick","flex stick"],"en":"writing pen","fil":"panulat","source":"https://flexoffice.ph/"},
+    {"name":"Pilot G2","aliases":["pilot g2","pilot g 2"],"en":"gel ink pen","fil":"bolpen na may gel na tinta","source":"https://www.pilotpen.us/About"},
+    {"name":"Epson EcoTank ink","aliases":["epson ecotank","epson 003","epson 001"],"require":["ink","magenta","cyan","black","yellow","tinta"],"en":"printer ink","fil":"tinta para sa printer","source":"https://www.epson.com.ph/genuineinks"},
+    {"name":"Periodic table","aliases":["periodic table of the elements","periodic table of elements","periodic table","talaan ng mga elemento","talahanayang peryodiko"],"en":"A chart that arranges elements by atomic number.","fil":"Talaan na nag-aayos ng mga elemento ayon sa bilang atomiko.","kind":"chart","source":"https://iupac.org/what-we-do/periodic-table-of-elements/"},
+    {"name":"Ink bottle","aliases":["bottle of ink","ink bottle","refill ink","ink refill","boteng tinta"],"en":"A small container that holds ink for writing or printing.","fil":"Maliit na lalagyan ng tinta para sa pagsulat o pag-imprenta."},
+    {"name":"Notebook","aliases":["notebook","composition notebook","kuwaderno"],"en":"A book of pages for writing.","fil":"Kuwadernong may mga pahina para sa pagsusulat."},
+    {"name":"World map","aliases":["world map","map of the world","mapa ng mundo"],"en":"A map that shows the continents and oceans.","fil":"Mapa na nagpapakita ng mga kontinente at karagatan."},
+    {"name":"Soft broom","aliases":["walis tambo","soft broom"],"en":"A broom made of soft, dry grass for sweeping floors.","fil":"Walis tambo na gawa sa malambot na tuyong damo para sa sahig."},
+    {"name":"Dustpan","aliases":["dustpan","daspan","dust pan"],"en":"A shallow pan for collecting dirt you sweep up.","fil":"Daspan na pansalok ng kalat na winalis."}
+  ],
+  "people": [
+    ["Isaac Newton",["sir isaac newton"],"A scientist who explained how gravity and motion work.","Siyentipikong nagpaliwanag kung paano gumagana ang grabidad at paggalaw.","https://newtonproject.ox.ac.uk/his-life-and-work-at-a-glance"],
+    ["Albert Einstein",[],"A physicist who studied light, space, and time.","Pisiko na nag-aral tungkol sa liwanag, kalawakan, at oras.","https://www.nobelprize.org/prizes/physics/1921/einstein/facts/"],
+    ["Marie Curie",["marie sklodowska curie","marie sklodowska-curie"],"A scientist who studied radioactivity and helped discover polonium and radium.","Siyentipikong nag-aral ng radyaktibidad at tumulong sa pagtuklas ng polonium at radium.","https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts/"],
+    ["Galileo Galilei",[],"An astronomer who used a telescope to observe the sky, including moons of Jupiter.","Astronomong gumamit ng teleskopyo para pagmasdan ang langit, kabilang ang mga buwan ng Jupiter.","https://www.wikidata.org/wiki/Q307"],
+    ["Fe del Mundo",["dr fe del mundo"],"A Filipino doctor and National Scientist who cared for children.","Pilipinong doktor at Pambansang Siyentipiko na nangalaga sa mga bata.","https://science.ph/articles/national-scientist-fe-del-mundo-grand-dame-of-philippine-pediatrics-and-medicine-99?category=education&s=&topic="],
+    ["Angel Alcala",["angel c alcala","angel chua alcala"],"A Filipino National Scientist who helped protect marine life and habitats.","Pambansang Siyentipiko na tumulong sa pangangalaga ng mga hayop at tirahan sa dagat.","https://www.science.ph/articles/national-scientist-angel-c-alcala-remembered-for-works-on-conservation-of-marine-protected-areas?category=agriculture&s=&topic="],
+    ["José Rizal",["jose protacio rizal"],"A Filipino writer and doctor who wrote Noli Me Tangere.","Pilipinong manunulat at doktor na sumulat ng Noli Me Tangere.","https://ncca.gov.ph/about-culture-and-arts/culture-profile/selection-and-proclamation-of-national-heroes-and-laws-honoring-filipino-historical-figures/"],
+    ["Juan Luna",["juan luna novicio"],"A Filipino painter known for Spoliarium.","Pilipinong pintor na kilala sa Spoliarium.","https://ncca.gov.ph/about-culture-and-arts/culture-profile/selection-and-proclamation-of-national-heroes-and-laws-honoring-filipino-historical-figures/"],
+    ["Fernando Amorsolo",["fernando c amorsolo"],"A Filipino painter and the Philippines’ first National Artist.","Pilipinong pintor at unang Pambansang Alagad ng Sining ng Pilipinas.","https://ncca.gov.ph/about-culture-and-arts/in-focus/manila-declares-may-30-as-fernando-amorsolo-day/"],
+    ["Lea Salonga",[],"A Filipino singer and actor who performs in musical theatre.","Pilipinong mang-aawit at aktor na gumaganap sa musikal na teatro.","https://leasalonga.com/"],
+    ["Cong TV",[],"A Filipino video creator who makes vlogs.","Pilipinong gumagawa ng mga vlog.","https://www.youtube.com/@CongTV"],
+    ["Abi Marquez",["abi márquez"],"A Filipino creator who shares cooking videos and recipes.","Pilipinong gumagawa ng mga video tungkol sa pagluluto at mga resipe.","https://www.abimarquez.com/"],
+    ["Ninong Ry",[],"A Filipino cooking video creator.","Pilipinong gumagawa ng mga video tungkol sa pagluluto.","https://ninongry.com/"],
+    ["Sonny Angara",["juan edgardo angara","juan edgardo sonny angara"],"A Philippine public official listed as Secretary of Education in the DepEd directory.","Opisyal ng Pilipinas na nakatala bilang Kalihim ng Edukasyon sa directory ng DepEd.","https://www.deped.gov.ph/about-deped/deped-executive-committee/"],
+    ["DepEd Secretary",["secretary of education","deped chairman","deped education secretary","kalihim ng edukasyon"],"The official who leads the Philippine Department of Education. See the DepEd directory for the current officeholder.","Opisyal na namumuno sa Kagawaran ng Edukasyon. Tingnan sa directory ng DepEd kung sino ang kasalukuyang kalihim.","https://www.deped.gov.ph/about-deped/deped-executive-committee/"]
+  ]
+}

@@ -1,0 +1,34 @@
+.meaning-detective {
+  margin: 10px 0 18px;
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid #9cccb7;
+  border-radius: 18px;
+  color: #253940;
+  background: #eef9f4;
+}
+.detective-heading {display: flex; align-items: start; gap: 12px;}
+.detective-heading > span {font-size: 1.5rem;}
+.detective-heading h3 {margin: 0 0 4px; font-size: 1.15rem;}
+.detective-heading p {margin: 0;}
+.meaning-detective details {margin-top: 12px;}
+.meaning-detective summary {cursor: pointer; font-weight: 700; min-height: 44px; padding: 10px 0;}
+.detective-clues {display: grid; gap: 8px;}
+.detective-clues button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #80a99c;
+  border-radius: 10px;
+  background: #fff;
+  color: #223941;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.detective-clues button[aria-pressed=true] {background: #fff0b5; border-color: #92702a; box-shadow: inset 0 0 0 1px #92702a;}
+.meaning-detective small {display: block; margin-top: 8px;}
+.detective-score {font-weight: 700;}
+.teacher-detective-results article {padding: 10px 0;}
+.teacher-detective-results ul {list-style: none; padding: 0;}
+.teacher-detective-results li {display: flex; justify-content: space-between; gap: 12px; padding-block: 4px;}

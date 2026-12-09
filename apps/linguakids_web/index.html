@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#115e59" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/linguakids-favicon-32.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/linguakids-apple-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="LinguaKids" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta
+      name="description"
+      content="Learn English and Filipino with interactive stories, translation practice, and learning missions for Grades 1–6."
+    />
+    <link rel="canonical" href="https://linguakids-production.up.railway.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://linguakids-production.up.railway.app/" />
+    <meta property="og:title" content="LinguaKids | English–Filipino Learning for Grades 1–6" />
+    <meta property="og:description" content="Learn English and Filipino with interactive stories, translation practice, and learning missions for Grades 1–6." />
+    <meta property="og:image" content="https://linguakids-production.up.railway.app/icons/linguakids-512.png" />
+    <meta property="og:image:alt" content="LinguaKids logo" />
+    <title>LinguaKids | English–Filipino Learning for Grades 1–6</title>
+    <link rel="stylesheet" href="/src/app-launch-intro.css" />
+  </head>
+  <body>
+    <div id="app-launch-intro" class="app-launch-intro" hidden inert aria-hidden="true">
+      <div class="app-launch-identity">
+        <img alt="" width="88" height="88" />
+        <strong>LinguaKids</strong>
+        <span><b lang="en">English</b><i></i><b lang="fil">Filipino</b></span>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const standalone = params.get('launch') === 'android' || matchMedia('(display-mode: standalone)').matches ||
+          navigator.standalone === true || /^android-app:\/\/ph\.linguakids\.android(?:\/|$)/.test(document.referrer);
+        if (standalone && matchMedia('(pointer: coarse), (max-width: 800px)').matches &&
+            !location.hash && !params.has('open') && !params.has('code') && !params.has('token_hash')) {
+          const intro = document.getElementById('app-launch-intro');
+          intro.querySelector('img').src = '/icons/linguakids-192.png';
+          intro.hidden = false;
+        }
+      })();
+    </script>
+    <div id="root">
+      <p style="padding: 3rem; font-family: system-ui">Opening LinguaKids…</p>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

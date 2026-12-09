@@ -1,0 +1,120 @@
+/* Shared colors for the classroom and school overview. */
+.teacher-reading-home {
+  --class-accent: #146257;
+  --class-tint: #e5f1eb;
+}
+.teacher-reading-home .class-reading-pie {
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px #14433815;
+}
+.teacher-reading-home .class-reading-pie span {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #154b40;
+  font-weight: 850;
+  font-size: clamp(.95rem, 2vw, 1.45rem);
+}
+.pupil-record-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .22rem .45rem;
+  border: 0;
+  border-radius: 8px;
+  color: #145b50;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.pupil-record-button:hover { background: #e5f1eb; }
+.pupil-record-button:focus-visible { outline: 2px solid #146257; outline-offset: 2px; }
+.pupil-record-button svg { flex: none; }
+.pupil-record-dialog > section { padding: 13px 0; border-top: 1px solid #dae6df; }
+.pupil-record-dialog h3 { margin: 0 0 8px; }
+.pupil-record-dialog .student-id { margin: 3px 6px 3px 0; }
+.pupil-quiz-scores { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.pupil-quiz-scores li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .65rem .8rem;
+  background: #edf5ef;
+  border-radius: 9px;
+}
+.pupil-quiz-scores li > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.pupil-quiz-scores li > :last-child { white-space: nowrap; }
+.pupil-quiz-scores small { display: block; color: #4f655d; }
+
+.admin-overview-actions { align-items: end; }
+.admin-overview-actions .field,
+.staff-grade-directory .field { margin: 0; min-width: min(100%, 10rem); }
+
+dialog.student-camera-dialog {
+  width: min(calc(100% - 24px), 740px);
+  max-height: min(92dvh, 820px);
+}
+.student-camera-dialog .translator-scan {
+  padding: clamp(9px, 2vw, 16px);
+  background: #eff7ef;
+  border-color: #ccdcd3;
+}
+.student-camera-dialog .translator-scan-title { margin-bottom: 8px; }
+.student-camera-dialog .translator-camera-preview {
+  width: 100%;
+  height: clamp(245px, 52dvh, 510px);
+  min-height: 0;
+  margin: 0;
+  margin-inline: auto;
+  border-radius: 13px;
+  background: #102921;
+}
+.student-camera-dialog .translator-camera-preview video { width: 100%; height: 100%; object-fit: cover; }
+.student-camera-dialog .translator-capture-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 6px;
+}
+:root:root .student-camera-dialog .translator-workspace .translator-scan .translator-capture-actions .translator-shutter {
+  grid-column: 1 / -1;
+  min-height: 53px;
+  border-radius: 99px;
+  background: #f8d16b;
+  color: #402d0b;
+  border-color: #ba8920;
+  box-shadow: 0 2px 0 #8e6219;
+  font-weight: 850;
+}
+.student-camera-dialog .translator-capture-actions .button { min-width: 0; min-height: 44px; white-space: normal; line-height: 1.15; }
+.student-camera-dialog .translator-camera > p { margin: 6px 0; }
+.student-camera-dialog .photo-vocabulary-card { margin-block: 10px; }
+.student-camera-dialog .translator-object-image { max-width: 100%; }
+@media (max-width: 720px) {
+  dialog.student-camera-dialog.wide {
+    width: calc(100% - 14px);
+    max-width: none;
+    max-height: calc(100dvh - 14px);
+    padding: 9px;
+    border-radius: 16px;
+  }
+  .student-camera-dialog .modal-head { margin-bottom: 7px; }
+  .student-camera-dialog .modal-head h2 { font-size: clamp(1.2rem, 5vw, 1.6rem); }
+  .student-camera-dialog .translator-camera-preview { height: clamp(205px, 44dvh, 375px); }
+  .student-camera-dialog .translator-frame-sizes { flex-wrap: wrap; }
+  .staff-grade-directory .section-heading { align-items: start; flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .answer-options button { height: auto; min-height: 48px; }
+  .answer-options button > .answer-text { width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+}
+

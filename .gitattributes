@@ -1,0 +1,3 @@
+# Preserve the bytes validated by the release checksums on every platform.
+apps/linguakids_web/public/** -text
+ml/data/** -text

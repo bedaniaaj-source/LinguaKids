@@ -1,0 +1,102 @@
+LinguaKids model credits
+
+Book-cover and caption OCR
+Tesseract.js and Tesseract.js-core 7.0.0, Apache 2.0.
+English and Filipino LSTM traineddata from the @tesseract.js-data packages.
+https://github.com/naptha/tesseract.js
+https://github.com/tesseract-ocr/tessdata_best
+Reference entries are retrieved from Open Library and Wikidata on request.
+https://openlibrary.org/developers/api
+https://www.wikidata.org/wiki/Wikidata:Data_access
+
+Translation
+Helsinki-NLP OPUS-MT English–Tagalog and Tagalog–English, Apache 2.0.
+https://huggingface.co/Helsinki-NLP/opus-mt-en-tl
+https://huggingface.co/Helsinki-NLP/opus-mt-tl-en
+
+Reading recognition
+OpenAI Whisper tiny, converted and distributed by SYSTRAN.
+https://huggingface.co/Systran/faster-whisper-tiny
+
+Pronunciation for the noncommercial school release
+Meta Massively Multilingual Speech, English and Tagalog, CC BY-NC 4.0.
+The original model weights are used with LinguaKids text input and WAV rendering.
+https://huggingface.co/facebook/mms-tts-eng
+https://huggingface.co/facebook/mms-tts-tgl
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Photo object detection
+Google MediaPipe EfficientDet-Lite2 (int8), Apache 2.0.
+https://developers.google.com/edge/mediapipe/solutions/vision/object_detector#efficientdet-lite2-model
+https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite2/int8/1/efficientdet_lite2.tflite
+Model SHA-256: b3f50554cb0ea559e90328845f7d9ba4d13c8bff372914d24e06bc8bb72fa896
+License copy: assets/object-detector/efficientdet-lite2/LICENSE.txt
+TensorFlow.js COCO-SSD with SSDLite MobileNet V2, Apache 2.0.
+https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd
+https://storage.googleapis.com/tfjs-models/savedmodel/ssdlite_mobilenet_v2/model.json
+License copy: assets/object-detector/ssdlite-mobilenet-v2/LICENSE.txt
+The browser benchmark uses COCO 2017 validation annotations and their image
+license references. The benchmark photos are downloaded for testing and are
+outside the app package.
+https://cocodataset.org/#download
+
+Photo object verification
+TensorFlow.js MobileNet V1 0.50 feature extractor, Apache 2.0.
+https://storage.googleapis.com/tfjs-models/tfjs/mobilenet_v1_0.50_224/model.json
+License copy: assets/object-detector/mobilenet-050/LICENSE.txt
+The LinguaKids bottle, book, and phone classifier and the broader vocabulary
+classifier were fitted to Open Images crops (annotations: Google LLC,
+CC BY 4.0). The broader classifier also uses crops with LVIS annotations.
+FiftyOne fetched additional selected Open Images V7 photos for training and
+evaluation. https://github.com/voxel51/fiftyone
+Source photos stay outside the app package.
+https://storage.googleapis.com/openimages/web/factsfigures_v7.html
+https://www.lvisdataset.org/
+
+ADL Object Dataset crops were also used in the broad verifier. The authors
+are Md Tanzil Shahria and Mohammad H Rahman. The release lists CC BY 4.0.
+The original bounding boxes were converted to crops for feature extraction.
+https://doi.org/10.6084/m9.figshare.27263424
+https://www.mdpi.com/1424-8220/24/23/7566
+
+The expanded vocabulary verifier also uses selected COCO 2017 validation
+images cropped using COCO instance boxes, and Google Objectron frames cropped
+using the projected 3D boxes. Training and evaluation use different COCO image
+IDs and different Objectron video IDs. The app includes the fitted weights.
+COCO source photos have individual licenses in the dataset metadata.
+Google Objectron source data is licensed under C-UDA 1.0.
+https://cocodataset.org/#download
+https://github.com/google-research-datasets/Objectron
+https://github.com/google-research-datasets/Objectron/blob/master/LICENSE
+
+DINOv2 object photo comparison
+Meta DINOv2 ViT-S/14, Apache 2.0, with a quantized ONNX conversion by Xenova
+and a LinguaKids classifier trained on labeled public object crops.
+Model SHA-256: 3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917
+License copy: assets/object-detector/dinov2-small/LICENSE.txt
+https://github.com/facebookresearch/dinov2
+https://huggingface.co/Xenova/dinov2-small/tree/c2bb04a51fab207c420665f1946016107bffc701
+The optional reference comparison loads public thumbnails from Wikimedia Commons.
+Individual public images have licensing and attribution on their Commons file pages.
+https://commons.wikimedia.org/
+
+The updated recognition classifier was fitted with additional Open Images V7
+photos, including labeled flower, candle, lamp, pillow, sandal and bread.
+Image IDs, normalized boxes and split are recorded in
+ml/data/object_recognition_open_images_v7.json. Annotations: Google LLC (CC BY 4.0).
+
+Everyday object vocabulary
+The secondary DINOv2 classifier uses labeled crops from LVIS, COCO, Open
+Images, and Wikimedia Commons. Source photos and their licenses remain with
+the original providers. Source IDs, split, and Commons attribution are in
+ml/data/everyday_photo_samples.json.
+https://www.lvisdataset.org/
+https://cocodataset.org/
+https://storage.googleapis.com/openimages/web/download_v7.html
+https://commons.wikimedia.org/wiki/Category:Walis_Tambô_(reed_broom)
+https://commons.wikimedia.org/wiki/Category:Dustpans
+
+Periodic table names, symbols, and atomic numbers were checked against IUPAC.
+Element cards link to the corresponding PubChem entry.
+https://iupac.org/what-we-do/periodic-table-of-elements/
+https://pubchem.ncbi.nlm.nih.gov/periodic-table/

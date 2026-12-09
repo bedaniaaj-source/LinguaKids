@@ -1,0 +1,70 @@
+.mission-story-scene {
+  display: grid;
+  gap: 12px;
+  margin-block-end: 14px;
+  color: #422d20;
+  min-inline-size: 0;
+}
+
+.mission-story-illustration {
+  overflow: hidden;
+  inline-size: min(100%, 440px);
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  border: 3px solid #bd8b4a;
+  border-radius: 16px;
+  background: #e4b878;
+}
+
+.mission-story-illustration .animal-scene {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mission-story-passage, .mission-story-vocabulary {
+  min-inline-size: 0;
+  padding: 12px;
+  border: 1px solid #d6af75;
+  border-radius: 13px;
+  background: #fff5dc;
+  color: #422d20;
+  overflow-wrap: anywhere;
+}
+
+.mission-story-passage h3, .mission-story-vocabulary h3 { margin: 0; font-size: 1.16rem; }
+.mission-story-passage p {
+  margin: 9px 0;
+  font-size: var(--mission-story-text-size, clamp(1.2rem, 2.4vw, 1.65rem));
+  font-weight: 730;
+  line-height: 1.52;
+}
+
+.mission-story-translation summary { min-block-size: 44px; padding-block: 9px; font-weight: 850; cursor: pointer; }
+.mission-story-vocabulary p { margin: 4px 0 8px; }
+.mission-story-vocabulary ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.mission-story-vocabulary li { max-inline-size: 100%; min-inline-size: 0; }
+.mission-story-scene button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  gap: 5px;
+  min-block-size: 44px;
+  padding: 6px 10px;
+  border: 1px solid #9f642b;
+  border-bottom-width: 3px;
+  border-radius: 9px;
+  background: #ffdd8e;
+  color: #432c18;
+  font: inherit;
+  font-weight: 780;
+  cursor: pointer;
+}
+
+.mission-story-scene button:hover { background: #ffebba; }
+.mission-story-scene :is(button,summary):focus-visible { outline: 3px solid #613d95; outline-offset: 2px; }
+.mission-story-scene button[aria-expanded="true"] { background: #fffdf5; }
+.mission-story-meaning { flex-basis: 100%; color: #5d3d20; }
+.mission-story-listen .listen-spinner { width: 14px; height: 14px; }

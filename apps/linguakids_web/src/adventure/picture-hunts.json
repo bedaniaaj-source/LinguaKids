@@ -1,0 +1,406 @@
+{
+  "topic-g1-1": {
+    "page": 0,
+    "spots": [
+      ["cap", "Red cap", "Pulang sombrero", [29, 1, 37, 28]],
+      ["map", "Map", "Mapa", [39, 40, 38, 39]],
+      ["bag", "Yellow bag", "Dilaw na bag", [8, 60, 31, 36]]
+    ],
+    "clues": [
+      ["cap", "Tap what Sam wears on his head.", "Pindutin ang suot ni Sam sa ulo.", "Look above Sam’s eyes.", "Tumingin sa itaas ng mga mata ni Sam."]
+    ]
+  },
+  "topic-g1-2": {
+    "page": 0,
+    "spots": [
+      ["cat", "Cat", "Pusa", [1, 46, 34, 42]],
+      ["dog", "Dog", "Aso", [37, 28, 29, 58]],
+      ["bird", "Bird", "Ibon", [72, 4, 24, 26]],
+      ["fish", "Fish bowl", "Mangkok ng isda", [68, 55, 31, 39]]
+    ],
+    "clues": [
+      ["cat", "Find the animal sitting on the mat.", "Hanapin ang hayop na nakaupo sa banig.", "Look at what’s under each animal.", "Tingnan kung ano ang nasa ilalim ng bawat hayop."]
+    ]
+  },
+  "topic-g1-3": {
+    "page": 0,
+    "spots": [
+      ["tin", "Open tin", "Bukas na latang lalagyan", [53, 66, 28, 30]],
+      ["shelf", "Books on the shelf", "Mga aklat sa estante", [65, 23, 30, 37]],
+      ["mat", "Woven mat", "Banig", [0, 72, 42, 27]]
+    ],
+    "clues": [
+      ["tin", "Tap the tin that holds the pins.", "Pindutin ang lata na may mga aspile.", "Look for the open container beside Tim.", "Hanapin ang bukas na lalagyan sa tabi ni Tim."]
+    ]
+  },
+  "topic-g1-4": {
+    "page": 0,
+    "spots": [
+      ["pot", "Red pot", "Pulang paso", [58, 57, 23, 37]],
+      ["leaf", "Big green leaf", "Malaking berdeng dahon", [70, 3, 29, 47]],
+      ["book", "Drawing book", "Aklat na may guhit", [27, 57, 31, 38]]
+    ],
+    "clues": [
+      ["pot", "Find the red pot.", "Hanapin ang pulang paso.", "Read the color word again.", "Basahin ulit ang salitang tumutukoy sa kulay."]
+    ]
+  },
+  "topic-g1-5": {
+    "page": 0,
+    "spots": [
+      ["bug", "Ladybug", "Insekto", [18, 57, 32, 33]],
+      ["cup", "Blue cup", "Asul na tasa", [53, 35, 38, 52]],
+      ["sun", "Sun", "Araw", [29, 0, 28, 31]]
+    ],
+    "clues": [
+      ["bug", "Tap the bug by the cup.", "Pindutin ang insektong nasa tabi ng tasa.", "Look low, beside the blue cup.", "Tumingin sa ibaba, sa tabi ng asul na tasa."]
+    ]
+  },
+  "topic-g1-6": {
+    "page": 0,
+    "spots": [
+      ["crayon", "Blue crayon", "Asul na krayola", [41, 42, 18, 27]],
+      ["boat", "Drawing of a boat", "Guhit ng bangka", [34, 77, 52, 22]],
+      ["window", "Window", "Bintana", [38, 0, 34, 37]]
+    ],
+    "clues": [
+      ["crayon", "Find what Ana asks to borrow.", "Hanapin ang gustong hiramin ni Ana.", "Read what Ana asks for when she says “please.”", "Basahin kung ano ang gustong hiramin ni Ana."]
+    ]
+  },
+  "topic-g2-1": {
+    "page": 0,
+    "spots": [
+      ["drum", "Drum", "Tambol", [18, 53, 37, 40]],
+      ["desk", "Desk", "Mesa", [59, 63, 39, 36]],
+      ["window", "Window", "Bintana", [36, 1, 33, 37]]
+    ],
+    "clues": [
+      ["desk", "Tap the object Lito touched to make a soft sound.", "Pindutin ang bagay na marahang tinapik ni Lito.", "Compare the loud sound and the soft tap in the story.", "Ihambing ang malakas na tunog at ang mahinang pagtapik sa kuwento."]
+    ]
+  },
+  "topic-g2-2": {
+    "page": 0,
+    "spots": [
+      ["runner", "Pupil on the left", "Bata sa kaliwa", [4, 17, 28, 67]],
+      ["jumper", "Pupil on the right", "Bata sa kanan", [61, 14, 37, 55]],
+      ["swing", "Swing", "Duyan", [32, 6, 29, 53]]
+    ],
+    "clues": [
+      ["jumper", "Find the pupil who jumps over a line at recess.", "Hanapin ang batang tumatalon sa ibabaw ng guhit sa oras ng pahinga.", "One pupil runs toward the swing. Look for the other action.", "Tumatakbo sa duyan ang isang bata. Hanapin ang isa pang kilos."]
+    ]
+  },
+  "topic-g2-3": {
+    "page": 1,
+    "spots": [
+      ["river", "Picture held by the visitor", "Larawang hawak ng bisita", [29, 26, 31, 39]],
+      ["notebook", "Open notebook", "Bukas na kuwaderno", [52, 65, 40, 25]],
+      ["shelf", "Bookshelf", "Estante ng mga aklat", [65, 10, 17, 31]]
+    ],
+    "clues": [
+      ["river", "Find the picture Mia brought to school. Look for the place Ben drew later.", "Hanapin ang larawang dinala ni Mia sa paaralan. Hanapin ang lugar na iginuhit ni Ben.", "Which place in the story has flowing water?", "Aling lugar sa kuwento ang may umaagos na tubig?"]
+    ]
+  },
+  "topic-g2-4": {
+    "page": 0,
+    "spots": [
+      ["turtle", "Animal under the leaf", "Hayop sa ilalim ng dahon", [16, 61, 31, 22]],
+      ["pot", "Flower pot", "Paso", [0, 39, 16, 41]],
+      ["lia", "Pupil on the path", "Batang nasa daan", [51, 6, 48, 83]]
+    ],
+    "clues": [
+      ["turtle", "Find the animal under a broad leaf beside the path.", "Hanapin ang hayop sa ilalim ng malapad na dahon sa tabi ng daan.", "Read the word that tells where the animal hid.", "Basahin ang salitang nagsasabi kung saan nagtago ang hayop."]
+    ]
+  },
+  "topic-g2-5": {
+    "page": 1,
+    "spots": [
+      ["apple", "Red fruit", "Pulang prutas", [12, 47, 24, 27]],
+      ["biscuit", "Round biscuit", "Bilog na biskwit", [36, 55, 13, 23]],
+      ["water", "Water bottle", "Bote ng tubig", [49, 30, 12, 48]],
+      ["uniform", "Blue uniform", "Asul na uniporme", [62, 51, 36, 36]]
+    ],
+    "clues": [
+      ["apple", "Tap the fruit Jessa packed that she could share with a friend.", "Pindutin ang prutas na binalot ni Jessa at maaari niyang ibahagi sa kaibigan.", "Look inside the bag. Which food is a fruit?", "Tumingin sa loob ng bag. Alin sa mga pagkain ang prutas?"]
+    ]
+  },
+  "topic-g2-6": {
+    "page": 0,
+    "spots": [
+      ["basket", "Basket of books", "Basket ng mga aklat", [6, 24, 36, 36]],
+      ["notebook", "Open notebook", "Bukas na kuwaderno", [53, 69, 44, 28]],
+      ["shelf", "Books on the shelf", "Mga aklat sa estante", [61, 21, 24, 28]]
+    ],
+    "clues": [
+      ["basket", "Find what Luna set on the corner table for visitors to read.", "Hanapin ang inilagay ni Luna sa mesa sa sulok para mabasa ng mga bisita.", "Look for what can hold several books together.", "Hanapin ang lalagyan ng maraming aklat."]
+    ]
+  },
+  "topic-g3-1": {
+    "page": 1,
+    "spots": [
+      ["pencils", "Pencils in a cup", "Mga lapis sa tasa", [35, 24, 24, 35]],
+      ["first-box", "Left box", "Kahon sa kaliwa", [7, 63, 41, 34]],
+      ["second-box", "Right box", "Kahon sa kanan", [52, 64, 43, 34]]
+    ],
+    "clues": [
+      ["pencils", "Which group had one item for each of Mara’s three tablemates? Tap the group she handed out.", "Aling pangkat ang may tig-iisang gamit para sa tatlong katabi ni Mara? Pindutin ang pangkat na ipinamahagi niya.", "Read the sentence that says what Mara gave each classmate.", "Balikan ang pangungusap na nagsasabi kung ano ang ibinigay ni Mara."]
+    ]
+  },
+  "topic-g3-2": {
+    "page": 1,
+    "spots": [
+      ["cat", "Gray animal", "Abuhing hayop", [24, 47, 31, 45]],
+      ["dog", "Brown animal", "Kayumangging hayop", [56, 36, 35, 44]],
+      ["tess", "Adult on the porch", "Taong nasa balkonahe", [3, 2, 32, 43]]
+    ],
+    "clues": [
+      ["dog", "Rico described a lively, brown animal without naming it. Tap the animal that fits both details.", "Inilarawan ni Rico ang masiglang kayumangging hayop nang hindi ito pinangalanan. Pindutin ang hayop na tumutugma sa dalawang detalye.", "Compare how the two animals move.", "Ihambing kung paano kumilos ang dalawang hayop."]
+    ]
+  },
+  "topic-g3-3": {
+    "page": 0,
+    "spots": [
+      ["feet", "Shoes in a puddle", "Mga sapatos sa lusak", [37, 74, 35, 24]],
+      ["socks", "Dry socks", "Tuyong medyas", [34, 32, 24, 27]],
+      ["child", "Child on the right", "Batang nasa kanan", [73, 13, 23, 50]]
+    ],
+    "clues": [
+      ["feet", "The story uses “feet,” an irregular plural. Tap the part of the scene that helps explain why they felt cold.", "Ginamit sa kuwento ang “feet,” ang maramihan ng “foot.” Pindutin ang bahagi ng larawan na nagpapakita kung bakit nanlamig ang mga paa.", "Look for a clue that the shoes got wet.", "Hanapin ang palatandaang nabasa ang sapatos."]
+    ]
+  },
+  "topic-g3-4": {
+    "page": 0,
+    "spots": [
+      ["empty", "Empty jar", "Walang lamang garapon", [10, 30, 25, 57]],
+      ["seed", "Jar with a seed", "Garapong may buto", [37, 32, 23, 56]],
+      ["water", "Jar being watered", "Garapong dinidiligan", [62, 27, 26, 59]]
+    ],
+    "clues": [
+      ["seed", "Which jar shows the step after filling it with soil and before watering it?", "Aling garapon ang nagpapakita ng ginawa matapos lagyan ng lupa at bago diligan?", "Read the actions around the word “next.”", "Balikan ang mga kilos na binanggit pagkatapos ng “sumunod.”"]
+    ]
+  },
+  "topic-g3-5": {
+    "page": 0,
+    "spots": [
+      ["niko", "Pupil on the left", "Bata sa kaliwa", [5, 15, 40, 65]],
+      ["bea", "Pupil on the right", "Bata sa kanan", [62, 14, 35, 63]],
+      ["shapes", "Paper shapes", "Mga hugis na papel", [36, 80, 59, 19]]
+    ],
+    "clues": [
+      ["niko", "Who helped even though it might make him late? Tap the character whose actions showed that Bea could count on him.", "Sino ang tumulong kahit baka mahuli siya? Pindutin ang tauhang nagpakitang maaasahan siya ni Bea.", "Look for the pupil who stayed to help after the wind scattered the shapes.", "Hanapin ang batang nanatili para tumulong matapos ikalat ng hangin ang mga papel."]
+    ]
+  },
+  "topic-g3-6": {
+    "page": 0,
+    "spots": [
+      ["comic", "Basket with one comic", "Basket na may isang komiks", [13, 57, 36, 39]],
+      ["books", "Basket with several books", "Basket na may maraming aklat", [50, 52, 43, 44]],
+      ["celia", "Pupil counting books", "Batang nagbibilang ng mga aklat", [18, 9, 35, 43]]
+    ],
+    "clues": [
+      ["books", "Before the books were moved, which basket could Celia label with a plural word for the books inside?", "Bago ilipat ang mga aklat, aling basket ang maaaring lagyan ni Celia ng etiketang gumagamit ng salitang maramihan?", "Compare the basket with one comic and the basket with several books.", "Ihambing ang basket na may isang komiks at ang may maraming aklat."]
+    ]
+  },
+  "topic-g4-1": {
+    "page": 1,
+    "spots": [
+      ["sign", "Sign being painted", "Karatulang pinipintahan", [15, 18, 51, 40]],
+      ["paper", "Small sheet of paper", "Maliit na papel", [32, 66, 22, 23]],
+      ["bucket", "Paint bucket", "Timba ng pintura", [58, 77, 20, 22]]
+    ],
+    "clues": [
+      ["sign", "Which part of the scene shows a change that would make the message readable again?", "Aling bahagi ng larawan ang nagpapakita ng pagbabagong makatutulong para mabasa ulit ang mensahe?", "In “rewrite,” the prefix re- means doing something again. What are the pupils working on?", "Sa “rewrite,” ibig sabihin ng re- na uulitin ang isang gawain. Ano ang inaayos ng mga bata?"]
+    ]
+  },
+  "topic-g4-2": {
+    "page": 0,
+    "spots": [
+      ["cabinet", "Cabinet with rolled charts", "Kabinet na may nakarolyong mga tsart", [21, 1, 40, 38]],
+      ["sorting", "Charts laid out on the table", "Mga tsart na nakalatag sa mesa", [21, 68, 72, 29]],
+      ["school", "School window", "Bintana ng paaralan", [75, 0, 24, 28]]
+    ],
+    "clues": [
+      ["sorting", "Which part of the picture shows what the team is doing today, after storing the charts and before presenting them?", "Aling bahagi ng larawan ang nagpapakita ng ginagawa ng pangkat ngayon, matapos itago ang mga tsart at bago mag-ulat?", "Compare the jobs described with “yesterday,” “today,” and “tomorrow.”", "Ihambing ang mga gawaing tinutukoy ng “kahapon,” “ngayon,” at “bukas.”"]
+    ]
+  },
+  "topic-g4-3": {
+    "page": 0,
+    "spots": [
+      ["bag", "Backpack", "Bag", [4, 26, 37, 62]],
+      ["lamp", "Reading lamp", "Lampara", [66, 11, 32, 64]],
+      ["dictionary", "Open dictionary", "Bukas na diksiyonaryo", [41, 60, 25, 28]]
+    ],
+    "clues": [
+      ["lamp", "One meaning of “light” has to do with weight. Tap what shows the other meaning Dani needed when the room got dark.", "Ang isang kahulugan ng “light” ay tungkol sa timbang. Pindutin ang nagpapakita ng ibang kahulugang kailangan ni Dani nang dumilim ang silid.", "Which object helps you see the page when it gets dark?", "Aling bagay ang tumutulong para makita ang pahina kapag madilim?"]
+    ]
+  },
+  "topic-g4-4": {
+    "page": 0,
+    "spots": [
+      ["shade", "Brick wall", "Pader na ladrilyo", [0, 15, 36, 47]],
+      ["small", "Small seedlings", "Maliliit na punla", [0, 63, 35, 31]],
+      ["large", "Taller seedlings", "Mas matataas na punla", [39, 36, 34, 59]]
+    ],
+    "clues": [
+      ["shade", "The plants got the same amount of water. Tap the detail that helps explain why some received less sunlight.", "Pareho ang dami ng tubig na nakuha ng mga halaman. Pindutin ang detalyeng nagpapaliwanag kung bakit mas kaunti ang sikat ng araw sa ilan.", "Find what could cast a shadow across the small seedlings.", "Hanapin ang bagay na maaaring lumilim sa maliliit na punla."]
+    ]
+  },
+  "topic-g4-5": {
+    "page": 1,
+    "spots": [
+      ["books", "Bookshelves", "Mga estante ng aklat", [23, 20, 49, 56]],
+      ["notebook", "Open notebook", "Bukas na kuwaderno", [44, 79, 33, 20]],
+      ["globe", "Globo", "Globo", [40, 0, 21, 20]]
+    ],
+    "clues": [
+      ["notebook", "One pupil cannot tell whether a missing book was borrowed. Tap the part of Mara’s plan that would help track it.", "Hindi malaman ng isang bata kung may humiram sa nawawalang aklat. Pindutin ang bahagi ng plano ni Mara na makatutulong para masubaybayan ito.", "A shelf label tells where a book belongs. What could record who took it?", "Sinasabi ng etiketa kung saan ilalagay ang aklat. Saan maaaring itala kung sino ang humiram?"]
+    ]
+  },
+  "topic-g4-6": {
+    "page": 1,
+    "spots": [
+      ["nest", "Bird in a nest", "Ibon sa pugad", [4, 17, 36, 34]],
+      ["reef", "Coral reef", "Bahura", [61, 59, 37, 38]],
+      ["turtle", "Swimming turtle", "Lumalangoy na pagong", [72, 31, 25, 27]]
+    ],
+    "clues": [
+      ["reef", "Birds can shelter in trees. Tap the feature in the other habitat that does a similar job for fish.", "Nakakanlong ang mga ibon sa puno. Pindutin ang bahagi ng kabilang tirahan na nagbibigay rin ng kanlungan sa mga isda.", "Look for a place small fish could hide, especially when larger animals swim nearby.", "Hanapin ang lugar na maaaring pagtaguan ng maliliit na isda kapag may lumalangoy na mas malaking hayop."]
+    ]
+  },
+  "topic-g5-1": {
+    "page": 0,
+    "spots": [
+      ["sun", "Morning sun", "Araw sa umaga", [18, 0, 31, 26]],
+      ["notebook", "Notebook", "Kuwaderno", [55, 50, 21, 30]],
+      ["gate", "Gate", "Tarangkahan", [81, 23, 18, 68]]
+    ],
+    "clues": [
+      ["notebook", "Pia needed one object to record both sounds and sketches as she explored. Tap what she could use for both jobs.", "Kailangan ni Pia ng isang bagay para itala ang mga tunog at guhit habang naglalakbay. Pindutin ang puwede niyang gamitin sa dalawang gawain.", "The compound word joins the name of something you write with the name of what holds its pages.", "Pinagsasama ng “notebook” ang tala at ang bagay na may mga pahinang mapagsusulatan."]
+    ]
+  },
+  "topic-g5-2": {
+    "page": 0,
+    "spots": [
+      ["cups", "Stack of reusable cups", "Patong-patong na tasang magagamit muli", [32, 23, 33, 48]],
+      ["cartons", "Pieces of cardboard", "Mga piraso ng karton", [75, 27, 24, 33]],
+      ["bin", "Bin for waste", "Basurahan", [68, 69, 31, 29]]
+    ],
+    "clues": [
+      ["cups", "Which detail shows how the pupils prevented waste by sharing items they already had, before throwing anything away?", "Aling detalye ang nagpapakitang nakaiwas ang mga bata sa basura sa paggamit ng bagay na mayroon na sila?", "Look for the items they borrowed instead of buying new ones.", "Hanapin ang mga bagay na hiniram nila sa halip na bilhin nang bago."]
+    ]
+  },
+  "topic-g5-3": {
+    "page": 0,
+    "spots": [
+      ["river", "Swollen river", "Umapaw na ilog", [48, 46, 49, 23]],
+      ["path", "Path beside the bank", "Daan sa pampang", [72, 17, 27, 28]],
+      ["pupils", "Group of pupils", "Pangkat ng mga mag-aaral", [2, 44, 46, 55]]
+    ],
+    "clues": [
+      ["river", "The mud delayed the pupils. Tap the earlier change in the scene that connects that delay to the rain upstream.", "Naantala ang mga bata dahil sa putik. Pindutin ang naunang pagbabago na nag-uugnay sa pagkaantala sa ulan sa itaas ng ilog.", "Follow the chain from rain to rising water, then to the muddy path.", "Sundan ang pangyayari mula sa ulan, sa pagtaas ng tubig, hanggang sa pagputik ng daan."]
+    ]
+  },
+  "topic-g5-4": {
+    "page": 1,
+    "spots": [
+      ["pencil", "Pencil on the slope", "Lapis sa dalisdis", [29, 68, 28, 25]],
+      ["pupil", "Pupil on the trail", "Batang nasa landas", [43, 2, 31, 48]],
+      ["plants", "Leaves beside the trail", "Mga dahon sa tabi ng daan", [75, 30, 23, 45]]
+    ],
+    "clues": [
+      ["pencil", "Which object gives Lara evidence for the meaning of “slippery” through what happened to it?", "Aling bagay ang nagbigay kay Lara ng pahiwatig tungkol sa kahulugan ng “slippery” dahil sa nangyari rito?", "Find what slid downhill after it fell.", "Hanapin ang dumulas pababa matapos mahulog."]
+    ]
+  },
+  "topic-g5-5": {
+    "page": 0,
+    "spots": [
+      ["tear", "Tear through the sheet", "Punit sa papel", [40, 26, 16, 46]],
+      ["tape", "Roll of tape", "Rolyong tape", [17, 59, 21, 30]],
+      ["marker", "Marker in a pupil’s hand", "Marker na hawak ng bata", [57, 55, 22, 20]]
+    ],
+    "clues": [
+      ["tear", "Read the detail after “but.” Tap the evidence that the first repair did not solve the problem.", "Basahin ang detalye pagkatapos ng “pero.” Pindutin ang palatandaang hindi nalutas ng unang pagkukumpuni ang problema.", "Find what happened again when the wind blew.", "Hanapin ang nangyari ulit nang umihip ang hangin."]
+    ]
+  },
+  "topic-g5-6": {
+    "page": 1,
+    "spots": [
+      ["bag", "Bag with the entry", "Bag na pinaglagyan ng lahok", [16, 57, 35, 40]],
+      ["winner", "Contest winner", "Nanalo sa paligsahan", [55, 17, 40, 80]],
+      ["onlookers", "Pupils in the background", "Mga batang nasa likuran", [2, 33, 14, 39]]
+    ],
+    "clues": [
+      ["bag", "Which detail shows what Alon did with his own entry before he talked about revising it?", "Aling detalye ang nagpapakita ng ginawa ni Alon sa sarili niyang lahok bago niya binanggit ang pagrebisa rito?", "Find where he quietly put the paper after the results were read.", "Hanapin kung saan niya tahimik na itinago ang papel matapos basahin ang resulta."]
+    ]
+  },
+  "topic-g6-1": {
+    "page": 1,
+    "spots": [
+      ["poster", "Poster by the wash area", "Poster sa hugasan", [59, 1, 37, 54]],
+      ["tap", "Tap the pupil is touching", "Gripong hinihipo ng bata", [63, 60, 19, 32]],
+      ["other", "Pupil by the sink", "Batang nasa lababo", [12, 17, 43, 77]]
+    ],
+    "clues": [
+      ["poster", "Find the source that supports the idea that students should conserve water after washing.", "Hanapin ang sangguniang sumusuporta sa ideyang kailangang magtipid ng tubig pagkatapos maghugas.", "What combines a written instruction with a picture of the action?", "Alin ang pinagsasama ang nakasulat na utos at larawan ng kilos?"],
+      ["tap", "Now tap the action in the scene that puts that message into practice.", "Pindutin naman ang kilos sa larawan na sumusunod sa mensahe.", "Look for what the pupil is turning off.", "Hanapin ang bagay na isinasara ng bata."]
+    ]
+  },
+  "topic-g6-2": {
+    "page": 1,
+    "spots": [
+      ["report", "Printed report", "Nakalimbag na ulat", [10, 42, 44, 38]],
+      ["screen", "Screen with a garden image", "Screen na may larawan ng hardin", [54, 40, 39, 48]],
+      ["notebook", "Blank notebook", "Blangkong kuwaderno", [36, 88, 33, 11]]
+    ],
+    "clues": [
+      ["report", "Find the source the reader could cite to verify the number of raised beds.", "Hanapin ang sangguniang maaaring sipiin para mapatunayan ang bilang ng matataas na taniman.", "Which source lists the count and documents it?", "Aling sanggunian ang nagtatala at nagdodokumento ng bilang?"],
+      ["screen", "Which illustrated source represents publicity that still needs evidence before you call the garden the best?", "Aling sanggunian sa larawan ang kumakatawan sa papuring kailangan pa ng ebidensiya bago sabihing pinakamaganda ang hardin?", "Contrast the blog on the screen with the report that documents a count.", "Ihambing ang blog sa screen at ang ulat na may dokumentadong bilang."]
+    ]
+  },
+  "topic-g6-3": {
+    "page": 1,
+    "spots": [
+      ["chicks", "Sleeping chicks", "Natutulog na mga sisiw", [69, 70, 29, 26]],
+      ["speaker", "Pupil whispering", "Batang bumubulong", [28, 22, 23, 68]],
+      ["gate", "Open wooden gate", "Bukas na tarangkahang kahoy", [52, 22, 17, 54]]
+    ],
+    "clues": [
+      ["chicks", "What evidence in the scene explains why a whisper fits Mila’s line better than a shout?", "Anong ebidensiya sa larawan ang nagpapaliwanag kung bakit mas bagay ang bulong sa linya ni Mila kaysa sigaw?", "Think about whom the pupils are trying not to wake.", "Isipin kung sino ang ayaw gisingin ng mga bata."],
+      ["gate", "Which part of the scene shows what Ramon held open as he stepped aside?", "Aling bahagi ng larawan ang nagpapakita ng hinawakan ni Ramon nang tumabi siya?", "Use the action between Mila’s words and Ramon’s question to find the place.", "Gamitin ang kilos sa pagitan ng sinabi ni Mila at tanong ni Ramon para matukoy ang lugar."]
+    ]
+  },
+  "topic-g6-4": {
+    "page": 1,
+    "spots": [
+      ["crowd", "Pupils moving down the hallway", "Mga batang dumaraan sa pasilyo", [51, 25, 47, 66]],
+      ["waiting", "Pupil waiting at the side", "Batang naghihintay sa tabi", [4, 9, 43, 86]],
+      ["door", "Classroom doorway", "Pintuan ng silid-aralan", [47, 4, 13, 20]]
+    ],
+    "clues": [
+      ["crowd", "The author calls the voices a river. Tap what actually moves and makes that comparison work.", "Inihambing ng may-akda sa ilog ang mga boses. Pindutin ang totoong gumagalaw kaya angkop ang paghahambing.", "A river flows. Find what flows through the hallway after the bell.", "Umaagos ang ilog. Hanapin ang dumadaloy sa pasilyo pagkatapos ng kampana."],
+      ["waiting", "Now tap the part of the illustration that shows why Cara needed the flow to slow down before she could move.", "Pindutin naman ang bahaging nagpapakita kung bakit kinailangang humina ang daloy bago makadaan si Cara.", "Look for the person watching from the side instead of moving with the group.", "Hanapin ang taong nagmamasid sa tabi ng pangkat."]
+    ]
+  },
+  "topic-g6-5": {
+    "page": 1,
+    "spots": [
+      ["lantern", "Glowing lantern", "Umiilaw na lampara", [44, 49, 22, 38]],
+      ["moon", "Moon", "Buwan", [54, 3, 24, 24]],
+      ["path", "Path in the bamboo grove", "Landas sa kawayanan", [67, 61, 29, 37]]
+    ],
+    "clues": [
+      ["lantern", "The story blends realistic details with fantasy. Tap the object whose ordinary job is to give light but which does something impossible in the story.", "Pinagsasama ng kuwento ang totoong detalye at pantasya. Pindutin ang bagay na nagbibigay-liwanag at gumagawa rin ng imposibleng bagay sa kuwento.", "Which object warned Rosa, even though an object like it cannot speak in real life?", "Aling bagay ang nagbabala kay Rosa kahit hindi ito makapagsasalita sa totoong buhay?"],
+      ["path", "Find the realistic part that explains why Rosa needed that light in the first place.", "Hanapin ang makatotohanang bahagi na nagpapaliwanag kung bakit kailangan ni Rosa ng ilaw.", "Look for where Rosa is trying to walk after sunset.", "Hanapin ang dinaraanan ni Rosa pagkatapos lumubog ang araw."]
+    ]
+  },
+  "topic-g6-6": {
+    "page": 1,
+    "spots": [
+      ["plan", "Sketch of the proposed table", "Guhit ng iminumungkahing mesa", [36, 66, 30, 32]],
+      ["window", "Reading spot by the window", "Lugar ng pagbabasa sa tabi ng bintana", [68, 0, 30, 45]],
+      ["group", "Council members", "Mga kasapi ng konseho", [22, 3, 41, 61]]
+    ],
+    "clues": [
+      ["plan", "The council collected evidence that seating can run out. Tap the detail showing the proposed solution, as opposed to where the problem occurs.", "Nangalap ang konseho ng ebidensiya na nauubusan ng mauupuan. Pindutin ang detalyeng nagpapakita ng iminumungkahing solusyon.", "Look for the sketch that shows what could be added.", "Hanapin ang guhit na nagpapakita kung ano ang maaaring idagdag."],
+      ["window", "Where in the library would the proposed solution go? Tap the location the group names in its claim.", "Saan sa silid-aklatan ilalagay ang iminumungkahing mesa? Pindutin ang lugar na binanggit ng pangkat.", "Read the words after “near” in the original proposal.", "Balikan ang mga salita pagkatapos ng “sa tabi ng” sa mungkahi."]
+    ]
+  }
+}

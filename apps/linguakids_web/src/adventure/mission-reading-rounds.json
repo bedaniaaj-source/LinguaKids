@@ -1,0 +1,146 @@
+{
+  "topic-g1-1": {
+    "ending": ["Sam puts his cap on and takes his yellow bag. He is ready to go.", "Isinuot ni Sam ang sumbrero at kinuha ang dilaw niyang bag. Handa na siyang umalis."],
+    "clues": [["map", "Find what shows Sam which way to go.", "Hanapin ang nagpapakita kay Sam kung saan dadaan."], ["bag", "Tap the yellow bag Sam takes with him.", "Pindutin ang dilaw na bag na dala ni Sam."]]
+  },
+  "topic-g1-2": {
+    "ending": ["A yellow bird lands on the fence. It sings while the cat rests on the mat.", "Dumapo sa bakod ang dilaw na ibon. Umaawit ito habang nagpapahinga ang pusa sa banig."],
+    "clues": [["dog", "Find the animal that can bark by the gate.", "Hanapin ang hayop sa tabi ng tarangkahan na kayang tumahol."], ["bird", "Which animal sings on the fence?", "Aling hayop ang umaawit sa bakod?"]]
+  },
+  "topic-g1-3": {
+    "ending": ["Tim sits on the mat and shuts the tin. He puts it away before he stands up.", "Umupo si Tim sa banig at isinara ang lata. Itinabi niya ito bago tumayo."],
+    "clues": [["shelf", "Find where the books are kept.", "Hanapin ang pinaglalagyan ng mga aklat."], ["mat", "Tap what Tim sits on.", "Pindutin ang inuupuan ni Tim."]]
+  },
+  "topic-g1-4": {
+    "ending": ["A big green leaf curls over the red pot. The children look closely and draw its shape.", "Nakakurba ang malaking berdeng dahon sa ibabaw ng pulang paso. Tiningnan ito ng mga bata at iginuhit ang hugis nito."],
+    "clues": [["book", "Find what the children can draw in.", "Hanapin ang maaaring paguhitan ng mga bata."], ["leaf", "Tap the big green leaf in the picture.", "Pindutin ang malaking berdeng dahon sa larawan."]]
+  },
+  "topic-g1-5": {
+    "ending": ["The sun warms the garden. The little bug crawls closer to the blue cup.", "Pinainit ng araw ang hardin. Gumapang ang maliit na insekto papalapit sa asul na tasa."],
+    "clues": [["cup", "Find the blue thing beside the bug.", "Hanapin ang asul na bagay sa tabi ng insekto."], ["sun", "What is warming the garden?", "Ano ang nagpapainit sa hardin?"]]
+  },
+  "topic-g1-6": {
+    "ending": ["Ana finishes her boat drawing. She holds it near the window where the light comes in.", "Natapos ni Ana ang guhit niyang bangka. Hinawakan niya ito malapit sa bintanang pinapasukan ng liwanag."],
+    "clues": [["boat", "Find what Ana drew.", "Hanapin ang iginuhit ni Ana."], ["window", "Where does the light come in?", "Saan pumapasok ang liwanag?"]]
+  },
+  "topic-g2-1": {
+    "ending": ["Lito points to the window. It was closed, so the soft tap his seatmate heard had come from nearby.", "Itinuro ni Lito ang bintana. Sarado ito, kaya sa malapit nanggaling ang mahinang tapik na narinig ng katabi niya."],
+    "clues": [["drum", "Find what made the loud sound earlier.", "Hanapin ang nagpatunog nang malakas kanina."], ["window", "Tap what was shut in the last part.", "Pindutin ang nakasara sa huling bahagi."]]
+  },
+  "topic-g2-2": {
+    "ending": ["The pupils stop for a water break. They leave the swing free for the next child.", "Huminto ang mga bata para uminom. Iniwan nilang malaya ang duyan para sa susunod na bata."],
+    "clues": [["runner", "Find the pupil whose feet are moving toward the swing.", "Hanapin ang batang tumatakbo papunta sa duyan."], ["swing", "What can the next child play on?", "Ano ang maaaring sakyan ng susunod na bata?"]]
+  },
+  "topic-g2-3": {
+    "ending": ["After sharing their work, Ben returns a book to the shelf. He leaves the notebook open for his friends to see.", "Pagkatapos magbahagi ng kanilang ginawa, ibinalik ni Ben ang aklat sa estante. Iniwan niyang bukas ang kuwaderno para makita ng mga kaibigan."],
+    "clues": [["notebook", "Find the open book where a pupil can draw.", "Hanapin ang bukas na kuwadernong maaaring paguhitan."], ["shelf", "Tap where Ben put the book back.", "Pindutin ang pinagbalikan ni Ben ng aklat."]]
+  },
+  "topic-g2-4": {
+    "ending": ["Lia stops on the path and waits quietly. The little turtle peeks out when she keeps still.", "Huminto si Lia sa daan at naghintay nang tahimik. Sumilip ang munting pagong nang hindi siya gumalaw."],
+    "clues": [["pot", "Find the container for a plant beside the path.", "Hanapin ang lalagyan ng halaman sa tabi ng daan."], ["lia", "Who waited quietly on the path?", "Sino ang tahimik na naghintay sa daan?"]]
+  },
+  "topic-g2-5": {
+    "ending": ["After sharing the snack, Jessa takes a drink of water. She closes the bottle before putting it away.", "Pagkatapos ibahagi ang meryenda, uminom ng tubig si Jessa. Isinara niya ang bote bago ito itinabi."],
+    "clues": [["biscuit", "Find the round snack that is not a fruit.", "Hanapin ang bilog na pagkaing hindi prutas."], ["water", "Find what Jessa closed after her drink.", "Hanapin ang isinara ni Jessa matapos uminom."]]
+  },
+  "topic-g2-6": {
+    "ending": ["Luna opens her notebook and writes a sentence. It says that the books are ready to borrow.", "Binuksan ni Luna ang kuwaderno at sumulat ng pangungusap. Nakasulat doon na maaari nang hiramin ang mga aklat."],
+    "clues": [["shelf", "Find where more books are stored upright.", "Hanapin ang pinaglalagyan ng iba pang nakatayong aklat."], ["notebook", "Find what Luna used to write her sentence.", "Hanapin ang ginamit ni Luna sa pagsulat ng pangungusap."]]
+  },
+  "topic-g3-1": {
+    "ending": ["Mara checks the table again. She starts with the box on her right because she has already counted the one on the left.", "Muling sinuri ni Mara ang mesa. Inuna niya ang kahon sa kanan dahil nabilang na niya ang nasa kaliwa."],
+    "clues": [["first-box", "Which of the two boxes is farther left in the picture?", "Alin sa dalawang kahon ang mas nasa kaliwa ng larawan?"], ["second-box", "Tap the box she still needs to count.", "Pindutin ang kahong kailangan pa niyang bilangin."]]
+  },
+  "topic-g3-2": {
+    "ending": ["Tess watches from the porch and calls the animals by name. She describes each one so her friends know which animal she means.", "Nagmamasid si Tess mula sa beranda at tinawag niya ang mga hayop sa pangalan. Inilarawan niya ang bawat isa para malaman ng mga kaibigan kung alin ang tinutukoy niya."],
+    "clues": [["cat", "Find the gray animal with pointed ears.", "Hanapin ang abuhing hayop na may matulis na tainga."], ["tess", "Who used descriptions to tell the animals apart?", "Sino ang gumamit ng paglalarawan para matukoy kung alin ang bawat hayop?"]]
+  },
+  "topic-g3-3": {
+    "ending": ["The child steps away from the puddle. A pair of dry socks will help once both feet are out of the water.", "Lumayo ang bata sa lusak. Makakatulong ang pares ng tuyong medyas kapag nakaalis na sa tubig ang dalawang paa."],
+    "clues": [["socks", "Tap what can replace the wet things worn inside the shoes.", "Pindutin ang maaaring ipalit sa mga basang isinusuot sa loob ng sapatos."], ["child", "Who can keep both feet dry by stepping away?", "Sino ang makapagpapatuyo ng dalawang paa kung lalayo sa lusak?"]]
+  },
+  "topic-g3-4": {
+    "ending": ["The group checks the jars on the table. They leave one empty to compare it with the jar that holds a seed.", "Sinuri ng pangkat ang mga garapon sa mesa. Iniwan nilang walang laman ang isa para maihambing sa garapong may buto."],
+    "clues": [["water", "Find the jar that is getting the next thing a seed needs.", "Hanapin ang garapong binibigyan ng susunod na kailangan ng buto."], ["empty", "Which jar did the group leave ready for comparison?", "Aling garapon ang iniwan ng pangkat para sa paghahambing?"]]
+  },
+  "topic-g3-5": {
+    "ending": ["Bea sorts the paper pieces by shape. Niko helps collect the last ones before the two friends head back.", "Pinaghiwa-hiwalay ni Bea ang mga piraso ng papel ayon sa hugis. Tumulong si Niko na pulutin ang mga natira bago sila bumalik."],
+    "clues": [["bea", "Find the pupil who needed help after the wind blew.", "Hanapin ang batang nangailangan ng tulong nang umihip ang hangin."], ["shapes", "What did the friends collect and sort?", "Ano ang pinulot at inayos ng magkaibigan?"]]
+  },
+  "topic-g3-6": {
+    "ending": ["Celia adds another comic to the basket that held one. Now she can use the plural word comics for that basket too.", "Nagdagdag si Celia ng isa pang komiks sa basket na may isa. Puwede na rin niyang tawaging mga komiks ang laman ng basket na iyon."],
+    "clues": [["celia", "Tap the pupil who checked how many books were in each basket.", "Pindutin ang batang nagsuri kung ilang aklat ang nasa bawat basket."], ["comic", "Which basket needed one more before Celia could use a plural?", "Aling basket ang kinailangang dagdagan bago gumamit si Celia ng salitang maramihan?"]]
+  },
+  "topic-g4-1": {
+    "ending": ["The group picks up a small sheet of paper. They try a larger heading on it before writing the final words on the sign.", "Pumulot ang pangkat ng maliit na papel. Sinubukan muna nila rito ang mas malaking pamagat bago isulat ang huling mga salita sa karatula."],
+    "clues": [["bucket", "Which tool holds the material that can cover the old lettering?", "Aling kagamitan ang lalagyan ng pantakip sa lumang mga titik?"], ["paper", "Find what the group used to test a heading before changing the sign.", "Hanapin ang ginamit ng pangkat para subukan ang pamagat bago palitan ang karatula."]]
+  },
+  "topic-g4-2": {
+    "ending": ["The group checks its plan. Tomorrow will start with a short talk. Yesterday, they left the rolled charts in the cabinet to keep them safe.", "Sinuri ng pangkat ang plano. Magsisimula bukas sa maikling pag-uulat. Kahapon, itinago nila ang nakarolyong tsart sa kabinet."],
+    "clues": [["school", "Find the part of the room that lets the learners see outside.", "Hanapin ang bahagi ng silid na pinagmamasdan ng mga bata palabas."], ["cabinet", "Which part of the picture shows where yesterday’s work was stored?", "Aling bahagi ng larawan ang nagpapakita ng pinagtaguan ng ginawa kahapon?"]]
+  },
+  "topic-g4-3": {
+    "ending": ["Dani looks up light and compares its meanings. The entries help her decide which meaning fits the story about a dark room.", "Hinanap ni Dani ang light at inihambing ang mga kahulugan nito. Nakatulong ang mga tala para malaman niya kung alin ang angkop sa kuwento tungkol sa madilim na silid."],
+    "clues": [["bag", "Find the item that could be described as light if it has little weight.", "Hanapin ang bagay na maaaring sabihing magaan kung kaunti ang bigat nito."], ["dictionary", "Where can Dani check the different meanings of a word?", "Saan maaaring tingnan ni Dani ang iba't ibang kahulugan ng salita?"]]
+  },
+  "topic-g4-4": {
+    "ending": ["The children compare the sunny side and the shaded side again. The seedlings that received more light show the taller growth.", "Muling inihambing ng mga bata ang maaraw at malilim na bahagi. Mas matangkad ang mga punlang nakatanggap ng mas maraming liwanag."],
+    "clues": [["small", "Tap the seedlings that grew less beside the shade.", "Pindutin ang mga punlang hindi gaanong lumaki sa may lilim."], ["large", "Which seedlings give the clearest evidence of taller growth?", "Aling mga punla ang pinakamalinaw na ebidensiya ng mas matangkad na paglaki?"]]
+  },
+  "topic-g4-5": {
+    "ending": ["Mara adds a last sentence to the plan. When a book comes back, pupils will return it to its labeled place so the next reader can find it.", "Nagdagdag si Mara ng huling pangungusap sa plano. Kapag naibalik ang aklat, ilalagay ito ng mga bata sa puwestong may etiketa para makita agad ng susunod na mambabasa."],
+    "clues": [["globe", "Find the round object useful for locating the Philippines.", "Hanapin ang bilog na bagay na magagamit para matukoy ang Pilipinas."], ["books", "Which part of the room will make it easier to find returned books?", "Aling bahagi ng silid ang magpapadaling hanapin ang mga naibalik na aklat?"]]
+  },
+  "topic-g4-6": {
+    "ending": ["One pupil adds a final comparison. A bird can rest in a nest, while a turtle moves through the water above the coral.", "Nagdagdag ang isang bata ng huling paghahambing. Maaaring magpahinga ang ibon sa pugad, samantalang lumalangoy ang pagong sa ibabaw ng bahura."],
+    "clues": [["nest", "Which feature in the forest gives the bird a place to rest?", "Aling bahagi ng kagubatan ang nagbibigay ng lugar na mapagpapahingahan ng ibon?"], ["turtle", "Which animal in the comparison moves above the coral?", "Aling hayop sa paghahambing ang gumagalaw sa ibabaw ng bahura?"]]
+  },
+  "topic-g5-1": {
+    "ending": ["Pia writes a final note about the walk. She explains that the group set off from the gate before they reached the stream.", "Sumulat si Pia ng huling tala tungkol sa paglalakad. Ipinaliwanag niyang umalis ang pangkat mula sa tarangkahan bago narating ang sapa."],
+    "clues": [["sun", "Which detail gives evidence that the group left at sunrise?", "Aling detalye ang ebidensiyang umalis ang pangkat sa pagsikat ng araw?"], ["gate", "Find the starting place that Pia identifies in her note.", "Hanapin ang lugar na sinabi ni Pia sa tala na pinagsimulan nila."]]
+  },
+  "topic-g5-2": {
+    "ending": ["The group saves the cardboard that can still be used for signs. They put only the scraps they cannot reuse in the waste bin.", "Itinabi ng pangkat ang kartong magagamit pa sa mga karatula. Tanging mga tirang hindi na magagamit muli ang inilagay nila sa basurahan."],
+    "clues": [["cartons", "Tap the material the group could turn into signs.", "Pindutin ang materyal na maaaring gawing karatula ng pangkat."], ["bin", "Which object is for what cannot be reused?", "Aling lalagyan ang para sa hindi na magagamit muli?"]]
+  },
+  "topic-g5-3": {
+    "ending": ["The pupils wait and explain the delay to one another. Because the water rose, mud covered part of the path they meant to take.", "Naghintay ang mga bata at ipinaliwanag sa isa't isa ang pagkaantala. Dahil tumaas ang tubig, natakpan ng putik ang bahagi ng daang dadaanan sana nila."],
+    "clues": [["pupils", "Who had to change plans because of the rain upstream?", "Sino ang kinailangang magbago ng plano dahil sa ulan sa itaas ng ilog?"], ["path", "Tap where the muddy effect of the rising water appeared.", "Pindutin ang kinaputikan dahil sa pagtaas ng tubig."]]
+  },
+  "topic-g5-4": {
+    "ending": ["Lara studies the leaves along the trail. They are wet, another clue that the ground can be slippery after rain.", "Pinagmasdan ni Lara ang mga dahon sa tabi ng daan. Basa ang mga ito, isa pang pahiwatig na maaaring madulas ang lupa pagkatapos umulan."],
+    "clues": [["pupil", "Who noticed the clue and worked out the word’s meaning?", "Sino ang nakapansin sa pahiwatig at nakaunawa sa kahulugan ng salita?"], ["plants", "Which detail gives another clue that rain has fallen?", "Aling detalye ang isa pang pahiwatig na umulan?"]]
+  },
+  "topic-g5-5": {
+    "ending": ["The group repairs the sheet again and then writes a clearer title. They use a marker because the audience must read it from a distance.", "Muling inayos ng pangkat ang papel at saka nagsulat ng mas malinaw na pamagat. Gumamit sila ng marker dahil kailangang mabasa ito ng mga manonood kahit malayo."],
+    "clues": [["tape", "Which tool can hold the torn edges together?", "Aling kagamitan ang maaaring magdikit sa magkabilang gilid ng punit?"], ["marker", "Find what the pupils chose because the title needed to be easy to read.", "Hanapin ang pinili ng mga bata dahil kailangang madaling mabasa ang pamagat."]]
+  },
+  "topic-g5-6": {
+    "ending": ["Alon later shows a revised entry to the pupils who watched the contest. This time he asks them which part they understand best.", "Kalaunan, ipinakita ni Alon ang binagong lahok sa mga batang nanood ng paligsahan. Tinanong niya kung aling bahagi ang pinakamalinaw sa kanila."],
+    "clues": [["winner", "Find the person the crowd watched when the result was announced.", "Hanapin ang taong pinanood ng mga bata nang ipahayag ang resulta."], ["onlookers", "Who could give Alon feedback after watching the contest?", "Sino ang maaaring magbigay kay Alon ng puna pagkatapos manood ng paligsahan?"]]
+  },
+  "topic-g6-1": {
+    "ending": ["Ana explains that the poster speaks to every pupil who uses the wash area. Even a pupil waiting for a turn can read the instruction and act on it later.", "Ipinaliwanag ni Ana na para sa bawat batang gumagamit ng hugasan ang poster. Kahit ang batang naghihintay ng pagkakataon ay makababasa ng utos at makasusunod dito mamaya."],
+    "clues": [["other", "Find another person in the intended audience, besides the pupil using the tap.", "Hanapin ang isa pang taong pinatutungkulan ng poster bukod sa batang gumagamit ng gripo."]]
+  },
+  "topic-g6-2": {
+    "ending": ["The pupils prepare to check the claim themselves. They bring a blank notebook to record what they observe and compare it with the report.", "Naghanda ang mga bata na suriin mismo ang pahayag. Nagdala sila ng blangkong kuwaderno para itala ang obserbasyon at ihambing ito sa ulat."],
+    "clues": [["notebook", "Tap what the pupils can use to collect their own evidence.", "Pindutin ang maaaring gamitin ng mga bata para tipunin ang sarili nilang ebidensiya."]]
+  },
+  "topic-g6-3": {
+    "ending": ["The class rehearses the scene again. The pupil who speaks softly pauses first, giving the audience time to notice why the voice must stay low.", "Muling inensayo ng klase ang tagpo. Huminto sandali ang batang magsasalita nang mahina para mapansin muna ng mga manonood kung bakit kailangang hinaan ang boses."],
+    "clues": [["speaker", "Which character should pause before speaking softly in the rehearsal?", "Aling tauhan ang dapat huminto sandali bago magsalita nang mahina sa ensayo?"]]
+  },
+  "topic-g6-4": {
+    "ending": ["A moment later the hallway becomes quieter. Cara can finally cross and reach the classroom doorway without pushing past anyone.", "Maya-maya ay tumahimik ang pasilyo. Sa wakas, nakatawid si Cara at narating ang pintuan ng silid-aralan nang hindi kinakailangang sumingit."],
+    "clues": [["door", "Find where Cara could go when the figurative “river” of voices slowed down.", "Hanapin ang napuntahan ni Cara nang humina ang matalinghagang “ilog” ng mga boses."]]
+  },
+  "topic-g6-5": {
+    "ending": ["Rosa looks up and sees the moon above the bamboo. Its light is real, even in a story where a lantern says words no real lantern could speak.", "Tumingala si Rosa at nakita ang buwan sa ibabaw ng kawayan. Totoo ang liwanag nito kahit sa kuwentong nakapagsasalita ang lampara."],
+    "clues": [["moon", "Tap the realistic source of light in the night sky.", "Pindutin ang makatotohanang pinagmumulan ng liwanag sa kalangitan sa gabi."]]
+  },
+  "topic-g6-6": {
+    "ending": ["The council members check that the proposal gives a reason and points to a possible location. Then they prepare to share the claim with their classmates.", "Sinuri ng mga kasapi ng konseho kung may dahilan ang mungkahi at may tinutukoy na posibleng lugar. Pagkatapos ay naghanda silang ibahagi ang pahayag sa mga kaklase."],
+    "clues": [["group", "Find who turns the evidence into a claim for the class to consider.", "Hanapin kung sino ang bumubuo ng pahayag mula sa ebidensiya para mapag-isipan ng klase."]]
+  }
+}

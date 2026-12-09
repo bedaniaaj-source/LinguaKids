@@ -1,0 +1,81 @@
+.swal2-popup.student-practice-alert {
+  width: min(27rem, 100%);
+  border: 2px solid #e8c473;
+  border-radius: 24px;
+  background: #fffaf0;
+  color: #224339;
+}
+
+.student-practice-alert .swal2-title {
+  color: inherit;
+  font-family: Baloo, 'Nunito Variable', system-ui, sans-serif;
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  line-height: 1.15;
+}
+
+.student-practice-alert .swal2-html-container { color: #3c584f; }
+
+.student-practice-alert .swal2-actions {
+  display: flex;
+  gap: 10px;
+  padding-inline: 14px;
+}
+
+.student-alert-primary,
+.student-alert-secondary {
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1px solid #226b56;
+  border-bottom-width: 3px;
+  border-radius: 12px;
+  background: #126552;
+  color: #fff;
+  font: 800 1rem/1.2 'Nunito Variable', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.student-alert-secondary {
+  border-color: #dec089;
+  background: #fff1ce;
+  color: #47341b;
+}
+
+.student-alert-primary:focus-visible,
+.student-alert-secondary:focus-visible { outline: 3px solid #955a16; outline-offset: 2px; }
+
+.swal2-popup.student-activity-alert {
+  border: 2px solid #80b997;
+  border-radius: 18px;
+  background: #f1fbef;
+  color: #224339;
+  pointer-events: none;
+}
+
+.student-activity-alert .swal2-title::before {
+  content: '✓' / '';
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-inline-end: .5em;
+  border-radius: 50%;
+  background: #126552;
+  color: white;
+}
+
+.student-practice-alert-enter { animation: student-alert-pop .25s ease-out both; }
+.student-activity-alert-enter { animation: student-alert-pop .36s cubic-bezier(.2, .85, .35, 1.45) both; }
+
+@keyframes student-alert-pop {
+  from { opacity: 0; transform: translateY(8px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+:root[data-reduced-motion='true'] .student-activity-alert *,
+:root[data-reduced-motion='true'] .student-practice-alert * { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .student-practice-alert-enter,
+  .student-activity-alert-enter,
+  .student-activity-alert * { animation: none !important; }
+}

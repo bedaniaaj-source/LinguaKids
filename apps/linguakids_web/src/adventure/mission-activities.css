@@ -1,0 +1,222 @@
+/* The same saved progress appears in the trail and inside its activities. */
+.mission-progress {
+  display: grid;
+  gap: 7px;
+  color: #274737;
+}
+.mission-progress-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font: 800 .94rem/1.35 'Nunito Variable', 'Segoe UI', sans-serif;
+}
+.mission-progress progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+  overflow: hidden;
+  background: #d8e6ce;
+  color: #3f783b;
+}
+.mission-progress progress::-webkit-progress-bar { background: #d8e6ce; }
+.mission-progress progress::-webkit-progress-value { background: #3f783b; border-radius: 999px; }
+.mission-progress progress::-moz-progress-bar { background: #3f783b; border-radius: 999px; }
+
+.mission-trail-intro { display: grid; justify-items: start; gap: 8px; margin-bottom: 18px; }
+.mission-trail-intro p { margin: 0; }
+.mission-trail-list {
+  list-style: none;
+  padding: 0;
+  margin: 19px 0 0;
+  display: grid;
+  gap: 9px;
+}
+.mission-trail-stop {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border: 1px solid #d9e4d0;
+  border-radius: 15px;
+  background: #f7faf2;
+}
+.mission-trail-stop[aria-current="step"] { border: 2px solid #568453; background: #f0f8e7; }
+.mission-trail-stop.is-completed { background: #eef8eb; }
+.mission-stop-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  font-size: 1.35rem;
+  border-radius: 12px;
+  background: #fff0c7;
+}
+.mission-stop-copy { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.mission-stop-copy strong { line-height: 1.35; }
+.mission-stop-copy small, .mission-stop-copy span, .mission-stop-status { font-size: .84rem; color: #475e4f; }
+.mission-stop-status.done { font-weight: 850; color: #31633b; }
+.mission-trail-stop .quest-primary { min-height: 44px; padding: 6px 12px; font-size: 1rem; }
+
+.reader-mission {
+  display: grid;
+  gap: 8px;
+  padding: 13px 16px;
+  margin: 0 0 16px;
+  border: 1px solid #d5e4c8;
+  background: #f3f9ec;
+  color: #244539;
+  border-radius: 16px;
+}
+.reader-mission-title { display: flex; align-items: baseline; gap: 8px; overflow-wrap: anywhere; }
+.mission-slide-top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  margin-bottom: 12px;
+}
+.mission-slide-top > span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e6efdb;
+  color: #294435;
+  font-weight: 800;
+}
+.mission-slide-top .field { min-width: min(100%,150px); margin: 0; }
+.mission-slide-content {
+  display: grid;
+  grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #e9dfc5;
+  border-radius: 20px;
+  background: #fff9e9;
+  color: #253e34;
+}
+.mission-slide-art { min-width: 0; overflow: hidden; border-radius: 14px; }
+.mission-slide-art svg { display: block; max-width: 100%; height: auto; }
+.mission-slide-copy { display: grid; gap: 10px; }
+.mission-slide-copy article { background: white; border-radius: 14px; padding: 10px 13px; }
+.mission-slide-copy h3 { margin: 0 0 4px; color: #244735; font-size: 1.24rem; }
+.mission-slide-copy p { margin: 0 0 6px; font-size: clamp(1rem,1.8vw,1.17rem); line-height: 1.55; overflow-wrap: anywhere; }
+.mission-word-preview { padding: 12px 0 0; }
+.mission-word-preview h3, .mission-word-preview p { margin: 0 0 6px; color: #30463a; }
+.mission-word-preview h3 { font-size: 1.09rem; }
+.mission-word-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,110px),1fr)); gap: 8px; }
+.mission-word-cards button {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 7px;
+  border: 1px solid #c1d8ae;
+  border-bottom: 3px solid #aac28f;
+  border-radius: 12px;
+  background: #f1f8e9;
+  color: #284337;
+  line-height: 1.25;
+  font: 800 1.05rem/1.3 'Nunito Variable', 'Segoe UI', sans-serif;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.mission-word-cards button[aria-pressed="true"] {
+  background: #ffedb8;
+  border-color: #c89949;
+}
+.mission-word-cards button span { font-size: .9rem; font-weight: 650; }
+.mission-match {
+  padding: clamp(10px, 2vw, 18px);
+  border: 1px solid #d6bb83;
+  border-radius: 20px;
+  background: #fffbeb;
+}
+.mission-match-instructions { margin: .65rem 0; color: #4d4736; }
+.mission-match-board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(34px, 11%, 108px);
+  padding: clamp(5px, 2%, 15px);
+  border: 1px solid #cde1d4;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #eef6e6, #fdf9e9 49%, #e5f3f4);
+}
+.mission-match-column {
+  display: grid;
+  row-gap: 8px;
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+.mission-match-column h3 {
+  margin: 0;
+  color: #345348;
+  font-weight: 900;
+  font-size: clamp(.95rem, 2vw, 1.1rem);
+  text-align: center;
+}
+.mission-match-column button {
+  --port-offset: -9px;
+  position: relative;
+  z-index: 1;
+  min-inline-size: 0;
+  min-block-size: 48px;
+  padding: 5px clamp(7px, 1.5vw, 15px);
+  border: 2px solid #b6cdaa;
+  border-bottom-width: 4px;
+  border-radius: 13px;
+  background: #fffef6;
+  color: #213f35;
+  font: 850 clamp(1rem, 2.5vw, 1.3rem)/1.22 'Nunito Variable', 'Segoe UI', sans-serif;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.mission-match-column:nth-child(2) button { border-color: #abcbd1; }
+.mission-match-column button:focus-visible { outline: 3px solid #275d73; outline-offset: 3px; }
+.mission-match-column button[aria-pressed="true"] { background: #ffeba6; border-color: #af7025; }
+.mission-match-column button[data-matched="true"] { background: #e3f5e1; border-color: #59936d; }
+.mission-match-column button[aria-disabled="true"] { cursor: default; }
+.mission-match-column button[data-retry="true"] { background: #ffe9df; border-color: #a94d41; }
+.mission-match-check { color: #196644; font-weight: 950; }
+.mission-match-column i[data-match-port] {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  border: 2px solid #845c31;
+  border-radius: 50%;
+  background: #ffe4a0;
+  pointer-events: none;
+}
+.mission-match-column i[data-match-port="clue"] { right: var(--port-offset); }
+.mission-match-column i[data-match-port="answer"] { left: var(--port-offset); }
+.mission-match-column button[data-matched="true"] i { border-color: #275f48; background: #a6dec0; }
+.mission-match-ropes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mission-match-ropes path { fill: none; stroke: #1d5d49; stroke-width: 7px; stroke-linecap: round; }
+.mission-match-ropes path + path { stroke: #8dd3ab; stroke-width: 2px; stroke-dasharray: 3 5; }
+.mission-match-ropes [data-match-rope="retry"] path { stroke: #b2523f; stroke-width: 4px; stroke-dasharray: 4 5; }
+.mission-match-ropes [data-match-rope="retry"] path + path { display: none; }
+.mission-match-finished { margin: .65rem 0 0; color: #30623a; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) .mission-match-ropes [data-match-rope="solved"] {
+    animation: mission-rope-connect .26s ease-out both;
+  }
+}
+@keyframes mission-rope-connect { from { opacity: .25; } to { opacity: 1; } }
+.celebration .mission-result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 550px) {
+  .mission-slide-content { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 9px; }
+  .mission-slide-art { max-width: min(100%,235px); justify-self: center; }
+  .mission-trail-stop { gap: 8px; padding: 9px; }
+  .mission-stop-icon { inline-size: 32px; block-size: 32px; font-size: 1.08rem; }
+  .mission-trail-stop .quest-primary { font-size: .9rem; padding: 5px 8px; }
+}

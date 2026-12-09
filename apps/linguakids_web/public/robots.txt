@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://linguakids-production.up.railway.app/sitemap.xml

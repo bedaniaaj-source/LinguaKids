@@ -1,0 +1,46 @@
+.install-entry { min-height: 44px; }
+.auth-install-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+:root:root .public-auth-refresh .auth-install-tools .back-link { margin: 0; }
+:root:root dialog.install-app-sheet {
+  inset: 0;
+  width: min(440px, calc(100vw - 24px));
+  margin: auto;
+  padding: 22px;
+  background: #fff;
+  color: #163d3a;
+  border: 1px solid #c8ded7;
+  border-radius: 18px;
+}
+.install-app-sheet .modal-head { gap: 10px; margin-bottom: 9px; }
+.install-app-sheet .modal-head h2 { display: flex; align-items: center; gap: 11px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.install-app-symbol { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #c8ded7; }
+.install-app-sheet .modal-head .icon-button { flex: 0 0 44px; min-height: 44px; }
+.install-app-sheet > p { margin: 0 0 12px; font-size: .93rem; line-height: 1.5; }
+.install-steps, .install-benefits { margin: 0; padding: 13px 14px 13px 34px; background: #f1f8f5; border-radius: 12px; line-height: 1.5; }
+.install-benefits { list-style: none; padding-left: 14px; }
+.install-benefits li { display: flex; align-items: baseline; gap: 9px; }
+.install-browser-note { padding-inline: 14px; }
+.install-app-sheet [role="status"] { overflow-wrap: anywhere; }
+.install-benefits svg { flex-shrink: 0; align-self: center; color: #087c61; }
+.install-app-sheet li + li { margin-top: 8px; }
+.install-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.install-actions .button { min-height: 44px; }
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  :root:root dialog.install-app-sheet {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 18px);
+    margin: 0;
+    border-radius: 20px 20px 0 0;
+    padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  }
+  .install-actions .button { flex: 1 1 auto; }
+}

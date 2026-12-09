@@ -1,0 +1,47 @@
+/* The installed splash covers app initialization and releases the screen as soon as it is ready. */
+.app-launch-intro[hidden] { display: none; }
+.app-launch-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  color: #123f43;
+  background: radial-gradient(ellipse at 50% 32%, #fffdf4 5%, #f9ebc5 50%, #ccede0 100%);
+  pointer-events: none;
+}
+.app-launch-intro.is-ready { animation: lk-launch-out 220ms ease-in both; }
+.app-launch-identity {
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  animation: lk-launch-in 580ms cubic-bezier(.2,.65,.25,1) both;
+}
+.app-launch-identity img {
+  border-radius: 22px;
+  box-shadow: 0 12px 30px #18574b25;
+}
+.app-launch-identity strong {
+  font: 800 clamp(2rem, 9vw, 3rem)/1.1 system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+.app-launch-identity span {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font: 600 .9rem system-ui, sans-serif;
+}
+.app-launch-identity i {
+  width: .36rem;
+  height: .36rem;
+  border-radius: 50%;
+  background: #956126;
+}
+@keyframes lk-launch-in {
+  from { opacity: 0; transform: translateY(12px) scale(.93); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes lk-launch-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .app-launch-identity, .app-launch-intro.is-ready { animation-duration: 1ms; }
+}

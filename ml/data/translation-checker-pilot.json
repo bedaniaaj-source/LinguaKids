@@ -1,0 +1,282 @@
+{
+  "1": {
+    "prompt": "The map is under the table.",
+    "hints": [
+      "Keep both the object and the place in your translation.",
+      "Isalin kung ano ang bagay at kung nasaan ito.",
+      "Check what “under” means and what is under the table.",
+      "Balikan ang kahulugan ng “under” at kung anong bagay ang nasa ilalim."
+    ],
+    "complete": [
+      "Nasa ilalim ng mesa ang mapa.",
+      "Ang mapa ay nasa ilalim ng mesa.",
+      "Sa ilalim ng mesa ang mapa.",
+      "Nasa ilalim ng lamesa ang mapa.",
+      "Ang mapa ay nasa ilalim ng lamesa.",
+      "Makikita ang mapa sa ilalim ng mesa.",
+      "Sa ilalim ng lamesa makikita ang mapa.",
+      "Ang mapa ay makikita sa ilalim ng mesa."
+    ],
+    "missing": [
+      "Nasa ilalim ng mesa.",
+      "Nasa ilalim ng lamesa.",
+      "Ang mapa.",
+      "Ang mapa ay nasa ilalim.",
+      "Sa ilalim ng lamesa.",
+      "Makikita ang mapa.",
+      "Sa ilalim ng mesa.",
+      "Ang mapa ay makikita."
+    ],
+    "changed": [
+      "Nasa ibabaw ng mesa ang mapa.",
+      "Ang mapa ay nasa ibabaw ng mesa.",
+      "Nasa tabi ng lamesa ang mapa.",
+      "Nasa ilalim ng mesa ang aklat.",
+      "Ang aklat ay nasa ilalim ng lamesa.",
+      "Wala sa ilalim ng mesa ang mapa.",
+      "Nasa mesa ang mapa.",
+      "Ang mapa ay wala sa ilalim ng mesa.",
+      "Nasa ilalim ng mesa ang pusa.",
+      "Sa tabi ng mesa makikita ang mapa.",
+      "Nasa ilalim ng mapa ang mesa."
+    ]
+  },
+  "2": {
+    "prompt": "There are two pencils in the bag.",
+    "hints": [
+      "Include the number, the object, and its place.",
+      "Isama ang bilang, ang bagay, at ang kinalalagyan nito.",
+      "Check how many pencils the sentence mentions.",
+      "Tingnan ulit kung ilang lapis ang nasa pangungusap."
+    ],
+    "complete": [
+      "May dalawang lapis sa bag.",
+      "Nasa bag ang dalawang lapis.",
+      "Ang dalawang lapis ay nasa bag.",
+      "Mayroong dalawang lapis sa bag.",
+      "Sa bag ay may dalawang lapis.",
+      "Dalawang lapis ang nasa bag.",
+      "Nasa supot ang dalawang lapis.",
+      "May dalawang lapis sa supot."
+    ],
+    "missing": [
+      "May lapis sa bag.",
+      "May dalawang lapis.",
+      "Dalawang lapis.",
+      "Mayroong lapis sa bag.",
+      "Sa bag ay may lapis.",
+      "Nasa bag.",
+      "May mga lapis sa supot.",
+      "Mga lapis ang nasa bag.",
+      "Ang lapis ay nasa bag."
+    ],
+    "changed": [
+      "May tatlong lapis sa bag.",
+      "Nasa bag ang isang lapis.",
+      "Walang lapis sa bag.",
+      "May dalawang aklat sa bag.",
+      "Dalawang lapis ang nasa mesa.",
+      "Nasa tabi ng bag ang dalawang lapis.",
+      "May isang lapis sa supot.",
+      "Ang tatlong lapis ay nasa bag.",
+      "May dalawang lapis sa kahon."
+    ]
+  },
+  "3": {
+    "prompt": "Mia did not open the box.",
+    "hints": [
+      "Include who, the action, and what the action was about.",
+      "Isama kung sino, ano ang ginawa, at anong bagay ang tinutukoy.",
+      "Reread “did not open”. Check whether the box was opened.",
+      "Basahin ulit ang “did not open”. Tingnan kung binuksan ang kahon."
+    ],
+    "complete": [
+      "Hindi binuksan ni Mia ang kahon.",
+      "Ang kahon ay hindi binuksan ni Mia.",
+      "Si Mia ay hindi nagbukas ng kahon.",
+      "Hindi nagbukas si Mia ng kahon.",
+      "Ang kahon ay hindi inabri ni Mia.",
+      "Hindi binuksan ni Mia ang nasabing kahon.",
+      "Hindi nagbukas ng nasabing kahon si Mia.",
+      "Hindi nagbukas ng kahon ang batang si Mia.",
+      "Hindi nagbukas ng kahon si Mia.",
+      "Si Mia ay hindi nagbukas ng nasabing kahon.",
+      "Hindi binuksan ni Mia ang kahong iyon."
+    ],
+    "missing": [
+      "Hindi binuksan ang kahon.",
+      "Hindi nagbukas ng kahon.",
+      "Hindi binuksan ni Mia.",
+      "Hindi nagbukas si Mia.",
+      "Hindi binuksan.",
+      "Ang kahon.",
+      "Si Mia.",
+      "Hindi nabuksan ang kahon.",
+      "Ang kahon ay hindi nabuksan."
+    ],
+    "changed": [
+      "Binuksan ni Mia ang kahon.",
+      "Nagbukas si Mia ng kahon.",
+      "Ang kahon ay binuksan ni Mia.",
+      "Hindi isinara ni Mia ang kahon.",
+      "Hindi binuksan ni Mia ang pinto.",
+      "Hindi binuksan ni Ana ang kahon.",
+      "Isinara ni Mia ang kahon.",
+      "Si Mia ay nagbukas ng kahon.",
+      "Hindi binuksan ng kahon si Mia.",
+      "Hindi binuksan ni Mia ang aklat.",
+      "Si Ana ay hindi nagbukas ng kahon.",
+      "Ang kahon ay hindi nagbukas si Mia.",
+      "Hindi nagbukas ang kahon para kay Mia.",
+      "Ang kahon ay hindi nagbukas ni Mia.",
+      "Hindi nagbukas ng kahon si Ana.",
+      "Hindi nagbukas ng pinto si Mia.",
+      "Si Mia ay hindi nagbukas ng anumang bagay."
+    ]
+  },
+  "4": {
+    "prompt": "The pupils read before they play.",
+    "hints": [
+      "Include the two activities and their order.",
+      "Isama ang dalawang gawain at kung alin ang nauna.",
+      "Check which activity comes first in the original.",
+      "Balikan kung aling gawain ang nauna sa orihinal."
+    ],
+    "complete": [
+      "Nagbabasa ang mga mag-aaral bago sila maglaro.",
+      "Bago sila maglaro, nagbabasa ang mga mag-aaral.",
+      "Ang mga mag-aaral ay nagbabasa bago maglaro.",
+      "Nagbabasa muna ang mga bata saka sila naglalaro.",
+      "Nagbabasa muna ang mga mag-aaral bago maglaro.",
+      "Bago maglaro ang mga bata, nagbabasa muna sila.",
+      "Una silang nagbabasa at saka naglalaro ang mga bata."
+    ],
+    "missing": [
+      "Nagbabasa ang mga mag-aaral.",
+      "Ang mga bata ay naglalaro.",
+      "Nagbabasa at naglalaro ang mga bata.",
+      "Nagbabasa muna ang mga mag-aaral.",
+      "Bago sila maglaro.",
+      "Naglalaro ang mga mag-aaral.",
+      "Ang mga bata ay nagbabasa."
+    ],
+    "changed": [
+      "Naglalaro ang mga mag-aaral bago sila magbasa.",
+      "Bago sila magbasa, naglalaro ang mga mag-aaral.",
+      "Ang mga mag-aaral ay naglalaro bago magbasa.",
+      "Naglalaro muna ang mga bata saka sila nagbabasa.",
+      "Naglalaro muna ang mga mag-aaral bago magbasa.",
+      "Bago magbasa ang mga bata, naglalaro muna sila.",
+      "Nagbabasa sila pagkatapos maglaro.",
+      "Una silang naglalaro at saka nagbabasa ang mga bata."
+    ]
+  },
+  "5": {
+    "prompt": "The group moved the seedlings because the tray had cracked.",
+    "hints": [
+      "Include the action and the reason.",
+      "Isama ang ginawa ng pangkat at ang dahilan nito.",
+      "Check what cracked and why they moved the seedlings.",
+      "Tingnan kung ano ang nabiyak at bakit inilipat ang mga punla."
+    ],
+    "complete": [
+      "Inilipat ng pangkat ang mga punla dahil nabiyak ang lalagyan.",
+      "Dahil nabiyak ang lalagyan, inilipat ng pangkat ang mga punla.",
+      "Inilipat ng grupo ang mga punla kasi nabiyak ang lalagyan.",
+      "Inilipat ng pangkat ang mga punla dahil may bitak ang lalagyan.",
+      "Dahil may bitak ang trey, inilipat ng grupo ang mga punla.",
+      "Inilipat ng grupo ang mga punla sapagkat nagkaroon ng bitak ang lalagyan."
+    ],
+    "missing": [
+      "Inilipat ng pangkat ang mga punla.",
+      "Inilipat ng grupo ang mga punla.",
+      "Nabiyak ang lalagyan.",
+      "May bitak ang trey.",
+      "Inilipat ang mga punla dahil nabiyak ang lalagyan.",
+      "Nagkaroon ng bitak ang lalagyan.",
+      "Inilipat ng pangkat ang mga punla dahil sa lalagyan."
+    ],
+    "changed": [
+      "Inilipat ng pangkat ang mga punla dahil marumi ang lalagyan.",
+      "Inilipat ng grupo ang mga punla dahil nabiyak ang mesa.",
+      "Iniwan ng pangkat ang mga punla dahil nabiyak ang lalagyan.",
+      "Hindi inilipat ng pangkat ang mga punla kahit nabiyak ang lalagyan.",
+      "Nabiyak ang lalagyan dahil inilipat ng pangkat ang mga punla.",
+      "Dahil marumi ang trey, inilipat ng grupo ang mga punla.",
+      "Iniwan ng grupo ang mga punla dahil may bitak ang trey.",
+      "Dahil inilipat ng pangkat ang mga punla, nabiyak ang lalagyan.",
+      "Nabiyak ang lalagyan kasi inilipat ng grupo ang mga punla."
+    ]
+  },
+  "daily": {
+    "I see a red bag.": {
+      "hints": [
+        "Include what you see and its color.",
+        "Isama kung ano ang nakikita mo at ang kulay nito.",
+        "Check who sees the bag and what color it is.",
+        "Tingnan kung sino ang nakakakita ng bag at kung ano ang kulay nito."
+      ],
+      "missing": [
+        "May nakikita akong bag.",
+        "Nakikita ko ang bag.",
+        "Bag ang nakikita ko.",
+        "Nakakakita ako ng bag.",
+        "Pulang bag.",
+        "Nakikita ko.",
+        "May nakikita ako.",
+        "Nakikita ko ang pula."
+      ],
+      "changed": [
+        "May nakikita akong asul na bag.",
+        "Nakikita ko ang asul na bag.",
+        "Pulang bag ang nakikita mo.",
+        "Nakikita mo ang pulang bag.",
+        "Hindi ko nakikita ang pulang bag.",
+        "May nakikita akong pulang sapatos.",
+        "Mayroon akong pulang bag.",
+        "Nakikita ko ang dalawang pulang bag.",
+        "Nakikita ko ang bag na asul.",
+        "Asul na bag ang nakikita ko.",
+        "Pulang bag ang nakita ko.",
+        "Nakikita niya ang pulang bag."
+      ]
+    }
+  },
+  "6": {
+    "prompt": "Although the rain stopped, the path remained slippery.",
+    "hints": [
+      "Include what happened to the rain and what the path was like afterward.",
+      "Isama ang nangyari sa ulan at ang kalagayan ng daan pagkatapos nito.",
+      "Check whether the rain continued and whether the path stayed slippery.",
+      "Tingnan kung nagpatuloy ang ulan at kung nanatiling madulas ang daan."
+    ],
+    "complete": [
+      "Kahit tumigil na ang ulan, nanatiling madulas ang daan.",
+      "Bagaman huminto na ang ulan, madulas pa rin ang daan.",
+      "Madulas pa rin ang daan kahit tumila na ang ulan.",
+      "Tumigil na ang ulan, pero madulas pa rin ang landas.",
+      "Nanatiling madulas ang landas kahit huminto na ang ulan.",
+      "Bagama’t tumila na ang ulan, madulas pa rin ang landas."
+    ],
+    "missing": [
+      "Tumigil na ang ulan.",
+      "Nanatiling madulas ang daan.",
+      "Madulas pa rin ang landas.",
+      "Huminto na ang ulan.",
+      "Tumila na ang ulan.",
+      "Kahit tumigil na ang ulan.",
+      "Madulas ang daan."
+    ],
+    "changed": [
+      "Kahit tumigil na ang ulan, hindi na madulas ang daan.",
+      "Madulas pa rin ang daan habang patuloy ang ulan.",
+      "Tumigil na ang ulan at natuyo na ang landas.",
+      "Bagaman huminto na ang ulan, tuyo na ang daan.",
+      "Huminto ang ulan kaya hindi na madulas ang daan.",
+      "Patuloy ang ulan, pero madulas pa rin ang landas.",
+      "Hindi pa tumitigil ang ulan at madulas pa rin ang daan.",
+      "Tumigil na ang ulan pero tuyo na ang landas.",
+      "Tumila na ang ulan ngunit tuyo na ang landas."
+    ]
+  }
+}

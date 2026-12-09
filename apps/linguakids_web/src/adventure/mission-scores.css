@@ -1,0 +1,39 @@
+.mission-score-report { display: grid; gap: 16px; }
+.mission-score-filter {
+  display: grid;
+  grid-template-columns: minmax(120px,.75fr) minmax(180px,1.5fr) minmax(150px,1fr);
+  align-items: end;
+  gap: 12px;
+}
+.mission-score-filter :is(.field,.search) { margin: 0; min-width: 0; width: 100%; }
+.mission-score-filter select { width: 100%; }
+.mission-score-roster > header { margin-bottom: 12px; }
+.mission-score-roster > header :is(h3,p) { margin: 0; }
+.mission-score-roster > header p { margin-top: 4px; }
+.mission-score-table { width: 100%; table-layout: fixed; }
+.mission-score-table :is(th,td) { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.mission-score-table :is(th,td):last-child { width: 35%; }
+.mission-score-detail > summary { cursor: pointer; min-height: 32px; }
+.mission-score-detail small { display: block; font-size: .8rem; color: #475569; }
+.mission-score-detail ul { display: grid; gap: 7px; margin: 5px 0 0; padding: 0; list-style: none; }
+.mission-score-detail li { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid #e2e8f0; }
+.mission-score-detail li > strong { text-align: right; }
+.student-journey-summary { display: grid; gap: 13px; }
+.student-journey-overview { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; border: 1px solid #a7d9c3; border-radius: 13px; background: #edf9f3; color: #164f45; }
+.student-journey-overview strong { display: block; }
+.student-journey-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.student-journey-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; align-items: center; border: 1px solid #dbe6e3; border-radius: 12px; padding: 12px; }
+.student-journey-list li[data-state='active'] { border-color: #73b69c; background: #f4fbf8; }
+.student-journey-list li strong { display: block; overflow-wrap: anywhere; }
+.student-journey-list li small { color: #475569; }
+.student-journey-score { grid-column: 1 / -1; color: #205e4c; font-weight: 700; }
+
+@media (max-width: 620px) {
+  .mission-score-filter { grid-template-columns: minmax(0,1fr); }
+  .mission-score-table, .mission-score-table tbody { display: block; }
+  .mission-score-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mission-score-table tbody > tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; border: 1px solid #dbe6e3; border-radius: 12px; padding: 10px; margin-bottom: 9px; }
+  .mission-score-table tbody :is(th,td) { border: 0; padding: 0; }
+  .mission-score-table tbody :is(th,td:last-child) { grid-column: 1 / -1; width: auto; }
+  .mission-score-table td::before { content: attr(data-label); display: block; color: #475569; font-size: .76rem; font-weight: 650; }
+}

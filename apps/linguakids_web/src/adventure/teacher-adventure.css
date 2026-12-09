@@ -1,0 +1,7 @@
+.teacher-adventure>.field{max-width:320px}.teacher-adventure>.actions{margin:18px 0;flex-wrap:wrap}.adventure-edit-level{margin:18px 0}.adventure-edit-level>.field{margin-bottom:10px}.adventure-edit-level ol{list-style:none;padding:0}.adventure-edit-step{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #e8e3d8}.adventure-edit-step>span{display:grid;gap:4px;min-width:0}.adventure-edit-step strong{font-size:14px;overflow-wrap:anywhere}.adventure-edit-step small{color:#77705e;font-size:11px}.adventure-edit-step .field>span{font-size:10px}.adventure-edit-step .field{max-width:120px}.adventure-edit-step .actions{flex-wrap:nowrap;align-items:flex-end}.adventure-learner{padding:15px 0;border-bottom:1px solid #e8e3d8}.adventure-learner summary{cursor:pointer;padding:8px 0}.teacher-adventure table{min-width:580px}@media(max-width:650px){.adventure-edit-step{align-items:flex-start;flex-direction:column}.adventure-edit-step .actions{width:100%;justify-content:flex-end}.teacher-adventure>.actions>.button{flex:1 1 150px}}
+.adventure-difficulty-group{margin-block:24px}
+.adventure-difficulty-group h3{display:flex;align-items:center;gap:10px;text-transform:capitalize}
+.adventure-difficulty-group h3 small{font-size:.875rem;color:var(--muted)}
+.adventure-difficulty-group .adventure-edit-level{margin-block:10px}
+.adventure-edit-level summary{cursor:pointer;line-height:1.5;overflow-wrap:anywhere}
+.adventure-edit-level summary small{margin-inline-start:8px}

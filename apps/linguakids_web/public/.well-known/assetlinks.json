@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ph.linguakids.android",
+      "sha256_cert_fingerprints": [
+        "3C:DB:27:42:E8:6B:B7:6F:30:68:B2:E3:0E:65:62:7E:A5:F9:EE:5E:A5:EC:3C:7A:8A:44:60:3D:3B:9F:BB:36"
+      ]
+    }
+  }
+]

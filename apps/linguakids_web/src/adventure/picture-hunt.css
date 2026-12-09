@@ -1,0 +1,128 @@
+.picture-hunt {
+  align-self: start;
+  min-inline-size: 0;
+  padding: clamp(.65rem, 1.5vw, 1rem);
+  border: 1px solid #b7dbce;
+  border-radius: 18px;
+  background: #f3faf4;
+  color: #164539;
+}
+
+.picture-hunt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+}
+.picture-hunt-header h3 { margin: 0; font-weight: 900; font-size: clamp(1rem, 2vw, 1.32rem); }
+.picture-hunt-header span { font-weight: 850; white-space: nowrap; }
+.picture-hunt-clue {
+  margin: .45rem 0 .65rem;
+  font-size: clamp(1.03rem, 2vw, 1.35rem);
+  font-weight: 780;
+  line-height: 1.32;
+}
+
+.picture-hunt-image {
+  position: relative;
+  isolation: isolate;
+  inline-size: min(100%, 66dvh);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #568f7c;
+  border-radius: 13px;
+  background: #ccdfcd;
+}
+.picture-hunt-image img { display: block; inline-size: 100%; block-size: auto; }
+.mission-story-scene button.picture-hunt-spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+.mission-story-scene button.picture-hunt-spot:is(:hover, :focus-visible):not([aria-disabled="true"]) {
+  border-color: #fffdf6;
+  background: #fff5d525;
+  z-index: 1;
+}
+.mission-story-scene button.picture-hunt-spot[aria-disabled="true"] { cursor: default; }
+.mission-story-scene button.picture-hunt-spot[data-state="found"] {
+  border-color: #68df9d;
+  background: #14a56a24;
+}
+.mission-story-scene button.picture-hunt-spot[data-state="retry"] {
+  border-color: #ffc1a9;
+  background: #a835272c;
+}
+.picture-hunt-marker {
+  display: grid;
+  place-items: center;
+  inline-size: 17px;
+  block-size: 17px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #155d4cc4;
+  color: #fff;
+  box-shadow: 0 0 0 2px #16392f92;
+  pointer-events: none;
+}
+.picture-hunt-spot[data-state] .picture-hunt-marker {
+  inline-size: 30px;
+  block-size: 30px;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+.picture-hunt-spot[data-state="found"] .picture-hunt-marker { background: #087947; }
+.picture-hunt-spot[data-state="retry"] .picture-hunt-marker { background: #a13e25; }
+.picture-hunt-spot[data-latest="true"] .picture-hunt-marker { animation: picture-hunt-pop 380ms ease-out; }
+
+.picture-hunt-tail {
+  position: absolute;
+  left: 6.5%;
+  bottom: 37%;
+  inline-size: 3.4%;
+  block-size: 19%;
+  border: 1px solid #b26823;
+  border-radius: 74% 52% 32% 38%;
+  background: repeating-linear-gradient(160deg, #eda748 0 19%, #bf6b21 20% 32%, #eca949 33% 46%);
+  transform-origin: 80% 92%;
+  opacity: 0;
+  pointer-events: none;
+  animation: picture-hunt-tail 960ms ease-in-out;
+}
+.picture-hunt-feedback {
+  margin-block-start: .55rem;
+  min-block-size: 2rem;
+  padding: .35rem .5rem;
+  border-radius: 9px;
+  font-size: .94rem;
+  line-height: 1.35;
+}
+.picture-hunt-feedback[data-state="found"] { color: #125836; background: #d6f5e3; }
+.picture-hunt-feedback[data-state="retry"] { color: #782f22; background: #ffe5d9; }
+
+@keyframes picture-hunt-pop {
+  0% { transform: scale(.55); }
+  65% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+@keyframes picture-hunt-tail {
+  0%, 100% { opacity: 0; transform: rotate(-32deg) scaleY(.35); }
+  22%, 50%, 75% { opacity: 1; }
+  28% { transform: rotate(-37deg); }
+  51% { transform: rotate(27deg); }
+  74% { transform: rotate(-22deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picture-hunt :is(.picture-hunt-marker, .picture-hunt-tail) { animation: none; }
+}
+.mission-workspace[data-calm="true"] .picture-hunt :is(.picture-hunt-marker, .picture-hunt-tail) {
+  animation: none;
+}

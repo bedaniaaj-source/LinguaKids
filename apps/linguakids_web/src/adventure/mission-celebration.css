@@ -1,0 +1,308 @@
+dialog:has(> .mission-celebration) {
+  width: min(570px, 100% - 30px);
+  padding: clamp(10px, 3vw, 20px);
+  border: 1px solid #cfb67c;
+  background: #fffaf0;
+}
+
+dialog:has(> .mission-celebration) > .modal-head {
+  position: absolute;
+  z-index: 3;
+  top: clamp(12px, 3vw, 21px);
+  right: clamp(13px, 3vw, 22px);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+dialog:has(> .mission-celebration) > .modal-head h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+dialog:has(> .mission-celebration) > .modal-head button {
+  min-width: 44px;
+  min-height: 44px;
+  border-color: #efda9db0;
+  background: #234e3b;
+  color: #fff6dd;
+}
+
+.mission-celebration {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  color: #21483b;
+  font: 650 1rem/1.35 'Nunito Variable', 'Segoe UI', sans-serif;
+}
+
+.mission-celebration-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 16px 10px 17px;
+  border: 1px solid #315641;
+  border-radius: 19px;
+  color: #fff6dd;
+  background:
+    linear-gradient(180deg, #173f2f55, #152f23df),
+    url('/assets/adventure/tropical-storybook-background.webp') center 53% / cover #284c36;
+}
+
+.mission-celebration-connection {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: min(42%, 130px);
+  border: 1px solid #f2cd7770;
+  border-radius: 999px;
+  padding: 3px 7px;
+  background: #254b36;
+  color: #fff7df;
+  font-size: .7rem;
+  font-weight: 800;
+}
+.mission-celebration-connection[data-connection="online"] { border-color: #acdfa770; }
+
+.mission-celebration-hero p {
+  margin: 0;
+  max-width: 34ch;
+  font-weight: 750;
+}
+
+.mission-celebration-ribbon {
+  position: relative;
+  margin: 0;
+  padding: 5px 24px 4px;
+  max-width: 100%;
+  border: 2px solid #ffde87;
+  border-radius: 5px 5px 13px 13px;
+  background: linear-gradient(#ffe391, #efb53e);
+  box-shadow: 0 4px #ab6627, 0 8px 14px #0f271c90;
+  color: #493018;
+  font: 800 clamp(1.36rem, 4.5vw, 2.1rem)/1.08 Baloo, 'Nunito Variable', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.mission-celebration-chest {
+  position: relative;
+  width: 116px;
+  height: 82px;
+  filter: drop-shadow(0 5px 2px #1a23158f);
+}
+
+.mission-celebration-glow {
+  position: absolute;
+  width: 182px;
+  height: 121px;
+  top: -19px;
+  left: -33px;
+  background: radial-gradient(ellipse, #fff2abdf, #ffcc4d52 49%, transparent 73%);
+  filter: blur(2px);
+}
+
+.mission-celebration-chest-lid,
+.mission-celebration-chest-base {
+  position: absolute;
+  left: 8px;
+  width: 100px;
+  border: 3px solid #6e3519;
+  background:
+    linear-gradient(90deg, transparent 8%, #f1bc48 8% 18%, #be6d2e 18% 23%,
+      transparent 23% 77%, #be6d2e 77% 82%, #f1bc48 82% 92%, transparent 92%),
+    repeating-linear-gradient(0deg, #9b5628 0 11px, #784122 11px 13px);
+}
+
+.mission-celebration-chest-lid {
+  z-index: 1;
+  top: 11px;
+  height: 29px;
+  transform: rotate(-9deg);
+  transform-origin: 10% 100%;
+  border-radius: 13px 13px 4px 4px;
+  box-shadow: inset 0 3px #edb462, 0 4px 0 1px #fbd57b;
+  animation: mission-chest-open .65s ease-out both;
+}
+
+.mission-celebration-chest-base {
+  bottom: 8px;
+  height: 35px;
+  border-radius: 4px 4px 11px 11px;
+  box-shadow: inset 0 4px #e9af51, inset 0 -4px #67381e;
+}
+
+.mission-celebration-chest-lock {
+  position: absolute;
+  z-index: 2;
+  left: 46px;
+  bottom: 25px;
+  width: 24px;
+  height: 23px;
+  border: 2px solid #9f561e;
+  border-radius: 4px;
+  background: #ffdb69;
+  color: #714318;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.mission-celebration-confetti {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mission-celebration-confetti i {
+  position: absolute;
+  top: 49px;
+  left: 50%;
+  display: block;
+  width: 7px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--confetti-color, #ffd460);
+  transform: translate(var(--confetti-x), var(--confetti-y)) rotate(var(--confetti-angle));
+  animation: mission-confetti-pop .75s ease-out both;
+}
+
+.mission-celebration-confetti i:nth-child(1) { --confetti-x: -103px; --confetti-y: -21px; --confetti-angle: -26deg; }
+.mission-celebration-confetti i:nth-child(2) { --confetti-x: -126px; --confetti-y: 13px; --confetti-angle: 52deg; --confetti-color: #83e3be; }
+.mission-celebration-confetti i:nth-child(3) { --confetti-x: -78px; --confetti-y: -37px; --confetti-angle: 31deg; --confetti-color: #fb9e78; }
+.mission-celebration-confetti i:nth-child(4) { --confetti-x: -73px; --confetti-y: 12px; --confetti-angle: -27deg; }
+.mission-celebration-confetti i:nth-child(5) { --confetti-x: -95px; --confetti-y: 35px; --confetti-angle: 19deg; --confetti-color: #fb9e78; }
+.mission-celebration-confetti i:nth-child(6) { --confetti-x: -43px; --confetti-y: -37px; --confetti-angle: 33deg; --confetti-color: #83e3be; }
+.mission-celebration-confetti i:nth-child(7) { --confetti-x: 86px; --confetti-y: -21px; --confetti-angle: 26deg; }
+.mission-celebration-confetti i:nth-child(8) { --confetti-x: 117px; --confetti-y: 13px; --confetti-angle: -52deg; --confetti-color: #83e3be; }
+.mission-celebration-confetti i:nth-child(9) { --confetti-x: 66px; --confetti-y: -37px; --confetti-angle: -31deg; --confetti-color: #fb9e78; }
+.mission-celebration-confetti i:nth-child(10) { --confetti-x: 69px; --confetti-y: 12px; --confetti-angle: 27deg; }
+.mission-celebration-confetti i:nth-child(11) { --confetti-x: 92px; --confetti-y: 35px; --confetti-angle: -19deg; --confetti-color: #fb9e78; }
+.mission-celebration-confetti i:nth-child(12) { --confetti-x: 43px; --confetti-y: -37px; --confetti-angle: -33deg; --confetti-color: #83e3be; }
+
+@keyframes mission-confetti-pop {
+  from { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); }
+  40% { opacity: 1; }
+  to { opacity: 1; transform: translate(var(--confetti-x), var(--confetti-y)) rotate(var(--confetti-angle)) scale(1); }
+}
+
+@keyframes mission-chest-open {
+  from { transform: rotate(0) translateY(7px); }
+  65% { transform: rotate(-22deg) translateY(-3px); }
+  to { transform: rotate(-9deg); }
+}
+
+.mission-celebration[data-reduced-motion="true"] :is(.mission-celebration-confetti i,.mission-celebration-chest-lid) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-celebration-confetti i, .mission-celebration-chest-lid { animation: none; }
+}
+
+.mission-celebration-results {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+
+.mission-celebration-results > div,
+.mission-celebration-badges li,
+.mission-celebration-next {
+  background: #fff4d7;
+  border: 1px solid #ead297;
+  border-radius: 14px;
+}
+
+.mission-celebration-results > div { padding: 9px 6px; }
+.mission-celebration-results dt { font-size: .86rem; font-weight: 800; }
+.mission-celebration-results dd {
+  margin: 2px 0 0;
+  color: #6b431d;
+  font: 800 1.75rem/1.05 Baloo, 'Nunito Variable', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.mission-celebration-results dd span { font-size: 1.15rem; }
+.mission-celebration-results .mission-celebration-star { color: #9a5b14; }
+
+.mission-celebration-badges {
+  display: grid;
+  gap: 7px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mission-celebration-badges li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.mission-celebration-badges .mission-medal { width: 37px; height: 42px; }
+.mission-celebration-badges li > div { min-width: 0; }
+.mission-celebration-badges strong,
+.mission-celebration-badges small,
+.mission-celebration-next span,
+.mission-celebration-next strong { display: block; overflow-wrap: anywhere; }
+.mission-celebration-badges small,
+.mission-celebration-next span { font-size: .83rem; }
+
+.mission-celebration-next {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 9px 11px;
+  border-color: #c3dbc3;
+  background: #eff8ea;
+}
+
+.mission-celebration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px 10px;
+}
+.mission-celebration-actions button {
+  min-height: 44px;
+  border-radius: 11px;
+  padding: 6px 14px;
+  font: 800 1rem/1.25 'Nunito Variable', 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+.mission-celebration-primary {
+  flex: 1 1 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #274e39;
+  border-bottom-width: 3px;
+  background: #3b714b;
+  color: white;
+}
+.mission-celebration-primary:hover { background: #2d5e3d; }
+.mission-celebration-map {
+  border: 1px solid #c2d7c3;
+  background: #f2f7ec;
+  color: #264d3e;
+}
+.mission-celebration-map:hover { background: #e7f1e2; }
+.mission-celebration-actions button:focus-visible { outline: 3px solid #9d6119; outline-offset: 2px; }
+
+@media (max-width: 380px) {
+  .mission-celebration { gap: 11px; }
+  .mission-celebration-hero { padding: 12px 8px 13px; }
+  .mission-celebration-ribbon { padding-inline: 15px; }
+  .mission-celebration-actions button { flex-basis: 100%; }
+}
