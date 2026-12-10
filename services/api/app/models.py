@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 class AccountRole(StrEnum):
     administrator = "administrator"
     educator = "educator"
+    parent = "parent"
 
 
 class AccountStatus(StrEnum):
@@ -23,7 +24,7 @@ class CurrentUser(BaseModel):
     role: AccountRole
     status: AccountStatus
     grade_levels: list[int] = Field(default_factory=list)
-    account_kind: Literal["teacher", "review"] = "teacher"
+    account_kind: Literal["teacher", "review", "family"] = "teacher"
 
 
 class TranslationRequest(BaseModel):
