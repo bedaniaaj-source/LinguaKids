@@ -117,13 +117,13 @@ it("blocks an incomplete educator login and registers a teacher with their own e
   });
   expect((await screen.findByRole("textbox", { name: "Email or Username" })).value).toBe("teacher@school.edu.ph");
 });
-it("directs offline educators to online registration with their selected grade", async () => {
+it("directs offline parents to online registration with their selected grade", async () => {
   window.location.hash = "#/register?grade=4";
   const repo = {...repository(), collection: true, subscribeCollection: () => () => {}};
   render(<App repository={repo} />);
 
   const signupLink = await screen.findByRole("link", { name: "Open online registration" });
-  expect(signupLink.getAttribute("href")).toBe("https://linguakids-production.up.railway.app/#/register?grade=4");
+  expect(signupLink.getAttribute("href")).toBe("https://linguakids-production-588cfc6c.up.railway.app/#/register?role=parent&grade=4");
   expect(screen.queryByRole("button", { name: "Create account & verify email" })).toBeNull();
   expect(repo.register).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("link", { name: "Go to offline login" }));

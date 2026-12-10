@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LinguaKids</string>
+    <string name="practice_reminder_channel">Daily translation practice</string>
+    <string name="practice_reminder_title">Time to practice translating</string>
+    <string name="practice_reminder_message">Open LinguaKids for today’s 10 English–Filipino exercises.</string>
+    <string name="practice_reminder_invite">Get a phone reminder around 4 PM for the 10 daily translation exercises.</string>
+    <string name="practice_reminder_enable">Turn on</string>
+    <string name="practice_reminder_disable">Turn off</string>
+    <string name="practice_reminder_settings">Daily reminder</string>
+    <string name="practice_reminder_system">Phone notification settings</string>
+    <string name="browser_unavailable">LinguaKids could not open a browser. Enable or update Chrome or another browser, then try again.</string>
+    <string name="launch_url" translatable="false">https://linguakids-production-588cfc6c.up.railway.app/?launch=android</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://linguakids-production-588cfc6c.up.railway.app\"}}]</string>
+    <color name="brand">#115E59</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FAF7F2</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/brand</item>
+        <item name="android:navigationBarColor">@color/brand</item>
+    </style>
+</resources>

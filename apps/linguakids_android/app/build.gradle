@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+}
+
+android {
+    namespace 'ph.linguakids.android'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'ph.linguakids.android'
+        minSdk 24
+        targetSdk 36
+        versionCode 7
+        versionName '1.0.6'
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+}

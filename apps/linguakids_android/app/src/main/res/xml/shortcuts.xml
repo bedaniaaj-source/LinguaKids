@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="daily_reminder" android:enabled="true"
+        android:icon="@drawable/ic_daily_reminder"
+        android:shortcutShortLabel="@string/practice_reminder_settings">
+        <intent android:action="ph.linguakids.android.MANAGE_REMINDER"
+            android:targetPackage="ph.linguakids.android"
+            android:targetClass="ph.linguakids.android.ReminderEntryActivity" />
+    </shortcut>
+</shortcuts>

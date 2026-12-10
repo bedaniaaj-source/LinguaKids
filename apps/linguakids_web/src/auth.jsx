@@ -18,7 +18,7 @@ import { isSectionLogin, requireMailbox } from './section-logins';
 import { passwordMinimum, requireStrongPassword } from "./account-password";
 import { PasswordRequirements } from "./password-requirements";
 
-const onlineParentRegistration = 'https://linguakids-production.up.railway.app/#/register?role=parent';
+const onlineParentRegistration = 'https://linguakids-production-588cfc6c.up.railway.app/#/register?role=parent';
 
 function useEmailCooldown() {
   const [until, setUntil] = useState(0);

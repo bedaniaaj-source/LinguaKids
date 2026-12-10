@@ -8,7 +8,7 @@ LinguaKids teaches English and Filipino through classroom and home missions, rea
 - The browser camera models, voice clips, and storybook illustrations are included in this repository and checked during the build. The Docker build retrieves pinned translation weights and the optional noncommercial school voice weights.
 - Set runtime variables in the hosting provider. Use the existing Supabase project to retain accounts, school records, and home progress. Configure the new public address in Supabase Auth and keep the server key, inference secret, and optional Cloudflare vision token in the backend environment.
 - Mount persistent storage at `/data` when restoring model releases or other persistent server files. Keep database exports, training datasets, and APK signing files in private storage.
-- The included APK is the archived Android release. Verify the app's hosted address, email links, and signing configuration before distributing an APK for a new hosting address.
+- The Android wrapper is in `apps/linguakids_android`. The signed download is published from `apps/linguakids_web/public/downloads/`. For a hosting change, update the launch URL and Digital Asset Links, then rebuild with the existing release key.
 
 Run the web build and unit tests from `apps/linguakids_web` with Node.js 22.
 

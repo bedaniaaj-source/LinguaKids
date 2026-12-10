@@ -33,3 +33,5 @@ services/inference/models/
 *.key
 **/key.properties
 **/local.properties
+**/.gradle/
+**/build/
