@@ -63,8 +63,8 @@
 .mission-wood-button:active { transform: translateY(2px); }
 .mission-connection { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #d9efb6; padding: 4px 8px; border-radius: 999px; color: #f7ffed; background: #14543c; font-weight: 800; font-size: .78rem; line-height: 1.3; }
 .mission-connection i { inline-size: 7px; block-size: 7px; flex: 0 0 7px; border-radius: 50%; background: #adf291; }
-.mission-connection[data-connection="offline"], .mission-connection[data-connection="awaiting-scoring"] { background: #654416; }
-.mission-connection[data-connection="offline"] i, .mission-connection[data-connection="awaiting-scoring"] i { background: #ffd565; }
+.mission-connection[data-connection="offline"], .mission-connection[data-connection="awaiting-scoring"], .mission-connection[data-connection="awaiting-sync"] { background: #654416; }
+.mission-connection[data-connection="offline"] i, .mission-connection[data-connection="awaiting-scoring"] i, .mission-connection[data-connection="awaiting-sync"] i { background: #ffd565; }
 .mission-deck {
   display: grid;
   grid-template-columns: minmax(180px, .72fr) minmax(0, 2.2fr) minmax(220px,.9fr);

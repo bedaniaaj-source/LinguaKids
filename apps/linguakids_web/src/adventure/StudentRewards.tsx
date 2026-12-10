@@ -58,6 +58,7 @@ export function MissionCelebration({
     'offline-collection': say('Offline collection','Lokal na koleksyon'),
     offline: say('Offline','Walang koneksyon'),
     'awaiting-scoring': say('Awaiting scoring','Hinihintay ang iskor'),
+    'awaiting-sync': say('Waiting to sync','Hinihintay ang sync'),
   }[connection];
 
   return <section className="mission-celebration" data-reduced-motion={reducedMotion}>

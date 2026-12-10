@@ -14,6 +14,7 @@ const connectionLabel: Record<ConnectionStatus, string> = {
   'offline-collection': 'Offline-koleksyon aktibo',
   offline: 'Walang koneksyon',
   'awaiting-scoring': 'Nai-save · hinihintay ang online score',
+  'awaiting-sync': 'Naka-save sa device · hinihintay ang sync',
 };
 
 type Props = {
@@ -64,7 +65,7 @@ export function MissionHeader({student,stars,connection,title,completed,total,pr
       {onTranslate&&<button type="button" className="mission-wood-button" onClick={onTranslate}>{en?'Translator':'Tagasalin'}</button>}
       <button type="button" className="mission-wood-button" onClick={onBack} disabled={backDisabled}
         aria-label={en?'Back to map':'Bumalik sa mapa'}>← {en?'Map':'Mapa'}</button>
-      <span className="mission-connection" data-connection={connection} role="status"><i/><span>{family && connection==='online' ? (en?'Learning progress saved online':'Online · naka-save ang progreso') : en?({online:'Online · school records','offline-collection':'Offline collection active',offline:'Offline','awaiting-scoring':'Awaiting online score'})[connection]:connectionLabel[connection]}</span></span>
+      <span className="mission-connection" data-connection={connection} role="status"><i/><span>{family && connection==='online' ? (en?'Learning progress saved online':'Online · naka-save ang progreso') : en?({online:'Online · school records','offline-collection':'Offline collection active',offline:'Offline','awaiting-scoring':'Awaiting online score','awaiting-sync':'Saved on this device · Waiting to sync'})[connection]:connectionLabel[connection]}</span></span>
     </div>
   </header>;
 }

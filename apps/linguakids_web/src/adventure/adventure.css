@@ -385,7 +385,7 @@ body:has(.quest-storybook-deck) {
   background: #fffae7ed;
   font: 900 .7rem/1.18 var(--quest-body);
 }
-.quest-connection.is-offline, .quest-connection.is-awaiting-scoring { color: #fff5db; background: #5c4128; }
+.quest-connection.is-offline, .quest-connection.is-awaiting-scoring, .quest-connection.is-awaiting-sync { color: #fff5db; background: #5c4128; }
 .quest-connection .quest-glyph > svg { width: 1rem; height: 1rem; }
 .quest-pagination-area { grid-area: pages; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; justify-items: center; gap: 3px; }
 .lk-adventure .quest-pagination {

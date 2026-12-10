@@ -204,7 +204,7 @@ function InteractiveMaterialReader({
         // so existing classroom and offline mission saves still use their assigned version.
         ? await onComplete(recordVisitedPages ? {...answers, _visited_pages:[...visited].filter(index => index < pages.length)} : answers, submissionId)
         : { preview: true };
-      clearMissionDraft(missionDraftKey);
+      if (!value?.syncOnReconnect) clearMissionDraft(missionDraftKey);
       setResult(value);
     });
   }
@@ -529,7 +529,9 @@ function InteractiveMaterialReader({
                 : offlinePractice ? uiText("Open another activity to keep learning.") : result.preview
                 ? replay ? (onNext ? 'Handa ka na sa susunod na gawain.' : 'Bumalik sa mapa para magpatuloy.') : uiText("This preview did not create a student grade.")
                 : result.queued
-                  ? uiText("Connect to the internet and reopen this profile to sync your activity.")
+                  ? uiText(result.syncOnReconnect
+                    ? "Your activity will sync when you reconnect with this profile open."
+                    : "Connect to the internet and reopen this profile to sync your activity.")
                   : result.assessment_type==='pending_online_scoring' ? uiText('Your answers are saved on this laptop. An educator can export and transfer them online for scoring.')
                   : !['quiz','game'].includes(material.kind) ? uiText('Activity completed · {0} stars earned',[result.stars])
                   : embedded&&showScore?uiText('{0} stars earned',[result.stars||0])

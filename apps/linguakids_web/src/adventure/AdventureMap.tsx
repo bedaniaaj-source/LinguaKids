@@ -49,6 +49,7 @@ const connectionLabels:Record<ConnectionStatus,{en:string;fil:string}>={
   'offline-collection':{en:'Saving on this device',fil:'Tala sa device na ito'},
   offline:{en:'Offline',fil:'Walang koneksyon'},
   'awaiting-scoring':{en:'Awaiting online score',fil:'Hinihintay ang online score'},
+  'awaiting-sync':{en:'Saved on this device · Waiting to sync',fil:'Naka-save sa device · Hinihintay ang sync'},
 };
 const missionStatuses = {
   completed: {en:'Done',fil:'Tapos'},

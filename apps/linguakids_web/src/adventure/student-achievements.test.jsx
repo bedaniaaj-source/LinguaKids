@@ -1,4 +1,4 @@
-import {beforeAll,beforeEach,expect,it,vi} from 'vitest';
+import {afterEach,beforeAll,beforeEach,expect,it,vi} from 'vitest';
 import {act,fireEvent,render,screen,waitFor,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import {StudentAdventure} from './StudentAdventure';
@@ -14,6 +14,49 @@ function state(count=0){return {materials:[{id:'quiz',version:1,kind:'quiz'}],ad
 function Reader({onComplete,onClose}){return <button onClick={async()=>{await onComplete({},'fixture-submission');onClose();}}>Finish fixture quiz</button>;}
 const content=()=> <MemoryRouter><StudentAdventure Reader={Reader}/></MemoryRouter>;
 beforeEach(()=>{vi.clearAllMocks();fixture.child={token:'old-token',child:{id:'old-child',nickname:'Fixture',grade_level:1,preferences:{}}};});
+afterEach(()=>{vi.restoreAllMocks();localStorage.clear();});
+it.each([true,false])('syncs the same offline submission once for the same pupil (reopened=%s)',async(reopened)=>{
+ let online=true;
+ vi.spyOn(window.navigator,'onLine','get').mockImplementation(()=>online);
+ fixture.repository.studentRpc.mockImplementation(async name=>{
+  if(name==='student_adventure_complete')return {adventure:state().adventure,correct_count:4,total_count:5};
+  return state();
+ });
+ const receipt=vi.fn();
+ function OfflineReader({onComplete}){
+  return <button onClick={()=>void onComplete({q1:'a'},'00000000-0000-4000-8000-000000000001').then(receipt,receipt)}>Save offline quiz</button>;
+ }
+ const attempts=()=>fixture.repository.studentRpc.mock.calls.filter(([name])=>name==='student_adventure_complete');
+ const open=()=>render(<MemoryRouter><StudentAdventure Reader={OfflineReader}/></MemoryRouter>);
+ const first=open();
+ fireEvent.click(await screen.findByRole('button',{name:'Open fixture quiz'}));
+ online=false;
+ fireEvent(window,new Event('offline'));
+ fireEvent.click(await screen.findByRole('button',{name:'Save offline quiz'}));
+ await waitFor(()=>expect(receipt).toHaveBeenCalledWith({queued:true,syncOnReconnect:true}));
+ expect(attempts()).toHaveLength(0);
+ const learner=fixture.child;
+ online=true;
+ if(reopened){
+  first.unmount();
+  fixture.child={...learner,token:'other-token',child:{...learner.child,id:'other-child'}};
+  const other=open();
+  await screen.findByText('Loaded badges: 0');
+  expect(attempts()).toHaveLength(0);
+  other.unmount();
+  fixture.child={...learner,token:'renewed-token'};
+  open();
+ }else{
+  fireEvent(window,new Event('online'));
+ }
+ await waitFor(()=>expect(attempts()).toEqual([['student_adventure_complete',{
+  p_step_id:'quiz-step',p_revision:1,p_submission_id:'00000000-0000-4000-8000-000000000001',p_answers:{q1:'a'},
+ },fixture.child.token]]));
+ fireEvent(window,new Event('online'));
+ if(reopened)await screen.findByText('Loaded badges: 0');
+ else await screen.findByText('Online · tala sa paaralan');
+ expect(attempts()).toHaveLength(1);
+});
 it('celebrates only a newly saved badge and does not repeat it on a reload',async()=>{
  let completed=false;fixture.repository.studentRpc.mockImplementation(async name=>{if(name==='student_adventure_complete'){completed=true;return {adventure:state(1).adventure};}return state(completed?1:0);});
  render(content());await screen.findByText('Loaded badges: 0');fireEvent.click(screen.getByRole('button',{name:'Open fixture quiz'}));fireEvent.click(await screen.findByRole('button',{name:'Finish fixture quiz'}));

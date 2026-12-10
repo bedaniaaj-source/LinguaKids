@@ -19,6 +19,8 @@ import {DictionaryLookup} from '../dictionary-lookup';
 import {OfflineLibrary} from '../offline-library';
 import {StudentJourney} from './StudentJourney';
 import {ProfilePhotoEditor} from '../profile-photo';
+import {clearMissionDraft} from './mission-draft';
+import {readPendingMission,removePendingMission,savePendingMission} from './mission-outbox';
 import '../offline-library.css';
 
 export function StudentAdventure({Reader}){
@@ -38,6 +40,11 @@ function AdventureContent({Reader}){
   const [selected,setSelected]=useState(null),[round,setRound]=useState(0);
   const [earned,setEarned]=useState([]),seenAwards=useRef(null),scope=useRef(child?.token),request=useRef(0);
   const [rewardResult,setRewardResult]=useState(null);
+  const outboxKey=child?.child?.id&&!repository.collection&&!repository.preview
+    ? JSON.stringify([child.child.id,Boolean(child.family)]) : null;
+  const [pendingKey,setPendingKey]=useState(()=>readPendingMission(outboxKey)?outboxKey:null);
+  const syncing=useRef(new Set());
+  const activeOutbox=useRef(null);
   const logout = useAction();
   const renew = useRef(renewFamilyLearning);
   renew.current = renewFamilyLearning;
@@ -82,6 +89,40 @@ function AdventureContent({Reader}){
     }catch(e){if(current===request.current&&scope.current===token)setError(errorText(e));}
     finally{if(current===request.current&&scope.current===token)setLoading(false);}
   },[requestStudent,child?.token,child?.family]);
+  const reload=useRef(load);
+  reload.current=load;
+  useEffect(()=>{
+    activeOutbox.current=locked?outboxKey:null;
+    return()=>{activeOutbox.current=null;};
+  },[locked,outboxKey]);
+  const syncPending=useCallback(async()=>{
+    const token=child?.token;
+    if(!locked||!token||!outboxKey||!navigator.onLine||syncing.current.has(outboxKey))return;
+    const entry=readPendingMission(outboxKey);
+    if(!entry)return;
+    syncing.current.add(outboxKey);
+    try{
+      await requestStudent('student_adventure_complete',entry.payload,token);
+      removePendingMission(outboxKey,entry.payload.p_submission_id);
+      clearMissionDraft(entry.draftKey);
+      if(activeOutbox.current===outboxKey){setPendingKey(null);await reload.current();}
+    }catch(e){
+      if(e?.status===400||e?.status===409){
+        // The server rejected these answers or their activity revision. Keep the reader draft.
+        removePendingMission(outboxKey,entry.payload.p_submission_id);
+        if(activeOutbox.current===outboxKey){
+          setPendingKey(null);await reload.current();
+          if(activeOutbox.current===outboxKey)setError(errorText(e));
+        }
+      }else if(activeOutbox.current===outboxKey){
+        setError(language==='fil'?'Naka-save ang sagot sa device. Subukang i-sync muli.':'Your answers are saved on this device. Try syncing again.');
+      }
+    }finally{syncing.current.delete(outboxKey);}
+  },[child?.token,language,locked,outboxKey,requestStudent]);
+  useEffect(()=>{
+    setPendingKey(readPendingMission(outboxKey)?outboxKey:null);
+    if(online)void syncPending();
+  },[online,outboxKey,syncPending]);
   useEffect(()=>{
     setState(null);setSelected(null);setShowTutorial(false);setTool(null);setEarned([]);setRewardResult(null);seenAwards.current=null;
     if(!child||!locked){
@@ -118,6 +159,7 @@ function AdventureContent({Reader}){
   function start(step){
     if(state.adventure.tutorial_status==='required'){setShowTutorial(true);return;}
     if(step.id!==state.adventure.current_step_id){setError('Finish the current adventure step first.');return;}
+    if(readPendingMission(outboxKey)){setError(language==='fil'?'Naka-save ang sagot sa device. Kumonekta sa internet para magpatuloy.':'Your answers are saved on this device. Connect to sync them before continuing.');return;}
     if(step.status==='pending_online_scoring'){setError('Your answers are saved. Wait for the verified online score before continuing.');return;}
     const mission=state.adventure.stages.find(stage=>stage.steps.some(item=>item.id===step.id));
     if(mission)openStep(step,mission);
@@ -131,12 +173,20 @@ function AdventureContent({Reader}){
   }
   async function finish(answers,submissionId){
     const token=child.token;
-    if(!repository.collection&&navigator.onLine===false)throw new Error('Connect to save this adventure step. Your next level opens after the saved result is verified.');
+    const payload={p_step_id:selected.step.id,p_revision:selected.revision,p_submission_id:submissionId,p_answers:answers};
+    if(readPendingMission(outboxKey))throw new Error('Sync your saved answers before submitting another activity.');
+    if(outboxKey&&navigator.onLine===false){
+      try{
+        if(!savePendingMission(outboxKey,{payload,draftKey:missionDraftKey}))throw new Error('Another activity is waiting to sync.');
+      }catch{
+        throw new Error(language==='fil'?'Hindi na-save ang sagot sa device. Kumonekta sa internet at subukang muli.':'Your answers could not be saved on this device. Reconnect and try again.');
+      }
+      setPendingKey(outboxKey);
+      return {queued:true,syncOnReconnect:true};
+    }
     let value;
     try{
-      value=await requestStudent('student_adventure_complete',{
-        p_step_id:selected.step.id,p_revision:selected.revision,p_submission_id:submissionId,p_answers:answers,
-      },token);
+      value=await requestStudent('student_adventure_complete',payload,token);
     }catch(e){
       if(e?.status===409&&scope.current===token)await refreshActivity();
       throw e;
@@ -188,10 +238,15 @@ function AdventureContent({Reader}){
   const libraryDialog=locked&&child&&tool?.kind==='library'&&<Modal title={libraryTitle} onClose={()=>setTool(null)} wide className="offline-library-dialog">
     <OfflineLibrary Reader={Reader} embedded initialGrade={child.child?.grade_level} openPractice={tool.practice}/>
   </Modal>;
-  if(!child||!state)return <main className="startup-error"><Loading text="Opening your adventure…"/>{error&&<><Notice error>{error}</Notice><Button onClick={load} disabled={loading}>Try again</Button></>}{logout.error&&<Notice error>{logout.error}</Notice>}{locked&&child&&<Button variant="secondary" onClick={openLibrary}>{libraryTitle}</Button>}{libraryDialog}<Button variant="secondary" disabled={logout.busy} onClick={leaveLearning}>{child?.family ? language==="en" ? "Log out" : "Mag-log out" : "← Back to teacher"}</Button></main>;
+  function refreshMap(){return readPendingMission(outboxKey)?syncPending():load();}
+  if(!child||!state)return <main className="startup-error"><Loading text="Opening your adventure…"/>{error&&<><Notice error>{error}</Notice><Button onClick={refreshMap} disabled={loading}>Try again</Button></>}{logout.error&&<Notice error>{logout.error}</Notice>}{locked&&child&&<Button variant="secondary" onClick={openLibrary}>{libraryTitle}</Button>}{libraryDialog}<Button variant="secondary" disabled={logout.busy} onClick={leaveLearning}>{child?.family ? language==="en" ? "Log out" : "Mag-log out" : "← Back to teacher"}</Button></main>;
   const pending=state.adventure.stages.some(s=>s.steps.some(step=>step.status==='pending_online_scoring'));
   const canReplay=state.adventure.replay_completed!==false;
-  const connection=pending?'awaiting-scoring':repository.collection?'offline-collection':online?'online':'offline';
+  const connection=outboxKey&&pendingKey===outboxKey?'awaiting-sync':pending?'awaiting-scoring':repository.collection?'offline-collection':online?'online':'offline';
+  const missionDraftKey=selected&&!selected.replay&&!repository.preview ? JSON.stringify([
+    child.child.id, Boolean(child.family), selected.revision, selected.step.id, selected.material.version,
+    selected.material.body?.quiz_application_revision ?? 0,
+  ]) : undefined;
   const mission=selected&&state.adventure.stages.find(stage=>stage.id===selected.missionId);
   const nextInMission=selected?.replay
     ? mission?.steps.slice(mission.steps.findIndex(step=>step.id===selected.step.id)+1).find(step=>step.status==='completed')
@@ -208,7 +263,7 @@ function AdventureContent({Reader}){
   const showCelebration=Boolean(celebratedMissionId&&(!selected||receipt)&&!showTutorial);
   function closeReader(){
     setSelected(null);clearLink();
-    if(!selected?.replay)void load();
+    if(!selected?.replay&&navigator.onLine!==false)void load();
   }
   function clearCelebration(){setEarned([]);setRewardResult(null);}
   function returnToMap(){clearCelebration();closeReader();}
@@ -253,7 +308,7 @@ function AdventureContent({Reader}){
       student={child.child} adventure={state.adventure} stars={state.stars||0} rewards={state.rewards} connection={connection}
       reducedMotion={reducedMotion} familyProgress={child.family ? <FamilyProgress adventure={state.adventure} daily={dailyProgress}/> : undefined}
       translationMedals={<DailyTranslationMedals progress={dailyProgress} language={language}/>}
-      onStart={start} openActiveStep family={child.family} onTeacher={leaveLearning} onTutorial={()=>{setError('');setShowTutorial(true);}} onRefresh={load} busy={loading||logout.busy} error={logout.error||error}
+      onStart={start} openActiveStep family={child.family} onTeacher={leaveLearning} onTutorial={()=>{setError('');setShowTutorial(true);}} onRefresh={refreshMap} busy={loading||logout.busy} error={logout.error||error}
       onReplay={canReplay?(step,stage)=>{if(step.status==='completed')openStep(step,stage,true);}:undefined}/>}
     {showTutorial&&<AdventureTutorial student={child.child} stars={state.stars||0} connection={connection} family={child.family}
       onTranslate={()=>openTranslator()} onComplete={finishTutorial} onClose={()=>setShowTutorial(false)}/>}
@@ -262,10 +317,7 @@ function AdventureContent({Reader}){
       step={selected.step} stars={state.stars||0} connection={connection} replay={selected.replay} pairs={lessonWords} onBack={returnToMap}>
         {error&&<Notice error>{error}</Notice>}
         <Reader key={`${selected.step.id}:${round}:${selected.replay}`} material={selected.material} student guidedStep={selected.step}
-          missionDraftKey={selected.replay || repository.preview ? undefined : JSON.stringify([
-            child.child.id, Boolean(child.family), selected.revision, selected.step.id, selected.material.version,
-            selected.material.body?.quiz_application_revision ?? 0,
-          ])}
+          missionDraftKey={missionDraftKey}
           guidedMission={mission} homeLearning={child.family} distinctGameRounds={state.distinct_game_rounds === true}
           lessonWords={lessonWords} embedded expandedPractice replay={selected.replay}
           onNext={nextInMission?()=>selected.replay?openStep(nextInMission,mission,true):start(nextInMission):undefined}

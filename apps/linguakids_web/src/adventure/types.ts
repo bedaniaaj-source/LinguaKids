@@ -5,7 +5,7 @@ export interface StudentProfile {
   avatar_key?: string;
   preferences?: { sound?: boolean; reduced_motion?: boolean; language?: string };
 }
-export type ConnectionStatus = 'online' | 'offline-collection' | 'offline' | 'awaiting-scoring';
+export type ConnectionStatus = 'online' | 'offline-collection' | 'offline' | 'awaiting-scoring' | 'awaiting-sync';
 export interface MissionBadge {
   id:string;title:string;difficulty:'beginner'|'intermediate'|'advanced';grade_level:number;
   awarded_at:string;verification:'verified'|'local_pending_verification'|'preview';
