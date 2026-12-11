@@ -33,6 +33,7 @@ export function AppProvider({ repository, children }) {
   const [recovery, setRecovery] = useState(false),
     [authError, setAuthError] = useState("");
   const [emailCallback, setEmailCallback] = useState(null);
+  const [studentHandoff, setStudentHandoff] = useState(false);
   const [child, setChildState] = useState(savedStudentSession);
   const [locked, setLockedState] = useState(
     () =>
@@ -236,15 +237,19 @@ export function AppProvider({ repository, children }) {
       : await repository.rpc("open_child_session", {p_child_id: id});
     opened.owner_id = user.id;
     if (activityId) opened.initial_activity_id = activityId;
+    const signOutAdult = !family && Boolean(repository.suspendAdultForStudent);
+    if (signOutAdult) setStudentHandoff(true);
     try {
-      if(!family && repository.suspendAdultForStudent)await repository.suspendAdultForStudent();
+      if (signOutAdult) await repository.suspendAdultForStudent();
+      childSession(opened);
+      lock(true, !family);
+      return opened;
     } catch(error) {
       try{await repository.studentRpc('close_child_session',{},opened.token);}catch{}
       throw error;
+    } finally {
+      if (signOutAdult) setStudentHandoff(false);
     }
-    childSession(opened);
-    lock(true, !family);
-    return opened;
   }
   async function endFamilyLearning() {
     if (!child?.family) return;
@@ -304,6 +309,7 @@ export function AppProvider({ repository, children }) {
         setEmailCallback,
         authError,
         setAuthError,
+        studentHandoff,
         locked,
         lock,
         child,

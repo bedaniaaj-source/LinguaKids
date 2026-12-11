@@ -678,12 +678,20 @@
 
 @media (max-width: 767px) {
   :root:root .workspace[data-role="educator"] .mobile-bottom-nav {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 3px;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, .8fr);
+    gap: 4px;
     border-top: 1px solid var(--line);
     background: #fff;
   }
-  :root:root .workspace[data-role="educator"] .mobile-bottom-nav > :is(a,button) { color: var(--ink); }
+  :root:root .workspace[data-role="educator"] .mobile-bottom-nav > :is(a,button) {
+    color: var(--ink);
+    font-size: clamp(.675rem, 3vw, .8rem);
+    text-align: center;
+  }
+  .workspace[data-role="educator"] .mobile-bottom-nav > :is(a,button) > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
   :root:root .workspace[data-role="educator"] .mobile-bottom-nav > :is(a[aria-current="page"],button.active) {
     background: var(--lavender);
     color: var(--purple-dark);

@@ -92,7 +92,7 @@ function PublicAccount({ children, registration = false }) {
 }
 function AppRoutes() {
   useUiLanguage();
-  const { ready, recovery, emailCallback, setEmailCallback, repository, locked, child, session, user, authError } = useApp(),
+  const { ready, recovery, emailCallback, setEmailCallback, repository, studentHandoff, locked, child, session, user, authError } = useApp(),
     location = useLocation(),
     navigate = useNavigate();
   useLayoutEffect(() => {
@@ -143,6 +143,9 @@ function AppRoutes() {
     return <Navigate to="/reset-password" replace />;
   if (emailCallback && !recovery && (!locked || emailCallback.type === "recovery-error"))
     return <Loading text="Opening your email link…" />;
+  // The auth subscriber can clear the adult session before the pupil lock is ready.
+  if (studentHandoff && !session && !locked)
+    return <Loading text="Opening your learning profile…" />;
   if (location.pathname === "/student" && session && !user && !authError)
     return <Loading text="Opening your learning profile…" />;
   if (location.pathname === "/" && !repository.preview && isInstalledLaunch()) {

@@ -9,6 +9,9 @@
     <string name="practice_reminder_disable">Turn off</string>
     <string name="practice_reminder_settings">Daily reminder</string>
     <string name="practice_reminder_system">Phone notification settings</string>
+    <string name="fullscreen_unavailable">LinguaKids could not open in full screen. Update Chrome or another supported browser, then try again.</string>
+    <string name="launch_retry">Try again</string>
+    <string name="launch_open_website">Open website</string>
     <string name="browser_unavailable">LinguaKids could not open a browser. Enable or update Chrome or another browser, then try again.</string>
     <string name="launch_url" translatable="false">https://linguakids-production-588cfc6c.up.railway.app/?launch=android</string>
     <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://linguakids-production-588cfc6c.up.railway.app\"}}]</string>

@@ -83,12 +83,8 @@ public final class ReminderEntryActivity extends Activity {
         } catch (RuntimeException failure) {
             Log.w("LinguaKids", "Could not schedule the daily reminder", failure);
         }
-        // Android Browser Helper restarts itself if this flag is missing. Starting it
-        // this way avoids a second launcher instance that can close as a duplicate.
-        Intent launch = new Intent(this, LinguaKidsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        launch.putExtra(DailyPracticeReminder.OPEN_PRACTICE,
-                getIntent().getBooleanExtra(DailyPracticeReminder.OPEN_PRACTICE, false));
-        startActivity(launch);
+        startActivity(LinguaKidsActivity.launchIntent(this,
+                getIntent().getBooleanExtra(DailyPracticeReminder.OPEN_PRACTICE, false)));
         finish();
     }
 }

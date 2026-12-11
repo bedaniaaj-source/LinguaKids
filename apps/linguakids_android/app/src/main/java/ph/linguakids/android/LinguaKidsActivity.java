@@ -1,7 +1,7 @@
 package ph.linguakids.android;
 
-import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -13,7 +13,19 @@ import com.google.androidbrowserhelper.trusted.LauncherActivity;
 import com.google.androidbrowserhelper.trusted.TwaLauncher;
 
 public final class LinguaKidsActivity extends LauncherActivity {
-    private boolean fallbackStarted;
+    private boolean recoveryStarted;
+
+    static Intent launchIntent(Context context, boolean openPractice) {
+        // Android Browser Helper restarts the launcher when this flag is missing.
+        return new Intent(context, LinguaKidsActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .putExtra(DailyPracticeReminder.OPEN_PRACTICE, openPractice);
+    }
+
+    static Uri launchUrl(Context context, boolean openPractice) {
+        Uri home = Uri.parse(context.getString(R.string.launch_url));
+        return openPractice ? home.buildUpon().appendQueryParameter("open", "practice").build() : home;
+    }
 
     @Override
     protected CustomTabsCallback getCustomTabsCallback() {
@@ -23,16 +35,12 @@ public final class LinguaKidsActivity extends LauncherActivity {
 
     @Override
     protected TwaLauncher.FallbackStrategy getFallbackStrategy() {
-        // A regular HTTPS intent also works with browsers that do not provide Custom Tabs.
-        return (context, builder, provider, completion) -> openDefaultBrowser(null);
+        return (context, builder, provider, completion) -> showLaunchRecovery(null);
     }
 
     @Override
     protected Uri getLaunchingUrl() {
-        Uri home = Uri.parse(getString(R.string.launch_url));
-        return getIntent().getBooleanExtra(DailyPracticeReminder.OPEN_PRACTICE, false)
-                ? home.buildUpon().appendQueryParameter("open", "practice").build()
-                : home;
+        return launchUrl(this, getIntent().getBooleanExtra(DailyPracticeReminder.OPEN_PRACTICE, false));
     }
 
     @Override
@@ -40,7 +48,7 @@ public final class LinguaKidsActivity extends LauncherActivity {
         try {
             super.onCreate(savedInstanceState);
         } catch (RuntimeException failure) {
-            openDefaultBrowser(failure);
+            showLaunchRecovery(failure);
         }
     }
 
@@ -52,28 +60,20 @@ public final class LinguaKidsActivity extends LauncherActivity {
             if (!Intent.ACTION_VIEW.equals(intent.getAction())) {
                 throw failure;
             }
-            openDefaultBrowser(failure);
+            showLaunchRecovery(failure);
         }
     }
 
-    private void openDefaultBrowser(RuntimeException failure) {
-        if (fallbackStarted || isFinishing()) {
+    private void showLaunchRecovery(RuntimeException failure) {
+        if (recoveryStarted || isFinishing()) {
             return;
         }
-        fallbackStarted = true;
+        recoveryStarted = true;
         Log.w("LinguaKids", "Full-screen launch unavailable", failure);
-        Intent browser = new Intent(Intent.ACTION_VIEW, getLaunchingUrl());
-        browser.addCategory(Intent.CATEGORY_BROWSABLE);
-        try {
-            super.startActivity(browser, null);
-            finish();
-        } catch (ActivityNotFoundException | SecurityException unavailable) {
-            new AlertDialog.Builder(this)
-                    .setTitle(R.string.app_name)
-                    .setMessage(R.string.browser_unavailable)
-                    .setPositiveButton(android.R.string.ok, (dialog, which) -> finish())
-                    .setOnCancelListener(dialog -> finish())
-                    .show();
-        }
+        Intent recovery = new Intent(this, LaunchRecoveryActivity.class)
+                .putExtra(DailyPracticeReminder.OPEN_PRACTICE,
+                        getIntent().getBooleanExtra(DailyPracticeReminder.OPEN_PRACTICE, false));
+        super.startActivity(recovery, null);
+        finish();
     }
 }

@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -106,6 +107,50 @@ it("creates a student profile, enters student mode and guards educator navigatio
   });
   expect(window.location.hash).toBe("#/adult-unlock");
   expect(localStorage.getItem("linguakids.adult_locked")).toBe("true");
+});
+it("keeps the educator-to-pupil handoff on track when sign-out arrives before the pupil session is installed", async () => {
+  const teacher = { id: 'handoff-educator', name: 'Fixture adviser', role: 'educator', status: 'active', grade_levels: [1] };
+  const pupil = { id: 'handoff-pupil', nickname: 'Fixture pupil', grade_level: 1, active: true, preferences: {} };
+  let receive, finishSignOut;
+  const suspended = new Promise(resolve => { finishSignOut = resolve; });
+  const repository = {
+    config: {},
+    subscribe: callback => { receive = callback; return () => {}; },
+    initialize: async () => ({ session: { user: { id: teacher.id } } }),
+    profile: async () => teacher,
+    preferences: async () => ({}),
+    snapshot: async () => ({ children: [], records: [], attempts: [], materials: [] }),
+    api: vi.fn(async () => ({ child_id: pupil.id })),
+    rpc: vi.fn(async name => {
+      if (name === 'manihala_educator_reading_workspace') {
+        return { grade_level: 1, roster_source: 'school_list', children: [pupil], records: [] };
+      }
+      if (name === 'open_child_session') return { token: 'scoped-pupil-token', child: pupil };
+      return null;
+    }),
+    suspendAdultForStudent: vi.fn(async () => {
+      receive({ session: null, recovery: false });
+      return suspended;
+    }),
+    studentRpc: vi.fn(async name => name === 'student_adventure_state' ? ({
+      child: pupil, materials: [], stars: 0,
+      adventure: { revision: 1, tutorial_status: 'required', stages: [] },
+    }) : null),
+  };
+  window.history.replaceState(null, '', '/?launch=android#/workspace/students');
+  render(<App repository={repository} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Open student view' }));
+  fireEvent.click(screen.getByRole('radio', { name: pupil.nickname }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start student session' }));
+  await waitFor(() => expect(repository.suspendAdultForStudent).toHaveBeenCalledOnce());
+  expect(window.location.hash).toBe('#/workspace/students');
+  expect(screen.queryByRole('heading', { name: 'Welcome back to LinguaKids' })).toBeNull();
+
+  await act(async () => { finishSignOut(); await suspended; });
+  await waitFor(() => expect(window.location.hash).toBe('#/student'));
+  await screen.findByText(pupil.nickname, { exact: true });
+  expect(repository.studentRpc).toHaveBeenCalledWith('student_adventure_state', {}, 'scoped-pupil-token');
+  expect(localStorage.getItem('linguakids.adult_locked')).toBe('true');
 });
 it("does not permit quiz submission until all questions have answers and retries with the same submission ID", async () => {
   const onComplete = vi

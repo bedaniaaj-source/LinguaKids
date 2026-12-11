@@ -16,6 +16,7 @@ import { uiText, useUiLanguage, setUiLanguage } from "./i18n";
 import { useWorkspaceConfirmation, showWorkspaceSuccess, showWorkspaceValidation } from "./workspace-alerts";
 import { normalizePreferences, textSizes } from "./preferences";
 import { DepEdSources } from "./deped-sources";
+import { DashboardButton } from "./dashboard-cards";
 import { MaterialGuide, MaterialVisibilityHint, materialVisibility } from './material-help';
 import { supportsWordGarden } from './word-garden';
 import { classroomMaterials, wordGardenCollection } from "./classroom-materials";
@@ -644,6 +645,7 @@ export function Materials({ section = "resources" }) {
   const confirmWorkspaceAction = useWorkspaceConfirmation();
   const [materialParams, setMaterialParams] = useSearchParams();
   const focusedMaterial = data.materials.find(material => material.id === materialParams.get("focus"));
+  const educatorResources = user.role === "educator" && section === "resources";
   const lessonLibrary = user.role === "educator" && section === "lessons";
   const learningMaterials = lessonLibrary && materialParams.get("view") === "materials";
   const materialTypes = ["lesson", "story", "game", "quiz", "dictionary", "vocabulary"];
@@ -874,7 +876,19 @@ export function Materials({ section = "resources" }) {
   }
   return (
     <>
-      <div className="page-intro material-workspace-intro">
+      {educatorResources ? <header className="dashboard-refresh dashboard-hero dashboard-page-hero">
+        <div className="dashboard-hero-lead">
+          <div>
+            <h2>{uiText("My resources")}</h2>
+            <p>{uiText("Your materials, favorites, and suggested resources for your grade.")}</p>
+          </div>
+          <span className="dashboard-page-icon dashboard-resources-icon"><Icon name="folder" size={28}/></span>
+        </div>
+        <div className="dashboard-hero-actions">
+          <DashboardButton icon="plus" title="Create material" tone="primary" onClick={newMaterial}/>
+          <DashboardButton icon="book" title="How it works" tone="violet" onClick={()=>setGuide(true)}/>
+        </div>
+      </header> : <div className="page-intro material-workspace-intro">
         <div>
           <span className="eyebrow">{uiText("IDEAS THAT INSPIRE")}</span>
           <h2>
@@ -903,7 +917,7 @@ export function Materials({ section = "resources" }) {
         )}
         <Button variant="ghost" icon="book" onClick={()=>setGuide(true)}>{uiText("How it works")}</Button>
         </div>
-      </div>
+      </div>}
       {lessonLibrary && <AdminSectionNav label={uiText("Lesson library views")} parameter="view"
         selected={learningMaterials ? "materials" : "lessons"} items={[["lessons", "Lessons"], ["materials", "Learning materials"]]}/>}
       {materialNotice && <Notice>{materialNotice}</Notice>}
@@ -1042,7 +1056,7 @@ export function Materials({ section = "resources" }) {
             <div className="card-actions">
                 <Button variant="secondary" icon="book" onClick={() => previewMaterial(m)}>{uiText("Preview")}</Button>
                 {!admin && section !== "downloads" && ["published", "classroom"].includes(m.status) &&
-                  <Link className="button" to={`/workspace/journey?view=levels&grade=${m.grade_level}&material=${encodeURIComponent(m.id)}`}>{uiText("Place in missions")}</Link>}
+                  <Link className={educatorResources ? "button secondary" : "button"} to={`/workspace/journey?view=levels&grade=${m.grade_level}&material=${encodeURIComponent(m.id)}`}>{uiText("Place in missions")}</Link>}
                 {admin && <Button variant="secondary" onClick={() => {setReviewDecision('');setReview(m);}}>{uiText("Review")}</Button>}
                 <button
                   className="icon-button"
@@ -1198,14 +1212,19 @@ export function Students({ officialRosterAvailable = false }) {
   const pageCount = Math.max(1, Math.ceil(rows.length / pageSize)), currentPage = Math.min(page, pageCount);
   return (
     <>
-      <div className="page-intro">
-        <div>
-          <span className="eyebrow">{uiText("CLASSROOM PROGRESS")}</span>
-          <h2>{uiText("Students & missions")}</h2>
-          <p>{uiText("See each learner’s current task, review their results, and continue their assigned sequence.")}</p>
+      <header className="dashboard-refresh dashboard-hero dashboard-page-hero">
+        <div className="dashboard-hero-lead">
+          <div>
+            <h2>{uiText("Students & missions")}</h2>
+            <p>{uiText("See each learner’s current task, review their results, and continue their assigned sequence.")}</p>
+          </div>
+          <span className="dashboard-page-icon"><Icon name="users" size={28}/></span>
         </div>
-        <div className="actions"><Button variant="secondary" onClick={()=>setBaselines(true)}>{uiText('Reading baselines')}</Button><Button icon="plus" onClick={() => setEditor({})}>{uiText("Add student")}</Button></div>
-      </div>
+        <div className="dashboard-hero-actions">
+          <DashboardButton icon="book" title="Reading baselines" tone="violet" onClick={()=>setBaselines(true)}/>
+          <DashboardButton icon="plus" title="Add student" tone="primary" onClick={()=>setEditor({})}/>
+        </div>
+      </header>
       <ProgressLoadNotice/>
       <Toolbar>
         <Search

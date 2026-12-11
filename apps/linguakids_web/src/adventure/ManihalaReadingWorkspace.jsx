@@ -114,33 +114,28 @@ export function TeacherStudentsPage({ renderProfiles }) {
     child.id === params.get('student') && Number(child.grade_level) === grade);
   const profilesView = params.get('view') === 'profiles';
   if (params.get('view') === 'saved-profiles' || profileRequested) return <>
-    <Link className="button secondary" to="/workspace/students?view=profiles"><Icon name="back"/>{uiText('Learning profiles')}</Link>
+    <Link className="dashboard-return" to="/workspace/students?view=profiles"><Icon name="back" size={16}/>{uiText('Learning profiles')}</Link>
     {renderProfiles(true)}
   </>;
 
-  return <div className="teacher-class-dashboard educator-classroom">
-    <header className="educator-classroom-heading">
-      <div className="educator-classroom-identity">
-        <span className="educator-classroom-emblem"><Icon name="users" size={30}/></span>
+  return <div className="teacher-class-dashboard educator-classroom educator-roster-page dashboard-refresh">
+    <header className="dashboard-hero dashboard-page-hero">
+      <div className="dashboard-hero-lead">
         <div>
-          <p className="educator-classroom-eyebrow">{uiText('Manihala Elementary School')}</p>
           <h2>{uiText('Grade {0} student roster', [grade])}</h2>
-          <div className="educator-classroom-meta">
+          <p>{uiText('Manihala Elementary School')}</p>
+          <div className="dashboard-context">
             <span><Icon name="calendar" size={16}/>{uiText('School year 2026–2027')}</span>
           </div>
         </div>
+        <span className="dashboard-page-icon"><Icon name="users" size={28}/></span>
       </div>
-      <div className="actions">
-        <TeacherStudentAccess grade={grade} roster={roster} records={value.records}/>
-        <Link className="button secondary" to={profilesView ? '/workspace/students' : '/workspace/students?view=profiles'}>
-          <Icon name={profilesView ? 'back' : 'user'}/>{uiText(profilesView ? 'Back to official roster' : 'Learning profiles')}
-        </Link>
-        {profilesView && <Link className="button secondary" to="/workspace/students?view=saved-profiles">
-          <Icon name="user"/>{uiText('Manage saved profiles')}
-        </Link>}
-        <Link className="button" to="/workspace/home?view=class-activities">
-          <Icon name="layers"/>{uiText('Class activities')}
-        </Link>
+      <div className="dashboard-hero-actions">
+        <TeacherStudentAccess grade={grade} roster={roster} records={value.records} dashboard/>
+        <DashboardLink to={profilesView ? '/workspace/students' : '/workspace/students?view=profiles'}
+          title={profilesView ? 'Back to official roster' : 'Learning profiles'} icon={profilesView ? 'back' : 'user'} tone="amber"/>
+        {profilesView && <DashboardLink to="/workspace/students?view=saved-profiles" title="Manage saved profiles" icon="user" tone="violet"/>}
+        <DashboardLink to="/workspace/home?view=class-activities" title="Class activities" icon="layers" tone="teal"/>
       </div>
     </header>
     <SchoolMissionReport key={`${grade}:${profilesView}`} children={roster} records={value.records ?? []} grade={grade}
