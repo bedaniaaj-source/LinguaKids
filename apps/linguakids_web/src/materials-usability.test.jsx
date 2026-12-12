@@ -1,6 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './App';
+import './workspace';
 import { createPreviewRepository } from './preview';
 
 beforeEach(()=>{
@@ -14,7 +15,7 @@ async function mount(path='/workspace/resources',role='administrator',prepare) {
   const rpc=vi.spyOn(repository,'rpc');
   window.history.replaceState(null,'',`/#${path}`);
   render(<App repository={repository}/>);
-  await screen.findByRole('navigation',{name:'Workspace navigation'}, {timeout:12000});
+  await screen.findByRole('navigation',{name:'Workspace navigation'});
   await waitFor(()=>expect(document.querySelector('.workspace-main .loading')).toBe(null));
   return {repository,rpc};
 }

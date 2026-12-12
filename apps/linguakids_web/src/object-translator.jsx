@@ -15,6 +15,7 @@ const MODEL_PREPARATION_TIMEOUT_MS = 28_000;
 const SCAN_TIMEOUT_MS = 22_000;
 const FOCUSED_SCAN_TIMEOUT_MS = 32_000;
 const REFINEMENT_TIMEOUT_MS = 5_000;
+const OBJECT_FALLBACK_TIMEOUT_MS = 28_000;
 const ONLINE_COMPARISON_TIMEOUT_MS = 80_000;
 const INITIAL_FOCUS = {x: .5, y: .5, size: .75, selected: false};
 const CAMERA_SHIFTS = {ArrowLeft: [-.08, 0], ArrowRight: [.08, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08]};
@@ -305,13 +306,14 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
           }
         }
       }
-      if (compare || needsConfirmation || mightBeFlower || shouldCheckDetail || result.objects.every(item => item.en === "person")) {
+      const needsObject = result.objects.every(item => item.en === "person");
+      if (compare || needsConfirmation || mightBeFlower || shouldCheckDetail || (needsObject && !retake)) {
         setScanState("comparing");
         const match = await withPhotoTimeout(import("./visual-search")
           .then(({searchPhotoObjects}) => needsConfirmation
             ? searchPhotoObjects(scanImage, options.target, {online: false})
             : searchPhotoObjects(scanImage, options?.target, {online: compare})),
-          compare ? ONLINE_COMPARISON_TIMEOUT_MS : REFINEMENT_TIMEOUT_MS)
+          compare ? ONLINE_COMPARISON_TIMEOUT_MS : needsObject ? OBJECT_FALLBACK_TIMEOUT_MS : REFINEMENT_TIMEOUT_MS)
           .catch(error => {
             if (compare || error?.code === "scan_timeout" && !result.objects.length && !detectorError) throw error;
             return null;
@@ -328,7 +330,6 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
           setScanState("compareKept");
           return;
         }
-        if (detectorError) throw detectorError;
         if (!retake && !compare) {
           const candidates = await withPhotoTimeout(import("./visual-search")
             .then(({suggestPhotoObjects}) => suggestPhotoObjects(scanImage, options?.target)), REFINEMENT_TIMEOUT_MS)
@@ -340,6 +341,7 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
             return;
           }
         }
+        if (detectorError && !retake) throw detectorError;
         setScanState(retake ? "retake" : compare ? "compareEmpty" : options?.target ? "targetEmpty" : "empty");
         return;
       }

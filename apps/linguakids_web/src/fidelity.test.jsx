@@ -7,6 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import App from "./App";
+import "./workspace";
 import { createPreviewRepository } from "./preview";
 import { gradebookMatrix } from "./domain";
 

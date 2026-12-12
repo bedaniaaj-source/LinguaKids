@@ -1,6 +1,7 @@
 import {beforeEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react';
 import App from './App';
+import './workspace';
 import {createPreviewRepository} from './preview';
 beforeEach(()=>{
   localStorage.clear();sessionStorage.clear();
@@ -59,8 +60,11 @@ it('paginates educators and combines trimmed search with account status and grad
   await mount('/workspace/educators','administrator',async repo=>{
     const data=await repo.snapshot();data.educators=Array.from({length:21},(_,i)=>({id:`teacher-${i}`,role:'educator',name:`Teacher ${i+1}`,email:`teacher${i+1}@example.org`,status:i===20?'suspended':'active',grade_levels:[i===20?6:1]}));repo.snapshot=async()=>data;
   });
+  const pages=await screen.findByRole('navigation',{name:'Educator pages'});
+  expect(within(pages).getByRole('status').textContent).toBe('Showing 1–20 of 21');
   expect(screen.queryByRole('cell',{name:'Teacher 21',exact:true})).toBe(null);
-  fireEvent.click(screen.getByRole('button',{name:'Next page',exact:true}));expect(await screen.findByRole('cell',{name:'Teacher 21',exact:true})).toBeTruthy();
+  fireEvent.change(within(pages).getByRole('combobox',{name:'Jump to page'}),{target:{value:'2'}});
+  expect(await screen.findByRole('cell',{name:'Teacher 21',exact:true})).toBeTruthy();
   fireEvent.change(screen.getByRole('searchbox',{name:'Search',exact:true}),{target:{value:'  Teacher 21  '}});
   expect(await screen.findByRole('cell',{name:'Teacher 21',exact:true})).toBeTruthy();
   fireEvent.change(screen.getByRole('combobox',{name:'Account status'}),{target:{value:'active'}});

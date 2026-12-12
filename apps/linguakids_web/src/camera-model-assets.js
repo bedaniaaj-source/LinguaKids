@@ -12,6 +12,7 @@ const models = {
     url: "https://huggingface.co/Xenova/dinov2-small/resolve/c2bb04a51fab207c420665f1946016107bffc701/onnx/model_quantized.onnx",
     integrity: "sha256-Ov3IvGO1BVjW5XcPW3mbuCRVwjERg6LeQ4A/NDop2Rc=",
     timeout: 70_000,
+    preferBundled: true,
   },
 };
 
@@ -28,12 +29,18 @@ export async function loadCameraModel(name) {
     if (!response.ok) throw new Error(`Camera model download failed (${response.status})`);
     return new Uint8Array(await response.arrayBuffer());
   }
-  if (!import.meta.env.DEV && globalThis.navigator?.onLine !== false) {
+  const bundled = `${model.path}?v=${revision}`;
+  if (import.meta.env.DEV || globalThis.navigator?.onLine === false) return download(bundled);
+  if (model.preferBundled) {
     try {
-      return await download(model.url);
+      return await download(bundled);
     } catch {
-      // The main app keeps the same verified model as a fallback.
+      return download(model.url);
     }
   }
-  return download(`${model.path}?v=${revision}`);
+  try {
+    return await download(model.url);
+  } catch {
+    return download(bundled);
+  }
 }
