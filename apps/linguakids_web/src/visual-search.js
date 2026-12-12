@@ -2,7 +2,8 @@ import {env, InferenceSession, Tensor} from "onnxruntime-web/wasm";
 import ortModule from "../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs?url";
 import ortWasm from "../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm?url";
 import {objectVocabulary} from "./object-vocabulary";
-import {loadCameraModel} from "./camera-model-assets";
+import {loadCameraModel, visualModelFolder} from "./camera-model-assets";
+import {downloadVisualAssets} from "./visual-model-download";
 import {chooseEverydayMatch, chooseFocusedMatch, chooseForegroundLabel, chooseVisualMatch, foregroundCandidate, MIN_REFERENCE_SIMILARITY} from "./visual-search-policy";
 
 const BASE = "/assets/object-detector/dinov2-small/";
@@ -23,28 +24,55 @@ const COMMONS_CATEGORIES = {
   "drinking glass": "Drinking glasses", "computer monitor": "Computer monitors",
 };
 let model;
+let downloadProgress;
+let hasRuntime = false;
+const progressListeners = new Set();
 const referenceCache = new Map();
 
 env.wasm.numThreads = 1;
 env.wasm.wasmPaths = {mjs: ortModule, wasm: ortWasm};
 
+async function visualAssets() {
+  if (import.meta.env.DEV || !globalThis.DecompressionStream || !globalThis.crypto?.subtle) {
+    return {modelBytes: await loadCameraModel("dinov2")};
+  }
+  return downloadVisualAssets(visualModelFolder(ortWasm), percent => {
+    downloadProgress = percent;
+    for (const listener of progressListeners) listener(percent);
+  });
+}
+
 async function getModel() {
   model ??= (async () => {
-    const [response, modelBytes] = await Promise.all([
+    const [response, {modelBytes, runtimeBytes}] = await Promise.all([
       fetch(BASE + "classifier.json", {
         cache: globalThis.navigator?.onLine === false ? "force-cache" : "no-cache",
       }),
-      loadCameraModel("dinov2"),
+      visualAssets(),
     ]);
     if (!response.ok) throw new Error("Visual classifier is unavailable");
     const classifier = await response.json();
+    if (runtimeBytes && !hasRuntime) env.wasm.wasmBinary = runtimeBytes;
     const session = await InferenceSession.create(modelBytes, {executionProviders: ["wasm"]});
+    hasRuntime = true;
+    delete env.wasm.wasmBinary;
     return [session, classifier];
   })().catch(error => {
     model = undefined;
+    downloadProgress = undefined;
     throw error;
   });
   return model;
+}
+
+export async function prepareVisualModel(onProgress) {
+  progressListeners.add(onProgress);
+  try {
+    if (downloadProgress !== undefined) onProgress(downloadProgress);
+    await getModel();
+  } finally {
+    progressListeners.delete(onProgress);
+  }
 }
 
 function dot(a, b) {

@@ -108,12 +108,13 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
   const [referenceKind, setReferenceKind] = useState("book");
   const [focus, setFocus] = useState(INITIAL_FOCUS);
   const [scanState, setScanState] = useState("");
+  const [modelProgress, setModelProgress] = useState(0);
   const [photoResult, setPhotoResult] = useState(null);
   const [photo, setPhoto] = useState(null);
   const [pendingPreview, setPendingPreview] = useState("");
   const cameraOpen = cameraState !== "closed";
   const crop = focusBounds(focus);
-  const scanning = ["preparing", "scanning", "comparing", "checkingOnline"].includes(scanState);
+  const scanning = ["preparing", "scanning", "comparing", "downloading", "checkingOnline"].includes(scanState);
   const busy = cameraOpen || scanning;
   const say = (en, fil) => language === "fil" ? fil : en;
   const active = photoResult?.objects.find(item => item.en === selected);
@@ -151,6 +152,11 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
     preparing: say("Loading the camera scanner…", "Nilo-load ang scanner ng camera…"),
     scanning: say("Looking for objects…", "Naghahanap ng mga bagay…"),
     comparing: say("Checking the photo with a more detailed model…", "Sinusuri ang larawan gamit ang mas detalyadong modelo…"),
+    downloading: say(`Downloading the camera model · ${modelProgress}%`, `Dina-download ang camera model · ${modelProgress}%`),
+    camera_model_download: say("The camera model download was interrupted. Retry this photo to continue.",
+      "Naputol ang pag-download ng camera model. Suriin ulit ang larawan para magpatuloy."),
+    downloadPaused: say("Scan paused. Retry this photo or use the online check.",
+      "Naka-pause ang scan. Suriin ulit ang larawan o gamitin ang online check."),
     compareEmpty: say("I couldn’t find a reliable match. Tap Upload photo and choose a clearer picture.",
       "Walang sapat na tugma. Pindutin ang Mag-upload ng larawan at pumili ng mas malinaw na kuha."),
     checkingOnline: say("Checking the selected crop online…", "Sinusuri online ang napiling bahagi…"),
@@ -309,15 +315,23 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
       const needsObject = result.objects.every(item => item.en === "person");
       if (compare || needsConfirmation || mightBeFlower || shouldCheckDetail || (needsObject && !retake)) {
         setScanState("comparing");
-        const match = await withPhotoTimeout(import("./visual-search")
-          .then(({searchPhotoObjects}) => needsConfirmation
-            ? searchPhotoObjects(scanImage, options.target, {online: false})
-            : searchPhotoObjects(scanImage, options?.target, {online: compare})),
-          compare ? ONLINE_COMPARISON_TIMEOUT_MS : needsObject ? OBJECT_FALLBACK_TIMEOUT_MS : REFINEMENT_TIMEOUT_MS)
-          .catch(error => {
-            if (compare || error?.code === "scan_timeout" && !result.objects.length && !detectorError) throw error;
-            return null;
+        const vision = await import("./visual-search");
+        if (compare || needsObject) {
+          await vision.prepareVisualModel(percent => {
+            if (request !== scanRequest.current || percent === 100) return;
+            setModelProgress(percent);
+            setScanState("downloading");
           });
+          if (request !== scanRequest.current) return;
+          setScanState("comparing");
+        }
+        const match = await withPhotoTimeout(
+          vision.searchPhotoObjects(scanImage, options?.target, {online: compare && !needsConfirmation}),
+          compare ? ONLINE_COMPARISON_TIMEOUT_MS : needsObject ? OBJECT_FALLBACK_TIMEOUT_MS : REFINEMENT_TIMEOUT_MS,
+        ).catch(error => {
+          if (compare || error?.code === "scan_timeout" && !result.objects.length && !detectorError) throw error;
+          return null;
+        });
         if (request !== scanRequest.current) return;
         const onlyRegionGuess = needsConfirmation && result.objects[0]?.evidence === "target-region";
         if ((match && (!mightBeFlower || options?.target || compare || match.en === "flower")) || onlyRegionGuess) {
@@ -351,7 +365,7 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
     } catch (error) {
       if (request !== scanRequest.current) return;
       setScanState(keepCurrentResult ? "compareKept" :
-        ["unreadable_photo", "models_unavailable", "scan_timeout"].includes(error?.code) ? error.code : "failed");
+        ["unreadable_photo", "models_unavailable", "scan_timeout", "camera_model_download"].includes(error?.code) ? error.code : "failed");
     }
   }
 
@@ -553,7 +567,7 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
         </Button>)}
       </div>}
     </div> : !cameraHelp && (scanState ? <p role="status" className="translator-scan-status"
-      data-error={!["preparing", "scanning", "comparing", "ready", "compareKept", "chooseObject"].includes(scanState)}>
+      data-error={!["preparing", "scanning", "comparing", "downloading", "downloadPaused", "ready", "compareKept", "chooseObject"].includes(scanState)}>
       {messages[scanState]}
     </p> : <div className="translator-photo-directions">
       <p>{referenceMode
@@ -600,6 +614,10 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
         {say("Check this crop online", "Suriin online ang napiling bahagi")}
       </Button>
     </div>}
+    {scanState === "downloading" && <Button type="button" variant="secondary" onClick={() => {
+      scanRequest.current++;
+      setScanState("downloadPaused");
+    }}>{say("Stop waiting", "Ihinto ang paghihintay")}</Button>}
     {!referenceMode && !busy && photo && <div className="translator-scan-actions">
       <Button type="button" variant="secondary" icon="letters" disabled={disabled} onClick={()=>{
         stopSpeech();
@@ -608,7 +626,7 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
         setReferenceKind("label");
         setReferenceMode(true);
       }}>{say("Read a label or caption", "Basahin ang label o caption")}</Button>
-      {["failed", "models_unavailable", "scan_timeout"].includes(scanState) && <Button type="button" variant="secondary" disabled={disabled}
+      {["failed", "models_unavailable", "scan_timeout", "camera_model_download", "downloadPaused"].includes(scanState) && <Button type="button" variant="secondary" disabled={disabled}
         onClick={() => scanPhoto(photo.blob, photo.options, photo.compare)}>
         {say("Retry photo", "Suriin ulit ang larawan")}
       </Button>}

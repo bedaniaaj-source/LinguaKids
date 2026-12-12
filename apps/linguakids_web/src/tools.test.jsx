@@ -7,12 +7,12 @@ let app;
 const {scanObjects, warmObjectScanner} = vi.hoisted(() => ({
   scanObjects: vi.fn(), warmObjectScanner: vi.fn().mockResolvedValue(undefined),
 }));
-const {searchPhotoObjects, suggestPhotoObjects} = vi.hoisted(() => ({
-  searchPhotoObjects: vi.fn(), suggestPhotoObjects: vi.fn(),
+const {searchPhotoObjects, suggestPhotoObjects, prepareVisualModel} = vi.hoisted(() => ({
+  searchPhotoObjects: vi.fn(), suggestPhotoObjects: vi.fn(), prepareVisualModel: vi.fn(),
 }));
 const {readPhotoText} = vi.hoisted(() => ({readPhotoText: vi.fn()}));
 vi.mock("./scan-objects", () => ({scanObjects, warmObjectScanner}));
-vi.mock("./visual-search", () => ({searchPhotoObjects, suggestPhotoObjects}));
+vi.mock("./visual-search", () => ({searchPhotoObjects, suggestPhotoObjects, prepareVisualModel}));
 vi.mock("./photo-text", () => ({readPhotoText}));
 vi.mock("./context", () => ({ useApp: () => app }));
 beforeEach(() => {
@@ -21,9 +21,30 @@ beforeEach(() => {
   app = { repository: { api: vi.fn() }, data: { records: [], active_model: null } };
   searchPhotoObjects.mockResolvedValue(null);
   suggestPhotoObjects.mockResolvedValue([]);
+  prepareVisualModel.mockResolvedValue(undefined);
 });
 const showPhotoTools = () => fireEvent.click(screen.getByRole("button", {name: "Camera & photos"}));
 const showTextTools = () => fireEvent.click(screen.getByRole("button", {name: "Text", exact: true}));
+
+it("shows camera model progress and lets the learner retry the same photo after an interrupted download", async () => {
+  scanObjects.mockResolvedValueOnce({objects: []}).mockResolvedValueOnce({objects: []});
+  let interrupt;
+  prepareVisualModel.mockImplementationOnce(onProgress => new Promise((_, reject) => {
+    onProgress(42);
+    interrupt = () => reject(Object.assign(new Error("connection lost"), {code: "camera_model_download"}));
+  }));
+  render(<StudentPhotoTool language="en" grade={1}/>);
+  const image = new File(["crop"], "book.png", {type: "image/png"});
+  fireEvent.change(screen.getByLabelText("Choose a photo of objects"), {target: {files: [image]}});
+  await screen.findByText(/Downloading the camera model.*42%/);
+  expect(searchPhotoObjects).not.toHaveBeenCalled();
+  interrupt();
+
+  searchPhotoObjects.mockResolvedValueOnce({en: "book", fil: "aklat"});
+  fireEvent.click(await screen.findByRole("button", {name: "Retry photo"}));
+  expect(await screen.findByRole("region", {name: "Vocabulary card"})).toBeTruthy();
+  expect(scanObjects.mock.calls.slice(-2).map(([photo]) => photo)).toEqual([image, image]);
+});
 
 it("lets the learner resolve two possible object labels before choosing a language", async () => {
   scanObjects.mockResolvedValueOnce({objects: []});

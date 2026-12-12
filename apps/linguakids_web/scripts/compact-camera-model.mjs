@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 
 async function compactModel(name) {
   const models = 'dist/assets/object-detector';
@@ -71,3 +72,24 @@ for (const name of await readdir(assets)) {
   const asset = join(assets, name);
   await writeFile(asset + '.gz', gzipSync(await readFile(asset), { level: 6 }));
 }
+
+const runtimeName = (await readdir(assets)).find(name => /^ort-wasm-simd-threaded-[\w-]+\.wasm$/.test(name));
+if (!runtimeName) throw new Error('Camera ONNX runtime is missing.');
+const encoder = await readFile(join(assets, 'object-detector/dinov2-small/model_quantized.onnx'));
+const runtime = await readFile(join(assets, runtimeName));
+const archive = gzipSync(Buffer.concat([encoder, runtime]));
+const encoderVersion = createHash('sha256').update(encoder).digest('hex').slice(0, 16);
+const partFolder = join(assets, runtimeName + '.parts-v1-' + encoderVersion);
+const partBytes = 512 * 1024;
+const parts = [];
+await mkdir(partFolder, {recursive: true});
+for (let offset = 0; offset < archive.length; offset += partBytes) {
+  const part = archive.subarray(offset, offset + partBytes);
+  const sha256 = createHash('sha256').update(part).digest('hex');
+  await writeFile(join(partFolder, sha256 + '.bin'), part);
+  parts.push({bytes: part.length, sha256});
+}
+await writeFile(join(partFolder, 'manifest.json'), JSON.stringify({
+  modelBytes: encoder.length, runtimeBytes: runtime.length, parts,
+}));
+console.log(`Camera encoder and runtime: ${encoder.length + runtime.length} → ${archive.length} bytes in ${parts.length} parts.`);

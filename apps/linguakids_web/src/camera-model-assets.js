@@ -16,6 +16,12 @@ const models = {
   },
 };
 
+export function visualModelFolder(runtimePath) {
+  const digest = atob(models.dinov2.integrity.slice("sha256-".length));
+  const version = Array.from(digest.slice(0, 8), byte => byte.charCodeAt(0).toString(16).padStart(2, "0")).join("");
+  return `${runtimePath}.parts-v1-${version}`;
+}
+
 export async function loadCameraModel(name) {
   const model = models[name];
   async function download(url) {

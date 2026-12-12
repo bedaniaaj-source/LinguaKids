@@ -5,7 +5,7 @@ import {StudentPhotoTool} from "./object-translator";
 vi.mock("./scan-objects", () => ({
   scanObjects: async () => ({objects: []}), warmObjectScanner: async () => {},
 }));
-vi.mock("./visual-search", () => ({searchPhotoObjects: async () => null}));
+vi.mock("./visual-search", () => ({searchPhotoObjects: async () => null, prepareVisualModel: async () => {}}));
 vi.mock("./online-photo-crop", () => ({
   onlinePhotoCrop: async () => ({
     crop: "base64-crop", box: {left: 16, top: 12, width: 68, height: 76}, width: 100, height: 100,
