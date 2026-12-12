@@ -153,6 +153,8 @@ function schoolItem(features, classifier) {
     ? first : null;
 }
 
+const SCHOOL_OBJECT_LABELS = new Set(["eraser", "pencil", "twig broom", "ladle"]);
+
 async function findThinForeground(session, photo, target, classifier) {
   for (const [primary, confirmation] of [
     [[.94, .28], [.94, .36]],
@@ -275,7 +277,8 @@ export async function suggestPhotoObjects(photo, target) {
 
 export async function searchPhotoObjects(photo, target, {online = true} = {}) {
   const [session, classifier] = await getModel();
-  const foreground = target ? await findThinForeground(session, photo, target, classifier) : null;
+  const schoolBaseline = classifier.schoolBaseline && {...classifier.schoolBaseline, classes: classifier.classes};
+  const foreground = target ? await findThinForeground(session, photo, target, schoolBaseline ?? classifier) : null;
   const captured = foreground ?? await embed(session, photo, target, target ? [.68, .76] : undefined);
   if (!captured) return null;
   const {features, box} = captured;
@@ -283,10 +286,16 @@ export async function searchPhotoObjects(photo, target, {online = true} = {}) {
   const wide = target && !foreground ? await embed(session, photo, target, [.82, .92]) : null;
   const focused = wide ? chooseFocusedMatch(ranked, rank(wide.features, classifier), classifier) : null;
   const previous = target ? focused : chooseVisualMatch(ranked, new Map(), classifier);
+  const baselineRanked = !foreground && schoolBaseline ? rank(features, schoolBaseline) : null;
+  const baselineMatch = baselineRanked && (target
+    ? wide && chooseFocusedMatch(baselineRanked, rank(wide.features, schoolBaseline), schoolBaseline)
+    : chooseVisualMatch(baselineRanked, new Map(), schoolBaseline));
+  const schoolMatch = SCHOOL_OBJECT_LABELS.has(baselineMatch?.label) ? baselineMatch : null;
+  const preferred = schoolMatch ?? previous;
   const everydayClassifier = !foreground && (!target || wide) ? await loadEverydayClassifier().catch(() => null) : null;
-  let everyday = everydayClassifier && everydayMatch(captured, wide, everydayClassifier, target ? previous?.label : undefined);
-  if (!target && everyday && previous && everyday.label !== previous.label) {
-    everyday = await confirmEverydayDetail(session, photo, null, rank(features, everydayClassifier), everydayClassifier, previous.label)
+  let everyday = everydayClassifier && everydayMatch(captured, wide, everydayClassifier, target ? preferred?.label : undefined);
+  if (!target && everyday && preferred && everyday.label !== preferred.label) {
+    everyday = await confirmEverydayDetail(session, photo, null, rank(features, everydayClassifier), everydayClassifier, preferred.label)
       .catch(() => null);
   }
   if (everyday) {
@@ -294,10 +303,13 @@ export async function searchPhotoObjects(photo, target, {online = true} = {}) {
     return {en: everyday.label, fil: objectVocabulary[everyday.label], score: everyday.score, box,
       referenceSource: vectors.some(vector => dot(features, vector) >= MIN_REFERENCE_SIMILARITY) ? "wikimedia" : undefined};
   }
-  if (!foreground && !previous) {
-    const item = schoolItem(features, classifier.schoolObjects);
-    if (item && (!target || wide && schoolItem(wide.features, classifier.schoolObjects)?.label === item.label)) {
-      return {en: item.label, fil: objectVocabulary[item.label], score: item.score, box};
+  if (schoolMatch) {
+    return {en: schoolMatch.label, fil: objectVocabulary[schoolMatch.label], score: schoolMatch.score, box};
+  }
+  if (!foreground && !(schoolBaseline ? baselineMatch : previous)) {
+    const specialist = schoolItem(features, classifier.schoolObjects);
+    if (specialist && (!target || wide && schoolItem(wide.features, classifier.schoolObjects)?.label === specialist.label)) {
+      return {en: specialist.label, fil: objectVocabulary[specialist.label], score: specialist.score, box};
     }
   }
   if (target && !foreground && !focused) return null;
