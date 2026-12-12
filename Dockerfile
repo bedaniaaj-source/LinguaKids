@@ -5,7 +5,6 @@ RUN npm ci --include=dev --no-audit --no-fund
 COPY apps/linguakids_web/ ./
 RUN node scripts/railway-restore-assets.mjs
 RUN node scripts/railway-restore-illustrations.mjs
-RUN cp scripts/railway-classifier.json public/assets/object-detector/dinov2-small/classifier.json && echo '51f6186b26559b9437707fb95e9201be03c7f0bd7f4b9401773b6c62f0cc8886  public/assets/object-detector/dinov2-small/classifier.json' | sha256sum -c
 RUN npm run build
 
 FROM python:3.12-slim-bookworm
