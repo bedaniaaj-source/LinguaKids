@@ -80,6 +80,7 @@ def android_download():
 def auth_callback():
     return FileResponse(PUBLIC_ROOT / "index.html", headers={
         "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
         "X-Robots-Tag": "noindex",
     })
 

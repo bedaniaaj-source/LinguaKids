@@ -324,14 +324,16 @@ export function ForgotPassword() {
     location = useLocation(),
     action = useAction();
   const [email, setEmail] = useState(location.state?.email || ""),
-    [sent, setSent] = useState(false);
+    [sentEmail, setSentEmail] = useState("");
+  const sent = Boolean(sentEmail);
   const [cooldown, startCooldown] = useEmailCooldown();
   async function submit(e) {
     e.preventDefault();
     await action.run(async () => {
-      requireMailbox(email);
-      await repository.resetEmail(email.trim());
-      setSent(true);
+      const address = email.trim();
+      requireMailbox(address);
+      await repository.resetEmail(address);
+      setSentEmail(address);
       startCooldown();
     });
   }
@@ -353,7 +355,14 @@ export function ForgotPassword() {
           onChange={(e) => setEmail(e.target.value)}
         />
         {sent && (
-          <Notice>{uiText("If this account exists, a reset link has been sent. Open the latest email and select Reset password. Check spam too.")}</Notice>
+          <>
+            <Notice>{uiText("If this account exists, a reset link has been sent. Open the latest email and select Reset password. Check spam too.")}</Notice>
+            {/@(?:gmail|googlemail)\.com$/i.test(sentEmail) && (
+              <a className="button" href="https://mail.google.com/" target="_blank" rel="noreferrer">
+                {uiText("Open Gmail")}
+              </a>
+            )}
+          </>
         )}
         {action.error && <Notice error>{uiText(action.error)}</Notice>}
         <Button disabled={action.busy || cooldown > 0} type="submit">

@@ -29,10 +29,12 @@ learner exercises use the approved content.
    New model releases and training outputs use the volume.
 5. Generate the Railway HTTPS domain; set Supabase Auth Site URL and permitted
    callback URL to it. Set `AUTH_REDIRECT_URL` only if an explicit override is needed.
-   Set the **Reset password** email template to use the link in
-   [recovery.html](../supabase/templates/recovery.html). The app's reset request
-   supplies `?auth=recovery` on the redirect URL. Verify a newly issued reset
-   email in a different browser before rolling out the client update.
+   In Supabase Authentication → Emails → **Reset password**, paste the body
+   from [recovery.html](../supabase/templates/recovery.html) and use the subject
+   **Reset your LinguaKids password**. Set Site URL to the Railway origin,
+   without a trailing slash. The link works from a separate
+   browser because LinguaKids verifies the one-time recovery token on arrival.
+   Verify using a newly issued reset email.
 6. `/ready` must return 200 with translation true. Verify real login,
    permissions, translation in both directions, a read-and-listen story, and the four Offline Library categories. For the school build, check that /ready also reports offline_speech and both voice languages return audio.
    Loading the baseline does not approve or activate it in the database;

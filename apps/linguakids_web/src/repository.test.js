@@ -400,8 +400,12 @@ it("requests cross-browser password recovery without replacing the regular PKCE 
   });
 });
 
-it("verifies a one-time password recovery token from another browser and removes it from the URL", async () => {
-  window.history.replaceState(null, "", "/?auth=recovery&type=recovery&token_hash=recovery-fixture");
+it.each([
+  "/?auth=recovery&type=recovery&token_hash=recovery-fixture",
+  "/auth/confirm?type=recovery&token_hash=recovery-fixture",
+  "/auth/confirm#type=recovery&token_hash=recovery-fixture",
+])("verifies a one-time recovery token from %s in a separate browser", async path => {
+  window.history.replaceState(null, "", path);
   try {
     const user = {id: "fixture-user", email: "teacher@school.edu.ph", email_confirmed_at: "2026-12-06T01:00:00Z"};
     const session = {user};
@@ -426,6 +430,7 @@ it("verifies a one-time password recovery token from another browser and removes
     expect(tabClient.auth.signOut).toHaveBeenCalledExactlyOnceWith({scope:"local"});
     expect(mock.client.auth.updateUser).not.toHaveBeenCalled();
     expect(window.location.href).not.toMatch(/fixture|auth=/);
+    expect(window.location.pathname).toBe("/");
   } finally {
     window.history.replaceState(null, "", "/");
   }

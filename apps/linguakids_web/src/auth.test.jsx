@@ -160,6 +160,19 @@ it("opens a dedicated reset form without sending email until explicit submission
   await screen.findByRole("heading", { name: "Check your email" });
   expect(repo.resetEmail).toHaveBeenCalledWith("fixture@school.edu.ph");
   expect(screen.getByRole("button", { name: /Resend in/ }).disabled).toBe(true);
+  expect(screen.queryByRole("link", { name: "Open Gmail" })).toBeNull();
+});
+it("offers Gmail after requesting a password reset for a Gmail address", async () => {
+  window.location.hash = "#/forgot-password";
+  const repo = repository();
+  render(<App repository={repo} />);
+  fireEvent.change(await screen.findByRole("textbox", { name: "Account email" }), {
+    target: { value: "fixture+recovery@gmail.com" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
+  const inbox = await screen.findByRole("link", { name: "Open Gmail" });
+  expect(repo.resetEmail).toHaveBeenCalledExactlyOnceWith("fixture+recovery@gmail.com");
+  expect(inbox.getAttribute("href")).toBe("https://mail.google.com/");
 });
 it("does not expose a new-password input without a verified recovery session", async () => {
   window.location.hash = "#/reset-password";
