@@ -1,16 +1,23 @@
 import {useEffect, useState} from "react";
-import {isInstalledLaunch} from "./install-app";
 import {uiText, useUiLanguage} from "./i18n";
 import "./app-release-update.css";
 
-const checkInterval = 5 * 60 * 1000;
+const checkInterval = 60 * 1000;
+const idleDelay = 8000;
+const requestTimeout = 15000;
 const libraryWorker = "/linguakids-library-sw.js";
+const reloadKey = "linguakids.release-reload";
 const reload = () => window.location.reload();
 
-function canResumeFromMap() {
-  return window.location.hash === "#/student" &&
-    Boolean(document.querySelector(".quest-storybook-deck")) &&
-    !document.querySelector("dialog[open], .swal2-container");
+export function canReloadHere() {
+  const {pathname, search, hash} = window.location;
+  if (pathname !== "/" || (search && search !== "?launch=android")) return false;
+  if (document.querySelector('dialog[open], [role="dialog"], .swal2-container, [aria-busy="true"]') ||
+      document.activeElement?.closest('input, textarea, select, [contenteditable="true"]')) return false;
+  if (hash === "#/student") return Boolean(document.querySelector(".quest-storybook-deck"));
+  if (hash === "#/workspace/home") return Boolean(document.querySelector('.workspace-main[data-section="home"]'));
+  if (hash === "#/workspace/overview") return Boolean(document.querySelector('.workspace-main[data-section="overview"]'));
+  return hash === "" || hash === "#/";
 }
 
 async function updateSavedLibrary() {
@@ -26,52 +33,84 @@ export function AppReleaseUpdate() {
 
   useEffect(() => {
     const current = document.querySelector('meta[name="linguakids-release"]')?.content;
-    if (!current || !isInstalledLaunch()) return;
+    if (!current) return;
     const controller = new AbortController();
     let checkInProgress = false;
+    let newest;
     let libraryVersion;
-    let returning = false;
+    let lastActivity = Date.now();
+    let reloadTimer;
+
+    function scheduleReload() {
+      window.clearTimeout(reloadTimer);
+      if (!newest || document.hidden || navigator.onLine === false) return;
+      reloadTimer = window.setTimeout(() => {
+        if (document.hidden || navigator.onLine === false || !canReloadHere()) return;
+        const attempt = `${current}:${newest}`;
+        try {
+          // A stale response during rollout must not force the same tab into a reload loop.
+          if (sessionStorage.getItem(reloadKey) === attempt) return;
+          sessionStorage.setItem(reloadKey, attempt);
+        } catch {
+          return;
+        }
+        reload();
+      }, Math.max(0, idleDelay - (Date.now() - lastActivity)));
+    }
 
     async function check() {
       if (document.hidden || navigator.onLine === false || checkInProgress) return;
       checkInProgress = true;
+      const request = new AbortController();
+      const abortRequest = () => request.abort();
+      const timeout = window.setTimeout(abortRequest, requestTimeout);
+      controller.signal.addEventListener("abort", abortRequest, {once: true});
       try {
-        const response = await fetch("/release.json", {cache: "no-store", signal: controller.signal});
+        const response = await fetch("/release.json", {cache: "no-store", signal: request.signal});
         if (!response.ok) return;
-        const {version} = await response.json();
+        const {version, libraryVersion: savedLibraryVersion = version} = await response.json();
         if (!/^[a-f0-9]{16}$/.test(version ?? "") || controller.signal.aborted) return;
-        if (version !== libraryVersion) {
-          libraryVersion = version;
+        if (savedLibraryVersion !== libraryVersion) {
+          libraryVersion = savedLibraryVersion;
           void updateSavedLibrary().catch(() => { libraryVersion = undefined; });
         }
-        if (version !== current && returning && canResumeFromMap()) {
-          reload();
-          return;
-        }
-        setAvailable(version !== current);
+        newest = version !== current ? version : undefined;
+        setAvailable(Boolean(newest));
+        scheduleReload();
       } catch {
         // A connection failure leaves the current version and saved library available.
       } finally {
-        returning = false;
+        window.clearTimeout(timeout);
+        controller.signal.removeEventListener("abort", abortRequest);
         checkInProgress = false;
       }
     }
 
+    function activity() {
+      lastActivity = Date.now();
+      scheduleReload();
+    }
+
     function resume() {
-      if (document.hidden) return;
-      returning = true;
+      scheduleReload();
       void check();
     }
 
     void check();
     const timer = window.setInterval(check, checkInterval);
+    const activityEvents = ["pointerdown", "keydown", "input", "focusout", "hashchange"];
+    for (const event of activityEvents) window.addEventListener(event, activity, true);
     document.addEventListener("visibilitychange", resume);
-    window.addEventListener("online", check);
+    window.addEventListener("focus", resume);
+    window.addEventListener("online", resume);
     return () => {
       controller.abort();
       window.clearInterval(timer);
+      window.clearTimeout(reloadTimer);
+      for (const event of activityEvents) window.removeEventListener(event, activity, true);
       document.removeEventListener("visibilitychange", resume);
-      window.removeEventListener("online", check);
+      window.removeEventListener("focus", resume);
+      window.removeEventListener("online", resume);
     };
   }, []);
 

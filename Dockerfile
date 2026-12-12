@@ -5,6 +5,7 @@ RUN npm ci --include=dev --no-audit --no-fund
 COPY apps/linguakids_web/ ./
 RUN node scripts/railway-restore-assets.mjs
 RUN node scripts/railway-restore-illustrations.mjs
+ARG RAILWAY_GIT_COMMIT_SHA
 RUN npm run build
 
 FROM python:3.12-slim-bookworm

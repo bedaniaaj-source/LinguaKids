@@ -30,13 +30,17 @@ function include(key) {
 }
 include("offline.html");
 const shell = await readFile("dist/index.html", "utf8");
-const hash = createHash("sha256").update(await readFile(new URL(import.meta.url))).update(manifestSource).update(shell);
+const libraryHash = createHash("sha256").update(await readFile(new URL(import.meta.url)));
 let bytes = 0;
 for (const path of paths) {
   const file = await readFile("dist/" + path);
   bytes += file.length;
-  hash.update(path).update(file);
+  libraryHash.update(path).update(file);
 }
+const libraryVersion = libraryHash.digest("hex").slice(0, 16);
+const hash = createHash("sha256").update(libraryVersion).update(manifestSource).update(shell);
+const commit = process.env.RAILWAY_GIT_COMMIT_SHA;
+if (/^[a-f0-9]{40}$/u.test(commit ?? "")) hash.update(commit);
 // The classifier can change independently of Vite's hashed bundle files.
 const classifierPath = "assets/object-detector/dinov2-small/classifier.json";
 try {
@@ -47,10 +51,10 @@ try {
 }
 const urls = [...paths].map(path => "/" + path);
 const version = hash.digest("hex").slice(0, 16);
-const name = "linguakids-learning-library-" + version;
+const name = "linguakids-learning-library-" + libraryVersion;
 const releaseTag = `<meta name="linguakids-release" content="${version}">`;
 await writeFile("dist/index.html", shell.replace("</head>", `  ${releaseTag}\n  </head>`));
-await writeFile("dist/release.json", JSON.stringify({ version }));
+await writeFile("dist/release.json", JSON.stringify({version, libraryVersion}));
 const worker = `
 const NAME = ${JSON.stringify(name)};
 const ASSETS = new Set(${JSON.stringify(urls)});
