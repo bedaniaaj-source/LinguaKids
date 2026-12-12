@@ -57,8 +57,8 @@ def create_app() -> FastAPI:
         allow_headers=["Authorization", "Content-Type"],
     )
     from .ai_routes import router as ai_router
-    from .ai_body_limit import AiBodyLimit
-    app.add_middleware(AiBodyLimit)
+    from .ai_body_limit import ApiBodyLimit
+    app.add_middleware(ApiBodyLimit)
     app.include_router(ai_router)
     app.include_router(cloud_vision_router)
     app.include_router(grade_admissions_router)

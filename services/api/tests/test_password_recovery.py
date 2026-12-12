@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 import httpx
 
 from deploy import password_recovery
+from services.api.app.ai_body_limit import ApiBodyLimit, RECOVERY_BODY_LIMIT
 from services.api.app.config import Settings
 
 
@@ -38,6 +39,7 @@ class PasswordRecoveryTests(TestCase):
                                             "access_token": "access-fixture", "refresh_token": "refresh-fixture"})
 
         app = FastAPI()
+        app.add_middleware(ApiBodyLimit)
         app.include_router(password_recovery.router)
         self.client = TestClient(app)
         async_client = httpx.AsyncClient
@@ -79,3 +81,18 @@ class PasswordRecoveryTests(TestCase):
         response = self.complete(self.request_state())
         self.assertEqual(response.status_code, 400)
         self.assertNotIn("access-fixture", response.text)
+
+    def test_both_recovery_routes_reject_an_over_budget_request_before_provider_calls(self):
+        for endpoint in ("request", "complete"):
+            for chunked in (False, True):
+                with self.subTest(endpoint=endpoint, chunked=chunked):
+                    size = RECOVERY_BODY_LIMIT // 2
+                    parts = (b'{"email":"' + b'a' * size, b'a' * size + b'"}')
+                    response = self.client.post(
+                        "/api/password-recovery/" + endpoint,
+                        headers={"Content-Type": "application/json"},
+                        content=iter(parts) if chunked else b"".join(parts),
+                    )
+                    self.assertEqual(response.status_code, 413)
+        self.assertIsNone(self.mail)
+        self.assertEqual(self.exchanges, 0)

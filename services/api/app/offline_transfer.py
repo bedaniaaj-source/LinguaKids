@@ -1,12 +1,12 @@
 """Owner-authenticated backup transfer. Existing activity RPCs keep marking keys private."""
-import asyncio,hashlib,io,json,zipfile
+import asyncio,hashlib,io,json,re,tempfile,zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import PurePosixPath
 from typing import Annotated
 from uuid import UUID
 import httpx
 from fastapi import APIRouter,Depends,HTTPException,UploadFile
-from fastapi.responses import Response
+from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 from .config import Settings,get_settings,supabase_headers
 from .gateway import SupabaseGateway
@@ -19,6 +19,9 @@ from .uploads import UPLOAD_REQUEST_BODY, protected_upload
 router=APIRouter(prefix='/v1/offline',tags=['offline'])
 MAX_ARCHIVE=150*1024*1024;MAX_UNPACKED=200*1024*1024
 transfer_lock=asyncio.Lock()
+download_slots=asyncio.Semaphore(2)
+BACKUP_CHUNK_BYTES=1024*1024
+BACKUP_SCOPE_ERROR="This backup includes pupils outside your current classroom. Ask your administrator for help."
 BASELINE_FIELDS=set('source_key source_title source_row source_notes language assessment_type assessment_date letter_sounds rhymes sentences part1_total part1_level story_number total_story_words miscues words_read reading_seconds wpm accuracy_percent comprehension_correct comprehension_total experience_rating observation_level reading_profile'.split())
 ENGLISH_FIELDS=set('source_key source_title language assessment_date reading_profile notes observation'.split())
 TRANSFER_PROTOCOL=5
@@ -73,6 +76,10 @@ def validate_daily_translation(doc, learner_ids):
             days[day] = {'grade_level': grade, 'completed': completed, 'exercise_version': version,
                          'exercise_sequence_start_day': anchor}
 
+class ArchiveScopeError(ValueError):
+    pass
+
+
 def validate_archive(raw,user:CurrentUser):
     """Checksums detect damage. They are not signatures or proof of a child's performance."""
     def require(value,message):
@@ -112,7 +119,8 @@ def validate_archive(raw,user:CurrentUser):
         for child in students:
             require(isinstance(child,dict),'Invalid student record.')
             identity(child['id']);require(child['id'] not in ids,'Duplicate student identity.');ids.add(child['id'])
-            require(child.get('adult_id')==str(user.id) and type(child.get('grade_level')) is int and child['grade_level'] in user.grade_levels,'Student owner or grade does not match this account.')
+            if child.get('adult_id')!=str(user.id) or type(child.get('grade_level')) is not int or child['grade_level'] not in user.grade_levels:
+                raise ArchiveScopeError('Student owner or grade does not match this account.')
             require(isinstance(child.get('nickname'),str) and 0<len(child['nickname'].strip())<=100,'Invalid student nickname.')
             require(child.get('learning_level','beginner') in ('beginner','developing','independent') and child.get('gender') in (None,'male','female'),'Invalid student details.')
             require(type(child.get('active', True)) is bool, 'Invalid student status.')
@@ -199,16 +207,92 @@ async def list_archives(user,gateway):
 async def archives(user:Annotated[CurrentUser,Depends(educator)],gateway=Depends(get_gateway)):
     return await list_archives(user,gateway)
 
-@router.get('/archives/{archive_id}/download')
-async def download(archive_id:UUID,user:Annotated[CurrentUser,Depends(educator)],gateway=Depends(get_gateway),settings:Settings=Depends(get_settings)):
-    rows=await gateway._request('GET','offline_collection_archives',params={'id':'eq.'+str(archive_id),'owner_id':'eq.'+str(user.id),'select':'object_path'})
-    if not rows:raise HTTPException(404,'Backup not found in this account.')
-    backend=service(settings)
+async def saved_archive(archive_id: UUID, user: CurrentUser, gateway):
+    rows = await gateway._request('GET', 'offline_collection_archives', params={
+        'id': 'eq.' + str(archive_id), 'owner_id': 'eq.' + str(user.id), 'select': 'object_path,checksum',
+    })
+    if not rows:
+        raise HTTPException(404, 'Backup not found in this educator account.')
+    return rows[0]
+
+
+async def load_saved_backup(archive, user: CurrentUser, settings: Settings, saved):
+    checksum, path = archive['checksum'], archive['object_path']
+    package = re.fullmatch(rf'{user.id}/([a-f0-9-]{{36}})/[a-f0-9]{{64}}\.zip', path)
+    if not package or not re.fullmatch(r'[a-f0-9]{64}', checksum) or not path.endswith('/' + checksum + '.zip'):
+        raise HTTPException(409, 'Backup identity could not be verified. Keep the original ZIP.')
     try:
-        r=await backend.client.get(settings.supabase_url+'/storage/v1/object/offline-collections/'+rows[0]['object_path'],headers=supabase_headers(settings.supabase_secret_key));r.raise_for_status()
-        return Response(r.content,media_type='application/zip',headers={'Content-Disposition':'attachment; filename="LinguaKids-private-backup.zip"','Cache-Control':'no-store'})
-    except httpx.HTTPError as e:raise HTTPException(503,'Backup download is unavailable. Keep the original local copy.') from e
-    finally:await backend.client.aclose()
+        UUID(package[1])
+    except ValueError as error:
+        raise HTTPException(409, 'Backup identity could not be verified.') from error
+
+    backend = service(settings)
+    digest, size = hashlib.sha256(), 0
+    try:
+        async with asyncio.timeout(120), backend.client.stream(
+            'GET', settings.supabase_url + '/storage/v1/object/offline-collections/' + path,
+            headers=supabase_headers(settings.supabase_secret_key), timeout=30,
+        ) as response:
+            response.raise_for_status()
+            async for chunk in response.aiter_bytes(chunk_size=BACKUP_CHUNK_BYTES):
+                size += len(chunk)
+                if size > MAX_ARCHIVE:
+                    raise HTTPException(413, 'Backup is too large. Keep the original ZIP.')
+                digest.update(chunk)
+                await run_in_threadpool(saved.write, chunk)
+    except (httpx.HTTPError, TimeoutError) as error:
+        raise HTTPException(503, 'The saved backup could not be read. Keep the original ZIP and retry.') from error
+    finally:
+        await backend.client.aclose()
+    if digest.hexdigest() != checksum:
+        raise HTTPException(422, 'Backup checksum failed. Keep the original ZIP.')
+    saved.seek(0)
+    return size
+
+
+async def require_current_archive_pupils(doc, user: CurrentUser, gateway):
+    students = doc['students']
+    for start in range(0, len(students), 100):
+        expected = {str(UUID(child['id'])): child['grade_level'] for child in students[start:start + 100]}
+        rows = await gateway._request('GET', 'child_profiles', params={
+            'id': 'in.(' + ','.join(expected) + ')',
+            'adult_id': 'eq.' + str(user.id),
+            'select': 'id,grade_level',
+        })
+        if {row['id']: row['grade_level'] for row in rows} != expected:
+            raise HTTPException(403, BACKUP_SCOPE_ERROR)
+
+
+async def download_spool():
+    if download_slots.locked():
+        raise HTTPException(429, 'Other backup downloads are in progress. Try again shortly.',
+                            headers={'Retry-After': '5'})
+    async with download_slots:
+        with tempfile.SpooledTemporaryFile(max_size=8 * 1024 * 1024, mode='w+b') as saved:
+            yield saved
+
+
+@router.get('/archives/{archive_id}/download')
+async def download(
+    archive_id: UUID, user: Annotated[CurrentUser, Depends(educator)],
+    gateway=Depends(get_gateway), settings: Settings=Depends(get_settings), saved=Depends(download_spool),
+):
+    try:
+        archive = await saved_archive(archive_id, user, gateway)
+        size = await load_saved_backup(archive, user, settings, saved)
+        doc = await run_in_threadpool(validate_archive, saved, user)
+        # Check current ownership with the educator's database session before any bytes leave the API.
+        await require_current_archive_pupils(doc, user, gateway)
+    except ArchiveScopeError as error:
+        raise HTTPException(403, BACKUP_SCOPE_ERROR) from error
+    except (ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError) as error:
+        raise HTTPException(422, 'Backup could not be verified. Keep the original ZIP.') from error
+    except httpx.HTTPError as error:
+        raise HTTPException(503, 'The current classroom could not be verified. Try again later.') from error
+    saved.seek(0)
+    return StreamingResponse(iter(lambda: saved.read(BACKUP_CHUNK_BYTES), b''), media_type='application/zip',
+                             headers={'Content-Disposition': 'attachment; filename="LinguaKids-private-backup.zip"',
+                                      'Content-Length': str(size), 'Cache-Control': 'no-store'})
 
 backup_upload = protected_upload(educator, max_bytes=157_300_000, concurrent=1,
                                  detail='Offline backup exceeds 150 MB.')
