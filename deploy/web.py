@@ -10,6 +10,7 @@ from starlette.datastructures import Headers
 from services.api.app.main import app
 from services.api.app.config import get_settings
 from scripts.build_react import public_config
+from deploy.password_recovery import recovery_available, router as password_recovery_router
 
 
 PUBLIC_ROOT = Path("/app/public")
@@ -48,6 +49,7 @@ def config():
         public_environment['SUPABASE_URL'] = public_environment['PUBLIC_SUPABASE_URL']
     values = public_config(public_environment, hosted=True)
     values["CLOUD_VISION_AVAILABLE"] = get_settings().cloud_vision_available
+    values["SERVER_PASSWORD_RECOVERY"] = recovery_available()
     return JSONResponse(values, headers={"Cache-Control": "no-store"})
 
 
@@ -85,4 +87,5 @@ def auth_callback():
     })
 
 
+app.include_router(password_recovery_router)
 app.mount("/", LinguaKidsStaticFiles(directory=PUBLIC_ROOT, html=True), name="web")

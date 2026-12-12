@@ -12,7 +12,7 @@ const googleLoginError = "Google sign-in did not finish. Use the Google email yo
 const verifyEmailMessage = "Please verify your email address before logging in.";
 const emailCallbackPaths = new Set(["/auth/callback", "/auth/confirm", "/confirm-email"]);
 const callbackParameters = ["auth", "code", "type", "token_hash", "access_token", "refresh_token",
-  "expires_at", "expires_in", "token_type", "sb_flow_id", "error", "error_code", "error_description"];
+  "expires_at", "expires_in", "token_type", "sb_flow_id", "reset_state", "error", "error_code", "error_description"];
 
 export function createRepository(config) {
   if (!config.SUPABASE_URL || !config.SUPABASE_PUBLISHABLE_KEY)
@@ -31,6 +31,7 @@ export function createRepository(config) {
   const googleCallback = callbackParam("auth") === "google";
   const authCode = callbackParam("code");
   const recoveryRedirect = callbackParam("auth") === "recovery";
+  const recoveryState = callbackParam("reset_state");
   const authLinkType = callbackParam("type") || (recoveryRedirect || hashPath === "/reset-password" ? "recovery" : "");
   const authLinkError = callbackParam("error") || callbackParam("error_code");
   const tokenHash = callbackParam("token_hash");
@@ -144,6 +145,17 @@ export function createRepository(config) {
       ? {type:"confirmed", email:account.email}
       : {type:"link-error"};
   }
+  async function recoveryRequest(path, body) {
+    const response = await fetch(`/api/password-recovery/${path}`, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(18000),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Email delivery is currently unavailable. Contact your administrator for help.");
+    return data;
+  }
   async function resolveEmailLink() {
     if (googleCallback) {
       const role = sessionStorage.getItem(googleRoleKey);
@@ -158,6 +170,14 @@ export function createRepository(config) {
     }
     const linkError = { type: authLinkType === "recovery" ? "recovery-error" : "link-error" };
     if (authLinkError) return linkError;
+    if (recoveryRedirect && recoveryState && authCode) {
+      const credentials = await recoveryRequest("complete", {code:authCode, state:recoveryState});
+      const {data, error} = await recoveryAuth().auth.setSession(credentials);
+      if (error || !data.session) return linkError;
+      recoverySession = data.session;
+      await clearLocalLinkSession();
+      return null;
+    }
     if (tokenHash) {
       if (!["email", "signup", "recovery"].includes(authLinkType)) return linkError;
       const verificationClient = authLinkType === "recovery" ? recoveryAuth() : createClient(
@@ -487,6 +507,7 @@ export function createRepository(config) {
     },
     resetEmail(email) {
       requireMailbox(email);
+      if (config.SERVER_PASSWORD_RECOVERY) return recoveryRequest("request", {email:email.trim()});
       const redirect = new URL(config.AUTH_REDIRECT_URL || window.location.origin);
       redirect.hash = "";
       redirect.searchParams.set("auth", "recovery");

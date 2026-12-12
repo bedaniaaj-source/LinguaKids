@@ -400,6 +400,43 @@ it("requests cross-browser password recovery without replacing the regular PKCE 
   });
 });
 
+it("uses the site's recovery endpoint when available", async () => {
+  const request = vi.fn(async () => new Response('{"accepted":true}'));
+  vi.stubGlobal("fetch", request);
+  try {
+    await createRepository({...config, SERVER_PASSWORD_RECOVERY:true}).resetEmail(" learner@gmail.com ");
+    expect(request).toHaveBeenCalledWith("/api/password-recovery/request", expect.objectContaining({
+      method:"POST", body:JSON.stringify({email:"learner@gmail.com"}),
+    }));
+    expect(mock.client.auth.resetPasswordForEmail).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("opens the reset form using the server-verified Gmail callback in a fresh browser", async () => {
+  window.history.replaceState(null, "", "/auth/confirm?auth=recovery&code=email-code#reset_state=server-state");
+  const credentials = {access_token:"recovery-access",refresh_token:"recovery-refresh"};
+  const user = {id:"fixture-user",email:"learner@gmail.com"};
+  const recoveryClient = {auth: {setSession:vi.fn(async () => ({data:{session:{user}}}))}};
+  const request = vi.fn(async () => new Response(JSON.stringify(credentials)));
+  vi.stubGlobal("fetch", request);
+  try {
+    const repo = createRepository(config);
+    vi.mocked(createClient).mockReturnValueOnce(recoveryClient);
+    await expect(repo.initialize()).resolves.toMatchObject({session:null,recovery:true});
+    expect(request).toHaveBeenCalledWith("/api/password-recovery/complete", expect.objectContaining({
+      method:"POST", body:JSON.stringify({code:"email-code",state:"server-state"}),
+    }));
+    expect(recoveryClient.auth.setSession).toHaveBeenCalledExactlyOnceWith(credentials);
+    expect(mock.client.auth.exchangeCodeForSession).not.toHaveBeenCalled();
+    expect(window.location.href).not.toMatch(/email-code|reset_state/);
+  } finally {
+    vi.unstubAllGlobals();
+    window.history.replaceState(null, "", "/");
+  }
+});
+
 it.each([
   "/?auth=recovery&type=recovery&token_hash=recovery-fixture",
   "/auth/confirm?type=recovery&token_hash=recovery-fixture",
