@@ -335,7 +335,7 @@
 .glass-auth-frame .google-auth-option { margin-top: 11px; }
 .glass-auth-frame .google-auth-option small { display: block; margin-top: 7px; text-align: center; }
 .glass-auth-frame .google-auth-divider { color: #273f52; font-size: .76rem; }
-.glass-auth-frame .google-continue { min-height: 41px; border-radius: 999px; }
+.glass-auth-frame .google-continue { min-height: 44px; border-radius: 999px; }
 .glass-auth-footer { margin-top: 15px; display: grid; justify-items: center; gap: 4px; text-align: center; }
 .glass-auth-footer :is(p, button) { font-size: .77rem; line-height: 1.45; color: #23374b; }
 .glass-auth-footer a { font-weight: 750; }

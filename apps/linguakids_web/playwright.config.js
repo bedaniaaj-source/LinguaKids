@@ -11,6 +11,7 @@ export default defineConfig({
   use: {
     baseURL,
     serviceWorkers: "block",
+    reducedMotion: "reduce",
     trace: "retain-on-failure",
   },
   projects: [

@@ -145,6 +145,14 @@ function rank(features, classifier) {
     .sort((a, b) => b.score - a.score);
 }
 
+function schoolItem(features, classifier) {
+  if (!classifier) return null;
+  const [first, second] = rank(features, classifier);
+  const threshold = classifier.thresholds[first?.label];
+  return threshold !== undefined && first.score >= threshold && first.score - second.score >= classifier.margin
+    ? first : null;
+}
+
 async function findThinForeground(session, photo, target, classifier) {
   for (const [primary, confirmation] of [
     [[.94, .28], [.94, .36]],
@@ -285,6 +293,12 @@ export async function searchPhotoObjects(photo, target, {online = true} = {}) {
     const vectors = online && navigator.onLine !== false ? await referencesFor(session, everyday.label, everydayClassifier) : [];
     return {en: everyday.label, fil: objectVocabulary[everyday.label], score: everyday.score, box,
       referenceSource: vectors.some(vector => dot(features, vector) >= MIN_REFERENCE_SIMILARITY) ? "wikimedia" : undefined};
+  }
+  if (!foreground && !previous) {
+    const item = schoolItem(features, classifier.schoolObjects);
+    if (item && (!target || wide && schoolItem(wide.features, classifier.schoolObjects)?.label === item.label)) {
+      return {en: item.label, fil: objectVocabulary[item.label], score: item.score, box};
+    }
   }
   if (target && !foreground && !focused) return null;
   const references = new Map();

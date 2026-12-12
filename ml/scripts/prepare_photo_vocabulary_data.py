@@ -74,7 +74,8 @@ def crop(sample, output, *, source_file=None):
     left, top, right, bottom = sample["bounds"]
     stem = f"{split}-{image_id}-{sample['label'].replace(' ', '-')}"
     base = output / stem
-    if not base.with_suffix(".rgb").exists():
+    target = base.with_suffix(".rgb")
+    if not target.is_file() or target.stat().st_size != 224 * 224 * 3:
         if source_file is None:
             url = sample.get("url") or f"{IMAGE_ROOT}/{split}/{image_id}.jpg"
             with urlopen(url, timeout=25) as response:
@@ -87,8 +88,10 @@ def crop(sample, output, *, source_file=None):
                 min(width, round((right + pad_x) * width)), min(height, round((bottom + pad_y) * height)),
             )
             image = source.crop(box).convert("RGB").resize((224, 224), Image.Resampling.BILINEAR)
-            base.with_suffix(".rgb").write_bytes(image.tobytes())
-    return {**sample, "file": base.with_suffix(".rgb").name}
+            temporary = base.with_suffix(".tmp")
+            temporary.write_bytes(image.tobytes())
+            temporary.replace(target)
+    return {**sample, "file": target.name}
 
 
 def main():

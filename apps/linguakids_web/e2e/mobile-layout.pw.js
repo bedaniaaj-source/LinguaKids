@@ -45,8 +45,11 @@ test("the phone login keeps its form position with and without browser chrome", 
     await page.setViewportSize({width,height:750});
     const installed = await card.boundingBox();
     const installedButton = await button.boundingBox();
-    expect(installed).toEqual(browser);
-    expect(installedButton).toEqual(browserButton);
+    // WebKit can round the same layout differently after a viewport resize.
+    for (const dimension of ["x", "y", "width", "height"]) {
+      expect(Math.abs(installed[dimension] - browser[dimension])).toBeLessThanOrEqual(1);
+      expect(Math.abs(installedButton[dimension] - browserButton[dimension])).toBeLessThanOrEqual(1);
+    }
     await expect(button).toBeInViewport();
     await noPageOverflow(page,"Standalone phone login");
   }

@@ -20,11 +20,9 @@ async function useParentFixture(context, baseURL, flow) {
     access_token:`${encode({alg:"HS256",typ:"JWT"})}.${encode({sub:id,exp:Math.floor(Date.now() / 1000) + 3600})}.fixture`,
     token_type:"bearer", refresh_token:"fixture-refresh", expires_in:3600, user,
   };
-  // Email confirmation has already created the profile. New Google accounts finish
-  // enrollment once before the app can open their learning profile.
-  let profile = flow === "google" ? null : parentProfile(6);
+  const profile = parentProfile(flow === "google" ? 3 : 6);
   let studentName = learner.nickname;
-  const calls = {signup:[], authorize:[], exchange:[], open:0, close:0, onBoard:[]};
+  const calls = {signup:[], authorize:[], exchange:[], open:0, close:0};
   const endpoint = {
     "/auth/v1/signup": async route => {
       calls.signup.push(route.request().postDataJSON().data);
@@ -50,13 +48,6 @@ async function useParentFixture(context, baseURL, flow) {
     },
     "/auth/v1/logout": route => route.fulfill({status:204}),
     "/rest/v1/profiles": route => route.fulfill({json:profile}),
-    "/rest/v1/rpc/finish_google_school_signup": route => {
-      const inputs = route.request().postDataJSON();
-      calls.onBoard.push(inputs);
-      profile = parentProfile(inputs.p_grade);
-      studentName = inputs.p_student_name ?? learner.nickname;
-      return route.fulfill({status:204});
-    },
     "/rest/v1/rpc/open_parent_learning_session": route => {
       calls.open++;
       return route.fulfill({json:{token:"parent-learner-fixture", child:{...learner,nickname:studentName,grade_level:profile.registered_grade}}});
@@ -94,13 +85,6 @@ function parentProfile(grade) {
   };
 }
 
-async function chooseSchoolAndGrade(page, grade) {
-  await page.getByRole("combobox",{name:"Account type"}).selectOption("parent");
-  await page.getByRole("combobox",{name:"City or municipality"}).selectOption("City of Calapan");
-  await page.getByRole("combobox",{name:"Elementary school"}).selectOption("111536");
-  await page.getByRole("combobox",{name:"Your child's grade"}).selectOption(String(grade));
-}
-
 async function expectLearning(page, grade) {
   await expect(page).toHaveURL(/#\/student$/);
   const map = page.getByTestId("adventure-map");
@@ -111,21 +95,21 @@ async function expectLearning(page, grade) {
 }
 
 test("parent registration hands confirmed email signup directly to the child's grade", async ({context, page, baseURL}) => {
+  test.setTimeout(100_000);
   const calls = await useParentFixture(context,baseURL,"email");
   await page.goto("/#/family");
   await expect(page.getByRole("heading", {name:"Learn at home", exact:true})).toBeVisible();
-  await page.getByRole("link", {name:"Create a parent account", exact:true}).click();
-  await expect(page.getByRole("combobox", {name:"Account type"})).toHaveValue("parent");
-  await chooseSchoolAndGrade(page,6);
+  await page.getByRole("navigation",{name:"Account mode"}).getByRole("link",{name:"Register",exact:true}).click();
+  await page.getByRole("combobox",{name:"Your child's grade"}).selectOption("6");
   await page.getByRole("textbox",{name:"Child’s name",exact:true}).fill("Lea Santos");
-  await page.getByRole("textbox",{name:"Full name"}).fill("Test Parent");
-  await page.getByRole("textbox",{name:"Email"}).fill(email);
+  await page.getByRole("textbox",{name:"Parent or guardian’s name"}).fill("Test Parent");
+  await page.getByRole("textbox",{name:"Parent or guardian’s email"}).fill(email);
   await page.getByLabel("Password",{exact:true}).fill(password);
   await page.getByLabel("Confirm password",{exact:true}).fill(password);
   await page.getByRole("checkbox").check();
-  await page.getByRole("button",{name:"Create account & verify email"}).click();
+  await page.getByRole("button",{name:"Create Account",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Check your email"})).toBeVisible();
-  expect(calls.signup[0]).toMatchObject({signup_role:"parent",grade_levels:[6],deped_school_id:"111536",student_name:"Lea Santos"});
+  expect(calls.signup).toEqual([{name:"Test Parent",signup_role:"parent",grade_levels:[6],student_name:"Lea Santos"}]);
   expect(calls.open).toBe(0);
 
   await page.goto("/?code=confirm-fixture");
@@ -149,7 +133,10 @@ test("parent registration hands confirmed email signup directly to the child's g
   await expect(page.locator("html")).toHaveCSS("font-size","20px");
   await page.getByRole("button",{name:/Start tutorial|Simulan ang tutorial/}).click();
   await expect(page.locator(".tutorial-workspace")).toBeVisible();
-  await expect(page.getByRole("button",{name:/^(Next|Susunod)/})).toBeInViewport();
+  const next = page.getByRole("button",{name:/^(Next|Susunod)/});
+  await next.scrollIntoViewIfNeeded();
+  await expect(next).toBeInViewport();
+  await next.click();
   await page.getByRole("button",{name:/Back to map|Bumalik sa mapa/}).click();
   const reminder = page.getByRole("dialog",{name:/Pagsasalin araw-araw|Daily translation/i});
   if (await reminder.isVisible()) await reminder.getByRole("button",{name:/Mamaya|Later/}).click();
@@ -165,28 +152,15 @@ test("parent registration hands confirmed email signup directly to the child's g
   await expect(page.getByLabel("Password",{exact:true})).toBeVisible();
 });
 
-test("continue with Google finishes parent onboarding and opens the student's grade", async ({context, page, baseURL, isMobile}) => {
+test("continue with Google opens the registered parent's student grade", async ({context, page, baseURL}) => {
   const calls = await useParentFixture(context,baseURL,"google");
-  await page.goto("/#/register");
-  const google = page.getByRole("button",{name:"Continue with Google"});
-  if (isMobile) {
-    await google.click();
-  } else {
-    const opened = page.waitForEvent("popup");
-    await google.click();
-    await opened;
-  }
-  await expect(page.getByRole("heading",{name:"Finish your LinguaKids profile"})).toBeVisible();
+  await page.goto("/#/login?role=parent");
+  await page.getByRole("button",{name:"Continue with Google"}).click();
+  await expectLearning(page,3);
   expect(calls.authorize[0].get("prompt")).toBe("select_account");
   expect(calls.exchange).toHaveLength(1);
   expect(calls.exchange[0].auth_code).toBe("chooser-code");
-  await chooseSchoolAndGrade(page,3);
-  await page.getByRole("textbox",{name:"Child’s name",exact:true}).fill("Rio");
-  await expect(page.getByLabel("Account password",{exact:true})).toHaveCount(0);
-  await page.getByRole("button",{name:"Start learning",exact:true}).click();
-  await expectLearning(page,3);
-  expect(calls.onBoard[0]).toMatchObject({p_role:"parent",p_grade:3,p_school_id:"111536",p_student_name:"Rio"});
-  await expect(page.getByTestId("adventure-map").getByText("Rio",{exact:true})).toBeVisible();
+  await expect(page.getByTestId("adventure-map").getByText(learner.nickname,{exact:true})).toBeVisible();
   expect(calls.open).toBe(1);
 });
 

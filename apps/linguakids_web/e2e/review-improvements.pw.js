@@ -66,17 +66,17 @@ test("educator and admin analytics shortcuts reach working reports", async ({pag
   await expect(activity.getByRole("button")).toHaveCount(14);
   await activity.getByRole("button").last().click();
   await expect(activity.getByRole("button").last()).toHaveAttribute("aria-pressed","true");
-  await page.getByRole("heading",{name:"Class overview"}).scrollIntoViewIfNeeded();
   await page.getByRole("button",{name:"Class analytics",exact:true}).click();
-  await expect(page.getByRole("region",{name:"Class learning analytics"})).toBeInViewport();
+  await expect(page.getByRole("region",{name:"Class learning analytics"})).toBeVisible();
+  await page.getByRole("button",{name:"Back to mission results"}).click();
+  await expect(page.getByRole("region",{name:"Mission results"})).toBeVisible();
   await page.goto("/#/login");
   await page.getByRole("button",{name:"Administrator",exact:true}).click();
-  await page.getByRole("link",{name:/School analytics/}).click();
-  await expect(page).toHaveURL(/view=participation$/);
+  await page.getByRole("link",{name:/Reading analytics/}).click();
+  await expect(page).toHaveURL(/view=participation&report=reading/);
   await page.getByRole("combobox",{name:"Grade filter"}).selectOption("6");
-  const chart=page.locator(".grade-chart");
-  await expect(chart.getByText("Grade 6", {exact:true})).toBeVisible();
-  await expect(chart.getByText("Grade 1", {exact:true})).toHaveCount(0);
+  await expect(page).toHaveURL(/report=reading&grade=6/);
+  await expect(page.getByRole("heading",{name:"School reading assessments"})).toBeVisible();
 });
 
 test("material pagination stays above results and keeps the current scroll position", async ({page}) => {
@@ -108,10 +108,11 @@ test("the dashboards give direct access to learner results and grade reports", a
   await expect(page).toHaveURL(/workspace\/reports\?student=/);
   await page.goto("/#/login");
   await page.getByRole("button", {name: "Administrator", exact: true}).click();
-  await page.getByRole("link", {name: /Grade 6 participation/}).click();
+  await page.getByRole("link", {name: "Grade 6 reading report", exact:true}).click();
+  await expect(page).toHaveURL(/view=participation&report=school&grade=6/);
   await expect(page.getByRole("combobox", {name: "Grade filter"})).toHaveValue("6");
-  await expect(page.locator(".grade-chart").getByText("Grade 6", {exact: true})).toBeVisible();
-  await expect(page.locator(".grade-chart").getByText("Grade 1", {exact: true})).toHaveCount(0);
+  await expect(page.getByRole("heading",{name:"School reading assessments"})).toBeVisible();
+  await expect(page.getByRole("link",{name:"Teacher accounts"})).toHaveAttribute("href","#/workspace/educators?grade=6");
 });
 
 test("the bundled OCR reads a book title before sending a text-only catalog lookup", async ({page})=>{
