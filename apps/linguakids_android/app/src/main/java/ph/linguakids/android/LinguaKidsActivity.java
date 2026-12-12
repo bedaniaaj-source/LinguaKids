@@ -40,6 +40,8 @@ public final class LinguaKidsActivity extends LauncherActivity {
 
     @Override
     protected Uri getLaunchingUrl() {
+        Uri recovery = RecoveryLinkActivity.verifiedTarget(this, getIntent().getStringExtra(RecoveryLinkActivity.EXTRA_RECOVERY_URL));
+        if (recovery != null) return recovery;
         return launchUrl(this, getIntent().getBooleanExtra(DailyPracticeReminder.OPEN_PRACTICE, false));
     }
 
@@ -71,6 +73,8 @@ public final class LinguaKidsActivity extends LauncherActivity {
         recoveryStarted = true;
         Log.w("LinguaKids", "Full-screen launch unavailable", failure);
         Intent recovery = new Intent(this, LaunchRecoveryActivity.class)
+                .putExtra(RecoveryLinkActivity.EXTRA_RECOVERY_URL,
+                        getIntent().getStringExtra(RecoveryLinkActivity.EXTRA_RECOVERY_URL))
                 .putExtra(DailyPracticeReminder.OPEN_PRACTICE,
                         getIntent().getBooleanExtra(DailyPracticeReminder.OPEN_PRACTICE, false));
         super.startActivity(recovery, null);

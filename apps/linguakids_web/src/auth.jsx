@@ -43,7 +43,7 @@ export function AuthLayout(props) {
 
 export function Login({ admin = false }) {
   useUiLanguage();
-  const { repository, user, setUser, authError, setAuthError } = useApp(),
+  const { repository, user, setUser, authError, setAuthError, locked, unlock } = useApp(),
     navigate = useNavigate(),
     location = useLocation();
   const [params] = useSearchParams();
@@ -59,11 +59,11 @@ export function Login({ admin = false }) {
   const action = useAction();
   useEffect(() => {
     if (
-      !reauthenticate && user?.status === "active" &&
+      !reauthenticate && !locked && user?.status === "active" &&
       (admin ? user.role === "administrator" : ["educator", "parent"].includes(user.role))
     )
       navigate(homeFor(user), { replace: true });
-  }, [user, admin, reauthenticate, navigate]);
+  }, [user, admin, reauthenticate, locked, navigate]);
   async function submit(e) {
     e.preventDefault();
     const fields = new FormData(e.currentTarget);
@@ -77,11 +77,10 @@ export function Login({ admin = false }) {
         throw new Error("Enter your email and password.");
       if (!admin && !isSectionLogin(login) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(login))
         throw new Error("Enter your complete email address.");
-      const profile = await repository.signIn(
-        login,
-        submittedPassword,
-        admin ? "administrator" : educatorEntry ? "educator" : "learning-adult",
-      );
+      const requiredRole = admin ? "administrator" : educatorEntry ? "educator" : "learning-adult";
+      const profile = admin && locked
+        ? await unlock(login, submittedPassword, requiredRole)
+        : await repository.signIn(login, submittedPassword, requiredRole);
       setUser(profile);
       navigate(homeFor(profile));
     });
@@ -383,7 +382,7 @@ export function ForgotPassword() {
 }
 export function ResetPassword() {
   useUiLanguage();
-  const { repository, recovery, user, session, locked, child, setAuthError } = useApp(),
+  const { repository, recovery, recoveryEmail, user, session, locked, child, setAuthError } = useApp(),
     navigate = useNavigate(),
     action = useAction();
   const [password, setPassword] = useState(""),
@@ -406,14 +405,15 @@ export function ResetPassword() {
               requireStrongPassword(password);
               const currentAccount = user ?? await repository.profile(session).catch(() => null);
               const account = await repository.updatePassword(password) ?? currentAccount;
-              const target = locked && !child?.family ? "/adult-unlock"
-                : account?.role === "administrator" ? "/admin-login" : "/login";
-              const email = session?.user?.email || account?.email;
+              const target = account?.role === "administrator" ? "/admin-login"
+                : locked && !child?.family ? "/adult-unlock" : "/login";
+              const email = account?.email || recoveryEmail || session?.user?.email;
               setAuthError("");
-              navigate(target, { replace: true, state: { passwordReset: true, educatorLogin: email } });
+              navigate(target, {replace: true, state: {passwordReset: true, educatorLogin: email, resetRole: account?.role}});
             });
           }}
         >
+          {recoveryEmail && <Notice>{uiText("Resetting the password for {0}.", [recoveryEmail])}</Notice>}
           <Password
             label={uiText("New password")}
             name="new-password"

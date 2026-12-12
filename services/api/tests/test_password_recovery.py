@@ -52,7 +52,7 @@ class PasswordRecoveryTests(TestCase):
         response = self.client.post("/api/password-recovery/request", json={"email": "Learner@gmail.com"})
         self.assertEqual(response.json(), {"accepted": True})
         url = urlsplit(self.mail[0])
-        self.assertEqual((url.scheme, url.netloc, url.path), ("https", "school.up.railway.app", "/auth/confirm"))
+        self.assertEqual((url.scheme, url.netloc, url.path), ("https", "school.up.railway.app", "/auth/recover"))
         self.assertEqual(url.query, "auth=recovery")
         self.assertNotIn("learner@gmail.com", self.mail[0])
         return parse_qs(url.fragment)["reset_state"][0]

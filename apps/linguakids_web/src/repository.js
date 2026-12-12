@@ -10,7 +10,7 @@ const recoveryStorageKey = authStorageKey + ".tab-recovery";
 const googleRoleKey = "linguakids.react.google-role";
 const googleLoginError = "Google sign-in did not finish. Use the Google email you registered with in LinguaKids.";
 const verifyEmailMessage = "Please verify your email address before logging in.";
-const emailCallbackPaths = new Set(["/auth/callback", "/auth/confirm", "/confirm-email"]);
+const emailCallbackPaths = new Set(["/auth/callback", "/auth/confirm", "/auth/recover", "/confirm-email"]);
 const callbackParameters = ["auth", "code", "type", "token_hash", "access_token", "refresh_token",
   "expires_at", "expires_in", "token_type", "sb_flow_id", "reset_state", "error", "error_code", "error_description"];
 
@@ -91,11 +91,8 @@ export function createRepository(config) {
     if (event === "PASSWORD_RECOVERY" && session) markRecovery(session);
     if (event === "SIGNED_OUT") sessionStorage.removeItem(marker);
     if (resolvingEmailLink || recoverySession) return;
-    state = {
-      session,
-      recovery: !!session && readMarker(session),
-      error: null,
-    };
+    const recovery = Boolean(session && readMarker(session));
+    state = {session, recovery, recoveryEmail: recovery ? session.user.email : null, error: null};
     listeners.forEach((listener) => listener(state));
   });
   const unwrap = async (promise) => {
@@ -380,7 +377,8 @@ export function createRepository(config) {
         }
         const { data, error } = await client.auth.getSession();
         const session = recoverySession || emailCallback?.type === "confirmed" ? null : data.session;
-        state = { session, recovery: Boolean(recoverySession || (session && readMarker(session))), error, emailCallback };
+        const recovering = recoverySession ?? (session && readMarker(session) ? session : null);
+        state = {session, recovery: Boolean(recovering), recoveryEmail: recovering?.user.email, error, emailCallback};
         return state;
       })();
       return initialization;
@@ -541,11 +539,10 @@ export function createRepository(config) {
       if (!state.recovery) throw new Error("Open your password reset link before choosing a new password.");
       requireStrongPassword(password);
       const passwordClient = recoverySession ? recoveryAuth() : client;
+      const account = (recoverySession ?? state.session)?.user;
+      const resetAccount = account && (await lookupProfile(account.id, passwordClient).catch(() => null) ?? {email:account.email});
       await unwrap(passwordClient.auth.updateUser({ password }));
-      let resetAccount;
       if (recoverySession) {
-        const { id, email } = recoverySession.user;
-        resetAccount = await lookupProfile(id, passwordClient).catch(() => null) ?? { email };
         await clearLocalLinkSession(passwordClient, sessionStorage, recoveryStorageKey);
         recoverySession = null;
         sessionStorage.removeItem(recoveryStorageKey);
@@ -553,7 +550,7 @@ export function createRepository(config) {
       await clearLocalLinkSession();
       sessionStorage.removeItem(marker);
       if (state.session || state.recovery) {
-        state = { session: null, recovery: false, error: null };
+        state = {session:null, recovery:false, recoveryEmail:null, error:null};
         listeners.forEach(listener => listener(state));
       }
       return resetAccount;

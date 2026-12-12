@@ -206,13 +206,16 @@ it("requires a separate password login after a verified signup link", async () =
   expect(repo.signOut).toHaveBeenCalledTimes(1);
 });
 
-it("preserves an initial verified recovery callback and returns administrators to their own login after completion", async () => {
+it.each([false, true])("returns recovery to the administrator workspace after login with student mode locked=%s", async locked => {
+  if (locked) localStorage.setItem("linguakids.adult_locked", "true");
   const repo = repository({
     session: { user: { id: user.id } },
     recovery: true,
+    recoveryEmail: user.email,
   });
   render(<App repository={repo} />);
   await screen.findByRole("heading", { name: "Choose your new password" });
+  expect(screen.getByText(`Resetting the password for ${user.email}.`)).toBeTruthy();
   expect(screen.getByLabelText("New password", {exact:true}).type).toBe("password");
   await waitFor(() => expect(window.location.hash).toBe("#/reset-password"));
   fireEvent.change(screen.getByLabelText("New password", { exact: true }), {
@@ -229,6 +232,17 @@ it("preserves an initial verified recovery callback and returns administrators t
   expect(screen.getByRole("textbox", {name:"Email"}).value).toBe(user.email);
   expect(screen.getByLabelText("Password", {exact:true}).value).toBe("");
   expect(screen.getByText("Your password has been changed. Log in with your new password.")).toBeTruthy();
+  expect(repo.signIn).not.toHaveBeenCalled();
+  if (locked) expect(localStorage.getItem("linguakids.adult_locked")).toBe("true");
+  repo.signIn.mockReset().mockImplementation(async () => {
+    repo.publishLogin(user);
+    return user;
+  });
+  fireEvent.change(screen.getByLabelText("Password", {exact:true}), {target:{value:"New-fixture-password!2"}});
+  fireEvent.click(screen.getByRole("button", {name:"Log in"}));
+  await waitFor(() => expect(window.location.hash).toBe("#/workspace/overview"));
+  expect(repo.signIn).toHaveBeenCalledExactlyOnceWith(user.email, "New-fixture-password!2", "administrator");
+  expect(localStorage.getItem("linguakids.adult_locked")).not.toBe("true");
 });
 it("keeps a signed-out visitor out of administrator data", async () => {
   window.location.hash = "#/workspace/ai";

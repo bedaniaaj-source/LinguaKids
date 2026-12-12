@@ -78,6 +78,7 @@ def android_download():
 
 @app.get("/auth/callback", include_in_schema=False)
 @app.get("/auth/confirm", include_in_schema=False)
+@app.get("/auth/recover", include_in_schema=False)
 @app.get("/confirm-email", include_in_schema=False)
 def auth_callback():
     return FileResponse(PUBLIC_ROOT / "index.html", headers={

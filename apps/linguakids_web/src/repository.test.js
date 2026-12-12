@@ -415,7 +415,7 @@ it("uses the site's recovery endpoint when available", async () => {
 });
 
 it("opens the reset form using the server-verified Gmail callback in a fresh browser", async () => {
-  window.history.replaceState(null, "", "/auth/confirm?auth=recovery&code=email-code#reset_state=server-state");
+  window.history.replaceState(null, "", "/auth/recover?auth=recovery&code=email-code#reset_state=server-state");
   const credentials = {access_token:"recovery-access",refresh_token:"recovery-refresh"};
   const user = {id:"fixture-user",email:"learner@gmail.com"};
   const recoveryClient = {auth: {setSession:vi.fn(async () => ({data:{session:{user}}}))}};
@@ -424,7 +424,7 @@ it("opens the reset form using the server-verified Gmail callback in a fresh bro
   try {
     const repo = createRepository(config);
     vi.mocked(createClient).mockReturnValueOnce(recoveryClient);
-    await expect(repo.initialize()).resolves.toMatchObject({session:null,recovery:true});
+    await expect(repo.initialize()).resolves.toMatchObject({session:null,recovery:true,recoveryEmail:user.email});
     expect(request).toHaveBeenCalledWith("/api/password-recovery/complete", expect.objectContaining({
       method:"POST", body:JSON.stringify({code:"email-code",state:"server-state"}),
     }));

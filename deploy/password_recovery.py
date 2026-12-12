@@ -77,7 +77,7 @@ async def request_password_recovery(payload: RecoveryRequest):
     state = f"{context}.{_digest(secret, 'state', context)}"
     verifier = _digest(secret, "verifier", state)
     challenge = _base64url(sha256(verifier.encode()).digest())
-    target = f"{_origin()}/auth/confirm?auth=recovery#reset_state={state}"
+    target = f"{_origin()}/auth/recover?auth=recovery#reset_state={state}"
     try:
         async with httpx.AsyncClient(timeout=12) as client:
             result = await client.post(f"{supabase}/auth/v1/recover", headers=headers,

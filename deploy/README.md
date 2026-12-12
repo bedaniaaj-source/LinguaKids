@@ -33,7 +33,9 @@ learner exercises use the approved content.
    reset uses a one-time Supabase code that the Railway server can verify when
    the email opens in a separate browser. This supports the default Supabase
    recovery email. The [custom recovery template](../supabase/templates/recovery.html)
-   is also supported. Verify using a newly issued reset email.
+   is also supported. The Android APK declares `/auth/recover` as a verified
+   App Link. Keep the APK's signing certificate in `.well-known/assetlinks.json`
+   and verify using a newly issued reset email.
 6. `/ready` must return 200 with translation true. Verify real login,
    permissions, translation in both directions, a read-and-listen story, and the four Offline Library categories. For the school build, check that /ready also reports offline_speech and both voice languages return audio.
    Loading the baseline does not approve or activate it in the database;

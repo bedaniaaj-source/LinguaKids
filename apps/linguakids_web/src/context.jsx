@@ -31,6 +31,7 @@ export function AppProvider({ repository, children }) {
     [user, setUser] = useState(null),
     [ready, setReady] = useState(false);
   const [recovery, setRecovery] = useState(false),
+    [recoveryEmail, setRecoveryEmail] = useState(null),
     [authError, setAuthError] = useState("");
   const [emailCallback, setEmailCallback] = useState(null);
   const [studentHandoff, setStudentHandoff] = useState(false);
@@ -73,6 +74,7 @@ export function AppProvider({ repository, children }) {
       }
       setSession(state.session);
       setRecovery(state.recovery);
+      setRecoveryEmail(state.recoveryEmail ?? null);
       if (state.emailCallback) setEmailCallback(state.emailCallback);
       if (state.error) setAuthError(errorText(state.error));
     }
@@ -261,10 +263,12 @@ export function AppProvider({ repository, children }) {
     stopSpeech();
     void repository.studentRpc("close_child_session", {}, token).catch(() => {});
   }
-  async function unlock(email, password) {
+  async function unlock(email, password, requiredRole) {
     unlocking.current=true;
     try {
-    const profile = await repository.signIn(educatorLoginEmail(email), password);
+    const profile = requiredRole
+      ? await repository.signIn(email, password, requiredRole)
+      : await repository.signIn(educatorLoginEmail(email), password);
     try {
     if (
       child?.owner_id &&
@@ -305,6 +309,7 @@ export function AppProvider({ repository, children }) {
         setUser,
         ready:ready&&!clearingLegacyAdult,
         recovery,
+        recoveryEmail,
         emailCallback,
         setEmailCallback,
         authError,

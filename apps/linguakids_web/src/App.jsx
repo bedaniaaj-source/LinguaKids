@@ -82,11 +82,13 @@ function PreviewAccess() {
     </div>
   );
 }
-function PublicAccount({ children, registration = false }) {
+function PublicAccount({ children, registration = false, administratorLogin = false }) {
   useUiLanguage();
   const { locked, child, repository, recovery } = useApp();
+  const { state } = useLocation();
+  const administratorReturn = administratorLogin && state?.passwordReset && state.resetRole === "administrator";
   if (repository.preview) return <PreviewAccess />;
-  if (locked && !recovery && !registration)
+  if (locked && !recovery && !registration && !administratorReturn)
     return <Navigate to={child ? "/student" : "/adult-unlock"} replace />;
   return children;
 }
@@ -182,7 +184,7 @@ function AppRoutes() {
         <Route
           path="/admin-login"
           element={
-            <PublicAccount>
+            <PublicAccount administratorLogin>
               <Login admin />
             </PublicAccount>
           }

@@ -230,6 +230,7 @@
   "Back to login": "Bumalik sa pag-login",
   "Choose your new password": "Piliin ang bagong password mo",
   "Open your recovery email": "Buksan ang email para sa pag-reset",
+  "Resetting the password for {0}.": "Papalitan ang password ng {0}.",
   "Request a new reset link": "Humingi ng bagong reset link",
   "New password": "Bagong password",
   "Saving…": "Sine-save…",
