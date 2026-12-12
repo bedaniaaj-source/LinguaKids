@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "./App";
 const user = {
   id: "fixture-user",
@@ -80,7 +80,7 @@ it('explains that a former section login has been removed',async()=>{
   expect(screen.getByRole('button',{name:'Log in'}).disabled).toBe(true);
   expect(repo.signIn).not.toHaveBeenCalled();
 });
-it("blocks an incomplete educator login and registers a teacher with their own email", async () => {
+it("blocks incomplete login and keeps public educator signup closed", async () => {
   window.location.hash = "#/login";
   const repo = repository();
   render(<App repository={repo} />);
@@ -94,28 +94,9 @@ it("blocks an incomplete educator login and registers a teacher with their own e
   await screen.findByText("Enter your complete email address.");
   expect(repo.signIn).not.toHaveBeenCalled();
 
-  fireEvent.click(screen.getAllByRole("link", { name: "Register" })[0]);
-  await screen.findByRole("heading", { name: "Create your LinguaKids account" });
-  await chooseRole("educator");
-  fireEvent.change(screen.getByLabelText("Full name"), { target: { value: " Demo Teacher " } });
-  fireEvent.change(screen.getByLabelText("Email", { exact: true }), { target: { value: "teacher@school.edu.ph" } });
-  expect(screen.queryByLabelText("Teacher invitation code")).toBeNull();
-  fireEvent.change(screen.getByRole("combobox", { name: "Grade you teach" }), { target: { value: "4" } });
-  fireEvent.change(screen.getByLabelText("Password", { exact: true }), { target: { value: "Fixture-password!2" } });
-  fireEvent.change(screen.getByLabelText("Confirm password"), { target: { value: "Fixture-password!2" } });
-  fireEvent.click(screen.getByRole("checkbox", { name: /use student profiles responsibly/ }));
-  fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
-  await screen.findByRole("heading", { name: "Check your email" });
-  expect(screen.getByText(/Registration successful! Check your inbox/)).toBeTruthy();
-  expect(screen.getByText("teacher@school.edu.ph")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Resend confirmation email" }));
-  await waitFor(() => expect(repo.resend).toHaveBeenCalledExactlyOnceWith("teacher@school.edu.ph"));
-  fireEvent.click(screen.getByRole("link", { name: "Go to login" }));
-  expect(repo.register).toHaveBeenCalledExactlyOnceWith({
-    name: "Demo Teacher", email: "teacher@school.edu.ph", password: "Fixture-password!2",
-    signup_role: "educator", grade_levels: [4],
-  });
-  expect((await screen.findByRole("textbox", { name: "Email or Username" })).value).toBe("teacher@school.edu.ph");
+  fireEvent.click(screen.getByRole("link", {name: "Educator", exact:true}));
+  expect(screen.queryByRole("link", { name: "Register" })).toBeNull();
+  expect(repo.register).not.toHaveBeenCalled();
 });
 it("directs offline parents to online registration with their selected grade", async () => {
   window.location.hash = "#/register?grade=4";
@@ -153,7 +134,7 @@ it("preserves admin login fields after a failure and retries into the admin work
   fireEvent.submit(
     screen.getByRole("button", { name: "Log in" }).closest("form"),
   );
-  await screen.findByRole("heading", { name: "Overview", level: 1 });
+  await screen.findByRole("heading", { name: "Admin dashboard", level: 1 });
   expect(repo.signIn.mock.calls[1]).toEqual([
     "fixture@school.edu.ph",
     "fixture-password",
@@ -243,12 +224,11 @@ it("keeps a signed-out visitor out of administrator data", async () => {
   await screen.findByRole("heading", { name: "Welcome back to LinguaKids" });
   expect(window.location.hash).toBe("#/login");
 });
-it("opens educator registration from the unlock page without clearing the device lock", async () => {
+it("keeps the device lock when returning from parent registration", async () => {
   localStorage.setItem("linguakids.adult_locked", "true");
-  window.location.hash = "#/adult-unlock";
+  window.location.hash = "#/register?role=parent";
   render(<App repository={repository()} />);
-  fireEvent.click(await screen.findByRole("link", { name: "Create your LinguaKids account" }));
-  await screen.findByRole("textbox", { name: "Full name" });
+  await screen.findByLabelText("Parent or guardian’s name");
   fireEvent.click(screen.getByRole("link", { name: "Already registered? Log in" }));
   await screen.findByRole("heading", { name: "Return to adult controls" });
   expect(localStorage.getItem("linguakids.adult_locked")).toBe("true");
@@ -256,12 +236,11 @@ it("opens educator registration from the unlock page without clearing the device
 it("protects an active student session from account changes through registration", async () => {
   localStorage.setItem("linguakids.adult_locked", "true");
   sessionStorage.setItem("linguakids.react.child", JSON.stringify({ token: "child-fixture", owner_id: "teacher-fixture" }));
-  window.location.hash = "#/adult-unlock";
+  window.location.hash = "#/register?role=parent";
   const repo = repository();
   render(<App repository={repo} />);
-  fireEvent.click(await screen.findByRole("link", { name: "Create your LinguaKids account" }));
   await screen.findByText(/exit the current student session/i);
-  expect(screen.queryByRole("textbox", { name: "Full name" })).toBeNull();
+  expect(screen.queryByLabelText("Parent or guardian’s name")).toBeNull();
   expect(repo.register).not.toHaveBeenCalled();
 });
 it("uses an active email when verifying educator controls", async () => {
@@ -277,18 +256,24 @@ it("uses an active email when verifying educator controls", async () => {
   expect(repo.signIn).toHaveBeenCalledExactlyOnceWith("teacher@school.edu.ph", "fixture-password");
 });
 
-it('offers every grade 1–6 without checking for existing teachers',async()=>{
-  window.location.hash='#/register';const repo=repository();
-  repo.registrationGrades=vi.fn(async()=>[1,2,3,4,5,6].map(grade_level=>({grade_level,occupied:grade_level===1})));
+it("offers all six home grades without querying educator availability", async () => {
+  window.location.hash = "#/register?role=parent";
+  const repo = repository();
+  repo.registrationGrades = vi.fn();
   render(<App repository={repo}/>);
-  fireEvent.click(await screen.findByRole('link',{name:'Educator',exact:true}));
-  const picker=screen.getByRole('combobox',{name:'Grade you teach'});
-  expect(Array.from(picker.options).slice(1).map(option=>[option.value,option.disabled])).toEqual(
-    [1,2,3,4,5,6].map(grade=>[String(grade),false]),
-  );
-  fireEvent.change(picker,{target:{value:'1'}});
-  expect(picker.value).toBe('1');
+  const picker = await screen.findByRole("combobox", {name:"Your child's grade"});
+  expect(Array.from(picker.options).slice(1).map(option=>[option.value,option.disabled]))
+    .toEqual([1,2,3,4,5,6].map(grade=>[String(grade),false]));
   expect(repo.registrationGrades).not.toHaveBeenCalled();
+});
+it("sends old educator registration links to educator sign-in", async () => {
+  window.location.hash = "#/register?role=educator";
+  const repo = repository();
+  render(<App repository={repo}/>);
+  await screen.findByRole("heading",{name:"Welcome back to LinguaKids"});
+  expect(window.location.hash).toBe("#/login?role=educator");
+  expect(screen.queryByRole("link",{name:"Register"})).toBeNull();
+  expect(repo.register).not.toHaveBeenCalled();
 });
 it('registers the student tab through a parent account with a named grade-level profile',async()=>{
   window.location.hash='#/register?role=parent';
@@ -296,7 +281,7 @@ it('registers the student tab through a parent account with a named grade-level 
   render(<App repository={repo}/>);
   fireEvent.change(await screen.findByLabelText("Parent or guardian’s name"), {target:{value:"Fixture Parent"}});
   fireEvent.change(screen.getByLabelText("Parent or guardian’s email",{exact:true}), {target:{value:"parent@school.edu.ph"}});
-  await chooseRole("parent");
+  expect(screen.queryByRole("combobox", {name: /school/i})).toBeNull();
   fireEvent.change(screen.getByLabelText("Child’s name"), {target:{value:"  Sample   Learner  "}});
   fireEvent.change(screen.getByRole("combobox",{name:"Your child's grade"}), {target:{value:"5"}});
   const password = screen.getByLabelText("Password",{exact:true});
@@ -333,11 +318,12 @@ it("offers Google only for login and opens administrator sign-in from the role c
   render(<App repository={repo}/>);
   fireEvent.click(await screen.findByRole("button",{name:"Continue with Google"}));
   await waitFor(() => expect(repo.signInWithGoogle).toHaveBeenCalledWith(expect.any(AbortSignal), "educator"));
-  fireEvent.click(screen.getAllByRole("link", {name:"Register", exact:true})[0]);
+  expect(screen.queryByRole("link", {name:"Register", exact:true})).toBeNull();
+  fireEvent.click(screen.getByRole("link", {name:"Student", exact:true}));
+  fireEvent.click(within(await screen.findByRole("navigation",{name:"Account mode"})).getByRole("link", {name:"Register", exact:true}));
   await screen.findByRole("heading",{name:"Create your LinguaKids account"});
   expect(screen.queryByRole("button",{name:"Continue with Google"})).toBeNull();
-  expect(screen.queryByRole("link",{name:"Administrator login"})).toBeNull();
-  fireEvent.click(screen.getAllByRole("link",{name:"Log In",exact:true})[0]);
+  fireEvent.click(within(screen.getByRole("navigation",{name:"Account mode"})).getByRole("link",{name:"Log In",exact:true}));
   fireEvent.click(await screen.findByRole("link",{name:"Administrator login",exact:true}));
   await screen.findByRole("heading",{name:"Administrator login",exact:true});
   expect(screen.queryByRole("button",{name:"Continue with Google"})).toBeNull();
@@ -351,13 +337,6 @@ it("returns the removed Google setup page to sign-in", async () => {
   expect(screen.queryByLabelText("Full name")).toBeNull();
 });
 
-async function chooseRole(role) {
-  const accountType = screen.queryByRole("combobox", {name: "Account type"});
-  if (accountType) fireEvent.change(accountType, {target: {value: role}});
-  else fireEvent.click(screen.getByRole("link", {name: role === "parent" ? "Student" : "Educator", exact: true}));
-  expect(screen.queryByRole("combobox", {name: "City or municipality"})).toBeNull();
-  expect(screen.queryByRole("combobox", {name: "Elementary school"})).toBeNull();
-}
 
 it("opens a parent's own learning missions and keeps the educator workspace guarded", async () => {
   window.location.hash = "#/login";

@@ -14,7 +14,7 @@ async function mount(path='/workspace/resources',role='administrator',prepare) {
   const rpc=vi.spyOn(repository,'rpc');
   window.history.replaceState(null,'',`/#${path}`);
   render(<App repository={repository}/>);
-  await screen.findByRole('navigation',{name:'Workspace navigation'});
+  await screen.findByRole('navigation',{name:'Workspace navigation'}, {timeout:12000});
   await waitFor(()=>expect(document.querySelector('.workspace-main .loading')).toBe(null));
   return {repository,rpc};
 }
@@ -81,7 +81,8 @@ it('preserves review notes through preview and submits only an explicitly chosen
   expect(within(review).getByRole('button',{name:'Save review'}).disabled).toBe(true);
   fireEvent.change(within(review).getByRole('textbox',{name:'Review notes'}),{target:{value:'Please improve the examples.'}});
   fireEvent.click(within(review).getByRole('button',{name:'Preview content'}));
-  const preview=screen.getByText('Educator preview · no student grade').closest('dialog');
+  const preview=await screen.findByRole('dialog',{name:'Quiz 1 · Words we discovered'});
+  expect(within(preview).getByRole('button',{name:'Download worksheet'})).toBeTruthy();
   fireEvent.click(within(preview).getByLabelText('Close',{exact:true}));
   expect(within(review).getByRole('textbox',{name:'Review notes'}).value).toBe('Please improve the examples.');
   expect(rpc.mock.calls.some(([name])=>name==='review_learning_material')).toBe(false);

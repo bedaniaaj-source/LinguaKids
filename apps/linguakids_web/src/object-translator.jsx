@@ -5,6 +5,7 @@ import {PhotoVocabularyCard} from "./PhotoVocabularyCard";
 import {PhotoReference} from "./PhotoReference";
 import {onlinePhotoCrop} from "./online-photo-crop";
 import {objectVocabulary, photoObjectName} from "./object-vocabulary";
+import {prepareScanPhoto} from "./photo-quality";
 import {withPhotoTimeout} from "./photo-timeout";
 
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -19,7 +20,7 @@ const INITIAL_FOCUS = {x: .5, y: .5, size: .75, selected: false};
 const CAMERA_SHIFTS = {ArrowLeft: [-.08, 0], ArrowRight: [.08, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08]};
 const SCENE_OBJECTS = new Set(["chair", "bench", "couch", "dining table", "bed", "tv", "sink", "refrigerator", "toilet", "potted plant"]);
 // These broad detector labels can hide more useful names in the selected crop.
-const DETAIL_LABELS = new Set(["donut", "orange", "sports ball", "cup", "bottle", "book", "cell phone"]);
+const DETAIL_LABELS = new Set(["donut", "orange", "sports ball", "cup", "bottle", "book", "cell phone", "umbrella", "spoon"]);
 
 function focusBounds({x, y, size}) {
   const start = center => Math.min(1 - size, Math.max(0, center - size / 2));
@@ -165,6 +166,10 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
       "Walang nakilalang bagay. Pindutin ang Mag-upload ng larawan at pumili ng malinaw na kuha ng buong bagay."),
     targetEmpty: say("I couldn’t identify that object. Tap Upload photo and choose a closer, clearer picture.",
       "Hindi ko nakilala ang bagay. Pindutin ang Mag-upload ng larawan at pumili ng malinaw na kuha mula sa mas malapit."),
+    retake: say("Try a sharper photo with more light. Hold the phone still and tap the object to focus.",
+      "Kumuha ulit sa mas maliwanag na lugar. Hawakan nang steady ang phone at pindutin ang bagay para mag-focus."),
+    chooseObject: say("Two possible matches. Choose the one that looks right, or try another photo.",
+      "May dalawang posibleng tugma. Piliin ang tama o kumuha ulit ng larawan."),
     invalid: say("Choose a JPG, PNG, or WebP photo up to 12 MB.", "Pumili ng JPG, PNG, o WebP na hanggang 12 MB."),
     failed: say("Couldn’t check this photo. Try again or tap Upload photo.",
       "Hindi nasuri ang larawan. Subukan ulit o pindutin ang Mag-upload ng larawan."),
@@ -268,12 +273,15 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
         if (request !== scanRequest.current) return;
       }
       setScanState(compare ? "comparing" : "scanning");
+      const {blob: scanImage, retake} = await prepareScanPhoto(blob, options?.target)
+        .catch(() => ({blob, retake: false}));
+      if (request !== scanRequest.current) return;
       let result = {objects: []};
       let detectorError;
       if (!compare) {
         try {
           result = await withPhotoTimeout(import("./scan-objects")
-            .then(({scanObjects}) => options ? scanObjects(blob, options) : scanObjects(blob)),
+            .then(({scanObjects}) => options ? scanObjects(scanImage, options) : scanObjects(scanImage)),
             options?.focused ? FOCUSED_SCAN_TIMEOUT_MS : SCAN_TIMEOUT_MS);
         } catch (error) {
           if (!["models_unavailable", "scan_timeout"].includes(error?.code)) throw error;
@@ -289,7 +297,7 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
         const first = result.objects.find(item => item.en !== "person");
         if (first && first.evidence !== "confirmed-crop" && (first.score < .90 || SCENE_OBJECTS.has(first.en))) {
           const detail = await withPhotoTimeout(import("./visual-search")
-            .then(({refinePhotoObject}) => refinePhotoObject(blob, options?.target, first.en)), REFINEMENT_TIMEOUT_MS)
+            .then(({refinePhotoObject}) => refinePhotoObject(scanImage, options?.target, first.en)), REFINEMENT_TIMEOUT_MS)
             .catch(() => null);
           if (request !== scanRequest.current) return;
           if (detail && !result.objects.some(item => item.en === detail.en)) {
@@ -301,8 +309,8 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
         setScanState("comparing");
         const match = await withPhotoTimeout(import("./visual-search")
           .then(({searchPhotoObjects}) => needsConfirmation
-            ? searchPhotoObjects(blob, options.target, {online: false})
-            : searchPhotoObjects(blob, options?.target, {online: compare})),
+            ? searchPhotoObjects(scanImage, options.target, {online: false})
+            : searchPhotoObjects(scanImage, options?.target, {online: compare})),
           compare ? ONLINE_COMPARISON_TIMEOUT_MS : REFINEMENT_TIMEOUT_MS)
           .catch(error => {
             if (compare || error?.code === "scan_timeout" && !result.objects.length && !detectorError) throw error;
@@ -321,7 +329,18 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
           return;
         }
         if (detectorError) throw detectorError;
-        setScanState(compare ? "compareEmpty" : options?.target ? "targetEmpty" : "empty");
+        if (!retake && !compare) {
+          const candidates = await withPhotoTimeout(import("./visual-search")
+            .then(({suggestPhotoObjects}) => suggestPhotoObjects(scanImage, options?.target)), REFINEMENT_TIMEOUT_MS)
+            .catch(() => []);
+          if (request !== scanRequest.current) return;
+          if (candidates.length === 2) {
+            setPhotoResult({...result, objects: candidates});
+            setScanState("chooseObject");
+            return;
+          }
+        }
+        setScanState(retake ? "retake" : compare ? "compareEmpty" : options?.target ? "targetEmpty" : "empty");
         return;
       }
       setPhotoResult(result);
@@ -532,7 +551,7 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
         </Button>)}
       </div>}
     </div> : !cameraHelp && (scanState ? <p role="status" className="translator-scan-status"
-      data-error={!["preparing", "scanning", "comparing", "ready", "compareKept"].includes(scanState)}>
+      data-error={!["preparing", "scanning", "comparing", "ready", "compareKept", "chooseObject"].includes(scanState)}>
       {messages[scanState]}
     </p> : <div className="translator-photo-directions">
       <p>{referenceMode
@@ -553,10 +572,13 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
           style={{left: box.left + "%", top: box.top + "%", width: box.width + "%", height: box.height + "%"}}/>}
       </div>}
       {photoResult && <div className="translator-object-options">
-        <strong>{say("Show the name in", "Ipakita ang pangalan sa")}</strong>
+        <strong>{scanState === "chooseObject" && !active
+          ? say("Which object is in your photo?", "Aling bagay ang nasa larawan mo?")
+          : say("Show the name in", "Ipakita ang pangalan sa")}</strong>
         <div className="translator-scan-actions translator-object-languages" role="group" aria-label={say("Object translation language", "Wika ng salin")}>
-          {["en", "fil"].map(code => <Button key={code} type="button" variant="secondary" disabled={disabled}
-            aria-pressed={target === code} onClick={() => onUse(active || photoResult.objects[0], code)}>
+          {["en", "fil"].map(code => <Button key={code} type="button" variant="secondary"
+            aria-pressed={target === code} disabled={disabled || scanState === "chooseObject" && !active}
+            onClick={() => onUse(active || photoResult.objects[0], code)}>
             {code === "en" ? "English" : "Tagalog"}
           </Button>)}
         </div>
@@ -588,7 +610,11 @@ export function ObjectTranslator({language, target, selected, grade, disabled = 
         onClick={() => scanPhoto(photo.blob, photo.options, photo.compare)}>
         {say("Retry photo", "Suriin ulit ang larawan")}
       </Button>}
-      {["ready", "compareEmpty", "empty", "targetEmpty", "scan_timeout", "models_unavailable"].includes(scanState) &&
+      {scanState === "retake" &&
+        <Button type="button" variant="secondary" icon="camera" disabled={disabled} onClick={openCamera}>
+          {say("Retake photo", "Kunan ulit ng larawan")}
+        </Button>}
+      {["ready", "chooseObject", "compareEmpty", "empty", "targetEmpty", "scan_timeout", "models_unavailable"].includes(scanState) &&
         <Button type="button" variant="secondary" disabled={disabled} onClick={() => scanPhoto(photo.blob, photo.options, true)}>
           {say("Find similar objects online", "Maghanap ng kahawig na bagay online")}
         </Button>}

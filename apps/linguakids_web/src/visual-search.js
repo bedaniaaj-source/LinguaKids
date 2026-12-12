@@ -225,6 +225,18 @@ export async function refinePhotoObject(photo, target, detected) {
   return match ? {en: match.label, fil: objectVocabulary[match.label], score: match.score, box: first.box} : null;
 }
 
+export async function suggestPhotoObjects(photo, target) {
+  const [session, classifier] = await getModel();
+  const crop = await embed(session, photo, target, target ? [.68, .76] : undefined);
+  if (!crop) return [];
+  const [first, second] = rank(crop.features, classifier);
+  const useful = item => item && !["person", "other"].includes(item.label) &&
+    Object.hasOwn(objectVocabulary, item.label);
+  if (!useful(first) || !useful(second) || first.score < .38 || second.score < .18 ||
+      first.score + second.score < .72 || first.score - second.score >= classifier.margin) return [];
+  return [first, second].map(({label}) => ({en: label, fil: objectVocabulary[label], box: crop.box}));
+}
+
 export async function searchPhotoObjects(photo, target, {online = true} = {}) {
   const [session, classifier] = await getModel();
   const foreground = target ? await findThinForeground(session, photo, target, classifier) : null;

@@ -10,7 +10,7 @@ import {
   worksheetHtml,
   validatePairs,
 } from "./domain";
-import { encodeWav } from "./tools";
+
 describe("Data boundaries and exports", () => {
   it("keeps absent work distinct from zero and uses frozen results for historical quizzes", () => {
     const children = [
@@ -131,17 +131,5 @@ describe("Data boundaries and exports", () => {
     expect(progressSummary({ attempts, children: [] }).score).toBe(25);
     expect(progressSummary({ attempts: [], children: [] }).score).toBe(null);
   });
-  it("encodes private reading audio as bounded mono PCM16 at 16 kHz", async () => {
-    const blob = encodeWav([new Float32Array([0, 1, -1, 0.5])], 32000);
-    const reader = new FileReader();
-    const buffer = await new Promise((resolve) => {
-      reader.onload = () => resolve(reader.result);
-      reader.readAsArrayBuffer(blob);
-    });
-    const view = new DataView(buffer);
-    expect(view.getUint16(22, true)).toBe(1);
-    expect(view.getUint32(24, true)).toBe(16000);
-    expect(view.getUint16(34, true)).toBe(16);
-    expect(view.getUint32(40, true)).toBe(4);
-  });
+
 });

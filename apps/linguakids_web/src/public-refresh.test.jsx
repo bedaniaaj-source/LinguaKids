@@ -42,10 +42,19 @@ it.each([
 ])('opens %s with the expected mode and role',async(action,mode,role)=>{
   await mount();
   fireEvent.click(screen.getByRole('button',{name:action,exact:true}));
-  const modeNav=await screen.findByRole('navigation',{name:'Account mode'});
-  const roleNav=screen.getByRole('navigation',{name:'Account role'});
-  expect(within(modeNav).getByRole('link',{name:mode}).getAttribute('aria-current')).toBe('page');
-  expect(within(roleNav).getByRole('link',{name:role}).getAttribute('aria-current')).toBe('page');
+  if (role !== 'Educator') {
+    const modeNav=await screen.findByRole('navigation',{name:'Account mode'});
+    expect(within(modeNav).getByRole('link',{name:mode}).getAttribute('aria-current')).toBe('page');
+  } else {
+    await screen.findByRole('heading',{name:'Welcome back to LinguaKids'});
+    expect(screen.queryByRole('link',{name:'Register'})).toBeNull();
+  }
+  if (mode === 'Log In') {
+    const roleNav=screen.getByRole('navigation',{name:'Account role'});
+    expect(within(roleNav).getByRole('link',{name:role}).getAttribute('aria-current')).toBe('page');
+  } else {
+    expect(screen.queryByRole('navigation',{name:'Account role'})).toBeNull();
+  }
   if(mode==='Register') {
     expect(screen.getByRole('combobox',{name:"Your child's grade"}).options.length).toBe(7);
     expect(screen.getByLabelText('Child’s name')).toBeTruthy();
@@ -95,7 +104,7 @@ it('requires an explicit educator sign-in from the landing page with an existing
   fireEvent.change(email,{target:{value:'teacher@school.edu.ph'}});
   fireEvent.change(screen.getByLabelText('Password',{exact:true}),{target:{value:'Fixture-password!2'}});
   fireEvent.click(screen.getByRole('button',{name:'Sign In',exact:true}));
-  await screen.findByRole('heading',{name:'Class overview',exact:true});
+  await screen.findByRole('heading',{name:'Educator dashboard',exact:true});
   expect(screen.getByText('Welcome, Ma’am/Sir Teacher Alex!', {exact:true})).toBeTruthy();
   expect(signIn).toHaveBeenCalledExactlyOnceWith('teacher@school.edu.ph','Fixture-password!2','educator');
 });

@@ -4,6 +4,7 @@ import { MaterialReader } from './reader';
 import { shuffledLetters, supportsWordGarden } from './word-garden';
 import App from './App';
 import { checkStoryParts } from './adventure/mission-test-reading';
+import { missionPracticeRounds } from './adventure/MissionPractice';
 import { createPreviewRepository } from './preview';
 
 const material = {id:'garden',kind:'game',title:'Our garden words',grade_level:1,body:{pairs:[{en:'book',fil:'aklat'},{en:'sun',fil:'araw'}]}};
@@ -98,6 +99,26 @@ it('opens Word Garden as the current assigned mission task and saves only after 
     await repository.studentRpc('student_adventure_complete',{p_step_id:step.id,p_revision:state.adventure.revision,p_submission_id:'fixture-prior-'+i,p_answers:answers},token);
   }
   const submit=vi.spyOn(repository,'studentRpc');
+  async function finishMissionGame(pairs) {
+    const state=await repository.studentRpc('student_adventure_state',{},token);
+    const mission=state.adventure.stages.find(stage=>stage.steps.some(step=>step.id===state.adventure.current_step_id));
+    const step=mission.steps.find(item=>item.id===state.adventure.current_step_id);
+    const material=state.materials.find(item=>item.id===step.material_id);
+    const rounds=missionPracticeRounds({material,step,mission,materials:state.materials,pairs,language:'en'});
+    const extra=screen.getByRole('button',{name:'Extra practice',exact:true});
+    expect(extra.disabled).toBe(false);
+    fireEvent.click(extra);
+    for (const [index,round] of rounds.entries()) {
+      const group=screen.getByRole('group',{name:'Choose a word'});
+      for (const answer of round.correct) {
+        const label=round.choices.find(choice=>choice.index===answer).label;
+        const button=within(group).getAllByRole('button',{name:label,exact:true}).find(option=>!option.disabled);
+        fireEvent.click(button);
+      }
+      expect(submit.mock.calls.filter(([name])=>name==='student_adventure_complete')).toHaveLength(step.mode==='word-builder'?0:1);
+      fireEvent.click(screen.getByRole('button',{name:index===rounds.length-1?'Finish activity':'Next practice'}));
+    }
+  }
   window.history.replaceState(null,'','/#/workspace/students');
   render(<App repository={repository}/>);
   fireEvent.click((await screen.findAllByRole('button',{name:'Continue assigned mission',exact:true}))[0]);
@@ -113,7 +134,7 @@ it('opens Word Garden as the current assigned mission task and saves only after 
     if(index)fireEvent.click(screen.getByRole('button',{name:'Next word'}));
     checkWord(word);
   }
-  fireEvent.click(screen.getByRole('button',{name:'Finish activity'}));
+  await finishMissionGame([{en:'cap',fil:'sumbrero'},{en:'map',fil:'mapa'}]);
   await waitFor(()=>expect(submit.mock.calls.some(([name])=>name==='student_adventure_complete')).toBe(true));
   const calls=submit.mock.calls.filter(([name])=>name==='student_adventure_complete');
   expect(calls).toHaveLength(1);
@@ -123,10 +144,10 @@ it('opens Word Garden as the current assigned mission task and saves only after 
   expect(screen.queryByRole('button',{name:'cap',exact:true})).toBeNull();
   fireEvent.click(screen.getByRole('button',{name:'supot',exact:true}));
   fireEvent.click(screen.getByRole('button',{name:'bag',exact:true}));
-  expect(screen.getByRole('button',{name:'Finish activity'}).disabled).toBe(true);
+  expect(screen.getByRole('button',{name:'Extra practice'}).disabled).toBe(true);
   fireEvent.click(screen.getByRole('button',{name:'pusa',exact:true}));
   fireEvent.click(screen.getByRole('button',{name:'cat',exact:true}));
-  fireEvent.click(screen.getByRole('button',{name:'Finish activity'}));
+  await finishMissionGame([{en:'bag',fil:'supot'},{en:'cat',fil:'pusa'}]);
   await waitFor(()=>expect(submit.mock.calls.filter(([name])=>name==='student_adventure_complete')).toHaveLength(2));
   expect(submit.mock.calls.filter(([name])=>name==='student_adventure_complete')[1][1].p_answers)
     .toEqual({bag:'supot',cat:'pusa'});

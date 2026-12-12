@@ -214,6 +214,8 @@ def main():
     write_manifest(args.output / "download-summary.json", {
         "selected": len(selected), "prepared": len(ready), "attempt_failures": dict(failed),
     })
+    if len(ready) < len(selected):
+        raise SystemExit(f"Prepared {len(ready)} of {len(selected)} photos. Run with --resume to retry the remaining downloads.")
 
 
 if __name__ == "__main__":

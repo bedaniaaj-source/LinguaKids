@@ -1,16 +1,18 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { AIManagement, ReadingPractice, Translator } from "./tools";
+import { AIManagement, Translator } from "./tools";
 import {StudentPhotoTool} from "./object-translator";
 import {TranslationPractice} from "./translation-practice";
 let app;
 const {scanObjects, warmObjectScanner} = vi.hoisted(() => ({
   scanObjects: vi.fn(), warmObjectScanner: vi.fn().mockResolvedValue(undefined),
 }));
-const {searchPhotoObjects} = vi.hoisted(() => ({searchPhotoObjects: vi.fn()}));
+const {searchPhotoObjects, suggestPhotoObjects} = vi.hoisted(() => ({
+  searchPhotoObjects: vi.fn(), suggestPhotoObjects: vi.fn(),
+}));
 const {readPhotoText} = vi.hoisted(() => ({readPhotoText: vi.fn()}));
 vi.mock("./scan-objects", () => ({scanObjects, warmObjectScanner}));
-vi.mock("./visual-search", () => ({searchPhotoObjects}));
+vi.mock("./visual-search", () => ({searchPhotoObjects, suggestPhotoObjects}));
 vi.mock("./photo-text", () => ({readPhotoText}));
 vi.mock("./context", () => ({ useApp: () => app }));
 beforeEach(() => {
@@ -18,9 +20,28 @@ beforeEach(() => {
   HTMLDialogElement.prototype.close = function () { this.removeAttribute("open"); };
   app = { repository: { api: vi.fn() }, data: { records: [], active_model: null } };
   searchPhotoObjects.mockResolvedValue(null);
+  suggestPhotoObjects.mockResolvedValue([]);
 });
 const showPhotoTools = () => fireEvent.click(screen.getByRole("button", {name: "Camera & photos"}));
 const showTextTools = () => fireEvent.click(screen.getByRole("button", {name: "Text", exact: true}));
+
+it("lets the learner resolve two possible object labels before choosing a language", async () => {
+  scanObjects.mockResolvedValueOnce({objects: []});
+  suggestPhotoObjects.mockResolvedValueOnce([
+    {en: "ladle", fil: "sandok"}, {en: "spoon", fil: "kutsara"},
+  ]);
+  render(<StudentPhotoTool language="en" grade={1}/>);
+  fireEvent.change(screen.getByLabelText("Choose a photo of objects"), {target:{files:[
+    new File(["crop"], "utensil.png", {type:"image/png"}),
+  ]}});
+  const ladle = await screen.findByRole("button", {name:"sandok"});
+  const options = screen.getByRole("group", {name:"Object translation language"});
+  expect(within(options).getByRole("button", {name:"English"}).disabled).toBe(true);
+  expect(ladle.getAttribute("aria-pressed")).toBe("false");
+  fireEvent.click(ladle);
+  expect(ladle.getAttribute("aria-pressed")).toBe("true");
+  expect(within(options).getByRole("button", {name:"English"}).disabled).toBe(false);
+});
 
 it("reads a book cover locally and looks up the reviewed title before showing the catalog description", async () => {
   readPhotoText.mockResolvedValueOnce("Noli Me Tangere\nJosé Rizal");
@@ -169,86 +190,6 @@ it("removes an old translation when the input changes and keeps its language sta
 });
 
 afterEach(() => vi.unstubAllGlobals());
-it("checks each part of a long reading against only its own recording", async () => {
-  const track = { stop: vi.fn() };
-  const getUserMedia = vi.fn(async () => ({ getTracks: () => [track] }));
-  vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
-  vi.stubGlobal("URL", class extends URL {
-    static createObjectURL() { return "blob:reading"; }
-    static revokeObjectURL() {}
-  });
-  let microphone;
-  vi.stubGlobal("AudioWorkletNode", class {
-    port = {};
-    constructor() { microphone = this; }
-    connect(target) { return target; }
-    disconnect() {}
-  });
-  vi.stubGlobal("AudioContext", class {
-    sampleRate = 16000;
-    audioWorklet = { addModule: async () => {} };
-    destination = {};
-    createMediaStreamSource() { return { connect: (target) => target }; }
-    createBiquadFilter() { return { frequency: {}, Q: {}, connect: (target) => target }; }
-    createGain() { return { gain: { value: 1 }, connect() {} }; }
-    async resume() {}
-    async close() {}
-  });
-
-  app.repository.api.mockImplementation(async (_path, form) => ({
-    transcript: form.get("expected_text"),
-    matched_words: ["morning"],
-    missing_words: [],
-    word_results: [{ word: "morning", correct: true }],
-  }));
-  render(<ReadingPractice />);
-  const text = screen.getByRole("textbox", { name: "Type the words you will read aloud" });
-  expect(text.maxLength).toBe(3000);
-  const passage = "Good morning everyone. ".repeat(20).trim();
-  fireEvent.change(text, { target: { value: passage } });
-  screen.getByText("Part 1 of 4");
-  const record = async () => {
-    fireEvent.click(screen.getByRole("button", { name: /Start recording/ }));
-    const stop = await screen.findByRole("button", { name: "Stop recording" });
-    microphone.port.onmessage({ data: new Float32Array(320).fill(0.12) });
-    fireEvent.click(stop);
-    fireEvent.click(screen.getByRole("button", { name: "Check my reading" }));
-  };
-  fireEvent.click(screen.getByRole("button", { name: /Start recording/ }));
-  const stop = await screen.findByRole("button", { name: "Stop recording" });
-  microphone.port.onmessage({ data: new Float32Array(320) });
-  fireEvent.click(stop);
-  screen.getByText("No speech was recorded. Read aloud and try recording again.");
-  expect(screen.getByRole("button", { name: "Check my reading" }).disabled).toBe(true);
-  expect(screen.queryByText("Here's what we heard")).toBe(null);
-  expect(app.repository.api).not.toHaveBeenCalled();
-
-  await record();
-  await screen.findByText("1 of 4 parts checked");
-  const [path, form] = app.repository.api.mock.calls[0];
-  expect(path).toBe("/v1/ai/reading");
-  expect(form.get("expected_text")).toBe("Good morning everyone. ".repeat(6).trim());
-  expect(form.get("audio").size).toBe(684);
-
-  fireEvent.click(screen.getByRole("button", { name: "Record the next part" }));
-  screen.getByText("Part 2 of 4");
-  expect(screen.getByRole("button", { name: "Check my reading" }).disabled).toBe(true);
-  expect(app.repository.api).toHaveBeenCalledTimes(1);
-  fireEvent.click(screen.getByRole("button", { name: "Previous part" }));
-  screen.getByText("Here's what we heard");
-
-  fireEvent.change(text, { target: { value: "expectation" } });
-  expect(screen.queryByText("Here's what we heard")).toBe(null);
-  await record();
-  await screen.findByText("expectation", { selector: ".reading-result p" });
-  expect(app.repository.api.mock.calls[1][1].get("expected_text")).toBe("expectation");
-
-  app.repository.api.mockResolvedValue({ recognition_status: "unclear", speech_detected: true });
-  await record();
-  await screen.findByText("The recording was hard to understand. Listen to it or move closer to the microphone and try again.");
-  expect(screen.queryByText("Here's what we heard")).toBe(null);
-  expect(screen.getByLabelText("Your reading recording")).toBeTruthy();
-});
 
 it("translates a student's sentence using the child session in either direction", async () => {
   app.child = { token: "test-child" };

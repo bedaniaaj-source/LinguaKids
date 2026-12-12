@@ -1,12 +1,12 @@
 {
   "1": [
-    ["The bell is loud.", "Malakas ang tunog ng kampana.", "Malakas tumunog ang kampana.", "Malakas ang pagtunog ng kampana."],
+    ["The bell is loud.", "Malakas ang tunog ng kampana.", "Malakas tumunog ang kampana.", "Malakas ang pagtunog ng kampana.", "Malakas ang tunog ng batingaw."],
     ["I see a star.", "May nakikita akong bituin.", "Nakikita ko ang isang bituin.", "Nakakakita ako ng bituin."],
     ["My pen is black.", "Itim ang bolpen ko.", "Itim ang aking bolpen.", "Kulay itim ang bolpen ko."],
     ["The child is happy.", "Masaya ang bata.", "Ang bata ay masaya.", "Natutuwa ang bata."],
     ["I drink water.", "Umiinom ako ng tubig.", "Ako ay umiinom ng tubig.", "Tubig ang iniinom ko."],
     ["The rabbit is white.", "Puti ang kuneho.", "Ang kuneho ay puti.", "Kulay puti ang kuneho."],
-    ["My bag is heavy.", "Mabigat ang bag ko.", "Mabigat ang aking bag.", "Ang bag ko ay mabigat."],
+    ["My bag is heavy.", "Mabigat ang bag ko.", "Mabigat ang aking bag.", "Ang bag ko ay mabigat.", "Mabigat ang aking supot."],
     ["There are two eggs.", "May dalawang itlog.", "Mayroong dalawang itlog.", "Dalawa ang itlog na naroon."],
     ["I eat rice.", "Kumakain ako ng kanin.", "Ako ay kumakain ng kanin.", "Kanin ang kinakain ko."],
     ["The window is closed.", "Sarado ang bintana.", "Nakasara ang bintana.", "Ang bintana ay nakasara."],
@@ -40,7 +40,7 @@
     ["We clap our hands.", "Pumapalakpak kami.", "Kami ay pumapalakpak.", "Pinagpapalakpak namin ang aming mga kamay."]
   ],
   "2": [
-    ["My sister puts the cup on the shelf.", "Inilalagay ng kapatid kong babae ang tasa sa estante.", "Nilalagay ng kapatid kong babae sa istante ang tasa.", "Sa estante inilalagay ng kapatid kong babae ang tasa."],
+    ["My sister puts the cup on the shelf.", "Inilalagay ng kapatid kong babae ang tasa sa estante.", "Nilalagay ng kapatid kong babae sa istante ang tasa.", "Sa estante inilalagay ng kapatid kong babae ang tasa.", "Ang tasa ay inilalagay ng kapatid kong babae sa patungan."],
     ["Two ducks swim across the pond.", "Lumalangoy patawid sa lawa ang dalawang pato.", "Dalawang pato ang lumalangoy patawid sa lawa.", "Ang dalawang pato ay lumalangoy patawid sa lawa."],
     ["A brown dog waits by the gate.", "Naghihintay sa tabi ng tarangkahan ang kayumangging aso.", "May kayumangging asong naghihintay sa may geyt.", "Sa tabi ng tarangkahan naghihintay ang kulay kayumangging aso."],
     ["I put the towel next to the soap.", "Inilalagay ko ang tuwalya sa tabi ng sabon.", "Nilalagay ko sa tabi ng sabon ang tuwalya.", "Sa tabi ng sabon ko inilalagay ang tuwalya."],
@@ -50,7 +50,7 @@
     ["We wash the cups after lunch.", "Hinuhugasan namin ang mga tasa pagkatapos ng tanghalian.", "Pagkatapos ng tanghalian, hinuhugasan namin ang mga tasa.", "Naghuhugas kami ng mga tasa matapos mananghalian."],
     ["I can count five yellow pencils.", "Kaya kong magbilang ng limang dilaw na lapis.", "Mabibilang ko ang limang lapis na kulay dilaw.", "Kaya kong bilangin ang limang dilaw na lapis."],
     ["The rabbit eats beside the fence.", "Kumakain ang kuneho sa tabi ng bakod.", "Sa tabi ng bakod kumakain ang kuneho.", "Ang kuneho ay kumakain sa may tabi ng bakod."],
-    ["My sister is reading near the lamp.", "Nagbabasa ang kapatid kong babae malapit sa lampara.", "Malapit sa lampara nagbabasa ang kapatid kong babae.", "Ang kapatid kong babae ay nagbabasa malapit sa ilawan."],
+    ["My sister is reading near the lamp.", "Nagbabasa ang kapatid kong babae malapit sa lampara.", "Malapit sa lampara nagbabasa ang kapatid kong babae.", "Ang kapatid kong babae ay nagbabasa malapit sa ilawan.", "Nagbabasa sa tabi ng ilawan ang kapatid kong babae."],
     ["There are four red apples in the basket.", "May apat na pulang mansanas sa basket.", "Nasa basket ang apat na mansanas na pula.", "Sa basket ay mayroong apat na pulang mansanas."],
     ["We wait inside while it rains.", "Naghihintay kami sa loob habang umuulan.", "Sa loob kami naghihintay habang umuulan.", "Habang bumubuhos ang ulan, naghihintay kami sa loob."],
     ["Dad carries an umbrella to work.", "Nagdadala si Tatay ng payong sa trabaho.", "Si Tatay ay may dalang payong papuntang trabaho.", "May dalang payong si Tatay sa pagpasok niya sa trabaho."],
@@ -81,7 +81,7 @@
   ],
   "3": [
     ["Nico packed his lunch before he left.", "Inimpake ni Nico ang tanghalian niya bago siya umalis.", "Bago umalis si Nico, inihanda muna niya ang baon niyang tanghalian.", "Inilagay ni Nico sa lalagyan ang kanyang tanghalian bago umalis."],
-    ["The plants wilted because the soil was dry.", "Nalanta ang mga halaman dahil tuyo ang lupa.", "Dahil tuyo ang lupa, nalanta ang mga halaman.", "Nalanta ang mga halaman kasi tuyo ang lupa."],
+    ["The plants wilted because the soil was dry.", "Nalanta ang mga halaman dahil tuyo ang lupa.", "Dahil tuyo ang lupa, nalanta ang mga halaman.", "Nalanta ang mga halaman kasi tuyo ang lupa.", "Tuyo ang lupa kaya nalanta ang mga halaman."],
     ["After the bell rang, we went back to class.", "Pagkatapos tumunog ang kampana, bumalik kami sa klase.", "Bumalik kami sa klase matapos tumunog ang kampana.", "Nang tumunog na ang kampana, bumalik kami sa klase."],
     ["I borrowed a book, but I did not read it yet.", "Humiram ako ng aklat, pero hindi ko pa ito binabasa.", "Nanghiram ako ng libro, ngunit hindi ko pa ito nababasa.", "May hiniram akong aklat, pero hindi ko pa iyon nababasa."],
     ["Tess closed the window because the wind was strong.", "Isinara ni Tess ang bintana dahil malakas ang hangin.", "Dahil malakas ang hangin, sinara ni Tess ang bintana.", "Isinara ni Tess ang bintana kasi malakas ang ihip ng hangin."],
@@ -104,7 +104,7 @@
     ["Lino brought one sharp pencil and two erasers.", "Nagdala si Lino ng isang matulis na lapis at dalawang pambura.", "Isang matulis na lapis at dalawang pambura ang dinala ni Lino.", "May dalang isang matulis na lapis at dalawang pambura si Lino."],
     ["The soup cooled while we set the table.", "Lumamig ang sabaw habang inaayos namin ang mesa.", "Habang naghahanda kami ng mesa, lumamig ang sopas.", "Lumamig ang sopas habang inihahanda namin ang mesa."],
     ["The book beside mine belongs to Eli.", "Kay Eli ang aklat na nasa tabi ng akin.", "Pag-aari ni Eli ang librong nasa tabi ng libro ko.", "Ang aklat sa tabi ng akin ay kay Eli."],
-    ["Dad turned off the light before going out.", "Pinatay ni Tatay ang ilaw bago lumabas.", "Bago lumabas si Tatay, pinatay muna niya ang ilaw.", "Isinara ni Tatay ang ilaw bago siya lumabas."],
+    ["Dad turned off the light before going out.", "Pinatay ni Tatay ang ilaw bago lumabas.", "Bago lumabas si Tatay, pinatay muna niya ang ilaw.", "Isinara ni Tatay ang ilaw bago siya lumabas.", "Pinatay muna ni Papa ang ilaw bago siya lumabas."],
     ["We went around the puddle to keep our feet dry.", "Umiwas kami sa lusak para hindi mabasa ang aming mga paa.", "Umikot kami sa paligid ng lusak upang manatiling tuyo ang mga paa namin.", "Para hindi mabasa ang mga paa namin, umiwas kami sa lusak."],
     ["The old clock still works.", "Gumagana pa rin ang lumang orasan.", "Ang lumang relo ay gumagana pa rin.", "Umaandar pa rin ang lumang orasan."],
     ["May I use your ruler for a moment?", "Puwede ko bang gamitin sandali ang ruler mo?", "Maaari ko bang gamitin ang panukat mo nang saglit?", "Puwede ko bang gamitin saglit ang iyong ruler?"],
@@ -121,7 +121,7 @@
   ],
   "4": [
     ["The group used both sides of each sheet to save paper.", "Ginamit ng grupo ang magkabilang panig ng bawat papel para makatipid.", "Para makatipid ng papel, sinulatan ng pangkat ang magkabilang mukha ng bawat pahina.", "Upang makatipid sa papel, ginamit ng pangkat ang harap at likod ng bawat piraso."],
-    ["Although Sam is young, she can explain the rules clearly.", "Bagaman bata pa si Sam, kaya niyang ipaliwanag nang malinaw ang mga tuntunin.", "Kahit bata pa si Sam, malinaw niyang naipapaliwanag ang mga patakaran.", "Kaya ni Sam na linawin ang mga alituntunin kahit bata pa siya."],
+    ["Although Sam is young, she can explain the rules clearly.", "Bagaman bata pa si Sam, kaya niyang ipaliwanag nang malinaw ang mga tuntunin.", "Kahit bata pa si Sam, malinaw niyang naipapaliwanag ang mga patakaran.", "Kaya ni Sam na linawin ang mga alituntunin kahit bata pa siya.", "Kayang ipaliwanag ni Sam nang malinaw ang mga alituntunin kahit bata pa siya."],
     ["The team asked questions before choosing a plan.", "Nagtanong ang pangkat bago pumili ng plano.", "Bago pumili ng plano, nagtanong muna ang grupo.", "Nagbigay muna ng mga tanong ang grupo bago pumili ng plano."],
     ["We watered the garden except for the plants that were still wet.", "Diniligan namin ang hardin maliban sa mga halamang basa pa.", "Maliban sa mga halamang basa pa, diniligan namin ang hardin.", "Nagdidilig kami sa hardin pero nilaktawan namin ang mga halamang basa pa."],
     ["If the box is too heavy, split the load in two.", "Kung masyadong mabigat ang kahon, hatiin sa dalawa ang karga.", "Hatiin mo sa dalawa ang laman kung sobrang bigat ng kahon.", "Kapag masyadong mabigat ang kahon, paghatiin ang dalahin sa dalawang bahagi."],
@@ -160,7 +160,7 @@
     ["The glass looks empty, but there is a little water at the bottom.", "Mukhang walang laman ang baso, pero may kaunting tubig sa ilalim.", "Mukhang walang laman ang baso, subalit may kaunting tubig sa pinakailalim.", "Parang walang laman ang baso, ngunit may kaunting tubig sa ilalim nito."]
   ],
   "5": [
-    ["The residents cleaned the canal before the next heavy rain.", "Nilinis ng mga residente ang kanal bago ang susunod na malakas na ulan.", "Bago ang panibagong malakas na ulan, nilinis ng mga naninirahan ang kanal.", "Nilinis ng mga nakatira roon ang kanal bago muling umulan nang malakas."],
+    ["The residents cleaned the canal before the next heavy rain.", "Nilinis ng mga residente ang kanal bago ang susunod na malakas na ulan.", "Bago ang panibagong malakas na ulan, nilinis ng mga naninirahan ang kanal.", "Nilinis ng mga nakatira roon ang kanal bago muling umulan nang malakas.", "Bago muling bumuhos ang malakas na ulan, nilinis ng mga residente ang kanal."],
     ["If everyone brings a reusable bottle, the class will use less plastic.", "Kung magdadala ang lahat ng boteng magagamit muli, mas kaunting plastik ang gagamitin ng klase.", "Kapag may dalang boteng magagamit ulit ang lahat, mababawasan ang plastik na gagamitin ng klase.", "Mababawasan ang paggamit ng plastik ng klase kung bawat isa ay magdadala ng boteng puwedeng gamitin muli."],
     ["The chart shows that the plants grew faster in the sunny area.", "Ipinakikita ng tsart na mas mabilis tumubo ang mga halaman sa lugar na naaabot ng araw.", "Ipinapakita sa tsart na mas mabilis lumaki ang mga halaman sa maaraw na lugar.", "Ayon sa tsart, mas mabilis ang paglaki ng mga halaman sa bahaging nasisinagan ng araw."],
     ["Although the survey was short, each question had a clear purpose.", "Bagaman maikli ang sarbey, malinaw ang layunin ng bawat tanong.", "Maikli man ang survey, may malinaw na layunin ang bawat tanong.", "Kahit maikli ang sarbey, malinaw kung para saan ang bawat tanong."],
@@ -200,8 +200,8 @@
     ["As the sun set, the shadow stretched across the yard.", "Habang lumulubog ang araw, humaba ang anino sa bakuran.", "Papalubog ang araw nang humaba ang anino at umabot sa kabilang bahagi ng bakuran.", "Habang papalubog ang araw, umunat ang anino sa buong bakuran."]
   ],
   "6": [
-    ["The chart records how many families visited each week.", "Itinatala sa tsart kung ilang pamilya ang bumisita bawat linggo.", "Makikita sa tsart ang bilang ng mga pamilyang bumisita kada linggo."],
-    ["The conclusion changed after the group examined a second sample.", "Nagbago ang konklusyon matapos suriin ng pangkat ang ikalawang sampol.", "Matapos tingnan ng grupo ang pangalawang halimbawa, nagbago ang kanilang konklusyon."],
+    ["The chart records how many families visited each week.", "Itinatala sa tsart kung ilang pamilya ang bumisita bawat linggo.", "Makikita sa tsart ang bilang ng mga pamilyang bumisita kada linggo.", "Nakatala sa tsart kung ilang pamilya ang dumalaw tuwing linggo."],
+    ["The conclusion changed after the group examined a second sample.", "Nagbago ang konklusyon matapos suriin ng pangkat ang ikalawang sampol.", "Matapos tingnan ng grupo ang pangalawang halimbawa, nagbago ang kanilang konklusyon.", "Nag-iba ang konklusyon pagkasuri ng grupo sa pangalawang sampol."],
     ["The speaker compared the two routes before recommending one.", "Pinaghambing ng tagapagsalita ang dalawang ruta bago irekomenda ang isa.", "Bago magmungkahi ng isang daan, inihambing muna ng nagsasalita ang dalawang ruta."],
     ["The article explains why some seeds grow better in shade.", "Ipinaliliwanag ng artikulo kung bakit mas mahusay tumubo ang ilang binhi sa lilim.", "Sinasabi sa artikulo kung bakit mas maganda ang pagtubo ng ilang buto sa malilim na lugar."],
     ["The claim is stronger when it includes a date and a source.", "Mas matibay ang pahayag kung may petsa at sanggunian ito.", "Lumalakas ang pahayag kapag kasama rito ang petsa at pinagmulan."],

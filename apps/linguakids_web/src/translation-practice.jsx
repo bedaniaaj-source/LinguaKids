@@ -133,6 +133,7 @@ function SentencePractice({exercise, language, position, onSave}) {
     {result && showExample && <div className="translation-practice-example">
       <strong>{say("Example in Filipino", "Halimbawang salin sa Filipino")}</strong>
       <p lang="fil">{exercise.reference}</p>
+      {exercise.contextNote && <p>{say(...exercise.contextNote)}</p>}
       <ListenButton text={exercise.reference} language="fil" reading className="button secondary">
         {say("Listen to the example", "Pakinggan ang halimbawa")}
       </ListenButton>

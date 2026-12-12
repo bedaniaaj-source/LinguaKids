@@ -25,7 +25,9 @@ PROMPT = (
     'return {"english":null,"filipino":null}. Otherwise return a JSON object with '
     'keys "english" and "filipino", each containing only the short common object name. '
     'Prefer singular names. Name the object rather than its material. For example, '
-    'a drinking glass is "drinking glass" in English and "baso" in Filipino.'
+    'a drinking glass is "drinking glass" and "baso"; a deep serving spoon is "ladle" and "sandok"; '
+    'a broom with visible stiff palm ribs or twigs is "twig broom" and "walis tingting". '
+    'Use "broom" and "walis" when the broom type is unclear.'
 )
 
 

@@ -53,25 +53,17 @@ it('does not add story recording controls to lessons',()=>{
  render(<MaterialReader material={{...story,kind:'lesson'}} onClose={()=>{}}/>);
  expect(screen.queryByRole('button',{name:'Practice reading this story'})).toBeNull();
 });
-it('keeps a long story in short visible recording parts instead of repeating the full page',()=>{
+it('keeps a long story readable in both languages without requiring a recording',()=>{
  const longText='We read a wonderful story together in our classroom. '.repeat(12).trim();
  render(<MaterialReader material={{...story,body:{pages:[{english:longText,filipino:'Mahabang kuwento.'}]}}} onClose={()=>{}}/>);
- fireEvent.click(screen.getByRole('button',{name:'Practice reading this story'}));
- const text=screen.getByRole('textbox',{name:'Story words to read'});
- expect(text.value.length).toBeLessThanOrEqual(72);
- expect(text.value.split(/\s+/).length).toBeLessThanOrEqual(8);
- expect(screen.getByRole('combobox',{name:'Reading language'}).value).toBe('en');
- expect(document.querySelector('.story-art')).toBeNull();
- expect(document.querySelector('.bilingual')).toBeNull();
- const previous=text.value;
- fireEvent.click(screen.getByRole('button',{name:'Next part',exact:true}));
- expect(text.value).not.toBe(previous);
- expect(screen.getByRole('button',{name:'Check my reading'}).disabled).toBe(true);
+ expect(screen.getByText(longText)).toBeTruthy();
+ fireEvent.change(screen.getByRole('combobox',{name:'Reading language'}),{target:{value:'fil'}});
+ expect(screen.getByText('Mahabang kuwento.')).toBeTruthy();
+ expect(screen.queryByRole('button',{name:/record|check my reading/i})).toBeNull();
+ expect(app.repository.api).not.toHaveBeenCalled();
 });
-it('shows one stop-reading control when practice is open',()=>{
+it('shows one stop-reading control during read-aloud',()=>{
  speechStatus='playing';
  render(<MaterialReader material={story} onClose={()=>{}}/>);
- expect(screen.getAllByRole('button',{name:'Stop reading',exact:true})).toHaveLength(1);
- fireEvent.click(screen.getByRole('button',{name:'Practice reading this story'}));
  expect(screen.getAllByRole('button',{name:'Stop reading',exact:true})).toHaveLength(1);
 });

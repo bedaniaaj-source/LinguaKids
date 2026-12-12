@@ -129,22 +129,18 @@ describe("Connected repository", () => {
       expect.anything(),
     );
   });
-  it("does not request an administrator role in public registration metadata", async () => {
+  it("only forwards parent enrollment metadata during public registration", async () => {
     await createRepository(config).register({
-      name: "Teacher",
-      email: " a@school.edu.ph ",
-      password: "Fixture-password!2",
-      signup_role: "educator",
-      grade_levels: [1], invitation_code: "a".repeat(64),
-      role: "administrator",
+      name: "Parent", email: " a@school.edu.ph ", password: "Fixture-password!2",
+      signup_role: "parent", grade_levels: [1], student_name: "Sample Learner",
+      invitation_code: "legacy-invite", role: "administrator", teacher_approved_by: "forged",
     });
     const [body] = mock.client.auth.signUp.mock.calls[0];
     expect(body.email).toBe("a@school.edu.ph");
     expect(body.options.data).toEqual({
-      name: "Teacher",
-      signup_role: "educator",
-      grade_levels: [1],
+      name: "Parent", signup_role: "parent", grade_levels: [1], student_name: "Sample Learner",
     });
+    expect(mock.client.rpc).not.toHaveBeenCalledWith("teacher_invitation_valid", expect.anything());
   });
   it("keeps existing classroom aliases out of educator registration", () => {
     const repo = createRepository(config);
@@ -196,41 +192,32 @@ it('rejects placeholder inboxes before any signup or reset request',()=>{
   expect(mock.client.auth.resetPasswordForEmail).not.toHaveBeenCalled();
 });
 
-it('sends two distinct teacher signups for the same grade to Auth',async()=>{
-  const repo=createRepository(config);
-  for (const email of ['teacher@school.edu.ph', 'another@school.edu.ph']) {
-    await repo.register({name:'Teacher',email,signup_role:'educator',password:'Fixture-password!2',grade_levels:[1]});
-    expect(mock.client.auth.signUp).toHaveBeenLastCalledWith(expect.objectContaining({
-      email, options:expect.objectContaining({data:expect.objectContaining({grade_levels:[1]})}),
-    }));
-  }
-  expect(mock.client.auth.signUp).toHaveBeenCalledTimes(2);
-  expect(mock.client.from).not.toHaveBeenCalledWith('educator_grade_availability');
-});
-
-it('requires exactly one supported grade before sending a teacher signup',()=>{
-  const repo=createRepository(config);
-  for (const grade_levels of [[],[1,2],[7],[1.5],['Other']]) {
-    expect(()=>repo.register({email:'teacher@school.edu.ph',signup_role:'educator',grade_levels})).toThrow(/Choose a grade/);
-  }
-  expect(mock.client.auth.signUp).not.toHaveBeenCalled();
-});
-
-it('registers directly without calling invitation validation or forwarding approval metadata',async()=>{
- const repo=createRepository(config);
- await repo.register({name:'Teacher',email:'teacher@school.edu.ph',password:'Fixture-password!2',signup_role:'educator',grade_levels:[1],invitation_code:'legacy-code',role:'administrator',teacher_approved_by:'forged'});
- expect(mock.client.rpc).not.toHaveBeenCalledWith('teacher_invitation_valid',expect.anything());
- expect(mock.client.auth.signUp).toHaveBeenCalledWith({email:'teacher@school.edu.ph',password:'Fixture-password!2',options:{emailRedirectTo:window.location.origin,data:{name:'Teacher',signup_role:'educator',grade_levels:[1]}}});
-});
-
-it("registers without a school while rejecting weak passwords and misleading duplicate success", async () => {
+it("rejects public educator and administrator registration before contacting Auth", () => {
   const repo = createRepository(config);
-  const fields = { name: "Teacher", email: "teacher@school.edu.ph", signup_role: "educator", password: "Fixture-password!2", grade_levels: [6] };
-  expect(() => repo.register({ ...fields, signup_role: "administrator" })).toThrow(/Parent or Educator/);
-  expect(() => repo.register({ ...fields, password: "letters-only" })).toThrow(/uppercase and lowercase/);
+  for (const signup_role of ["educator", "administrator"]) {
+    expect(() => repo.register({email:"a@school.edu.ph", signup_role, grade_levels:[1]}))
+      .toThrow(/Registration is open to parents and guardians/);
+  }
   expect(mock.client.auth.signUp).not.toHaveBeenCalled();
-  mock.client.auth.signUp.mockResolvedValueOnce({ data: { user: { identities: [] } } });
-  await expect(repo.register(fields)).resolves.toEqual({ confirmationRequested: false });
+});
+
+it("requires one supported grade and a learner name before sending parent signup", () => {
+  const repo = createRepository(config);
+  const fields = {email:"parent@school.edu.ph", signup_role:"parent", student_name:"Sample Learner"};
+  for (const grade_levels of [[], [1,2], [7], [1.5], ["Other"]]) {
+    expect(() => repo.register({...fields, grade_levels})).toThrow(/grade/i);
+  }
+  expect(() => repo.register({...fields, grade_levels:[1], student_name:""})).toThrow(/name/i);
+  expect(mock.client.auth.signUp).not.toHaveBeenCalled();
+});
+
+it("registers a parent without a school and does not claim confirmation for duplicates", async () => {
+  const repo = createRepository(config);
+  const fields = {name:"Parent", email:"parent@school.edu.ph", signup_role:"parent", password:"Fixture-password!2", grade_levels:[6], student_name:"Sample Learner"};
+  expect(() => repo.register({...fields, password:"letters-only"})).toThrow(/uppercase and lowercase/);
+  expect(mock.client.auth.signUp).not.toHaveBeenCalled();
+  mock.client.auth.signUp.mockResolvedValueOnce({data:{user:{identities:[]}}});
+  await expect(repo.register(fields)).resolves.toEqual({confirmationRequested:false});
 });
 
 it("does not open a workspace for an unverified login", async () => {

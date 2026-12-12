@@ -42,12 +42,12 @@ async function mount(section = "home", role = "educator") {
 }
 it("opens connected teacher records and filters classroom metrics by grade", async () => {
   await mount();
-  await screen.findByRole("heading", { name: "Class overview" });
+  await screen.findByRole("heading", { name: "Educator dashboard" });
   expect(
     screen
-      .getByRole("link", { name: "Students & missions" })
+      .getByRole("link", { name: /Student roster/ })
       .getAttribute("href"),
-  ).toBe("#/workspace/students");
+  ).toBe("#/workspace/students?profile=active");
   expect(
     screen.getByRole("link", { name: "Arrange grade missions" }).getAttribute("href"),
   ).toBe("#/workspace/journey?view=levels");
@@ -213,6 +213,8 @@ it("removes a local download without changing or deleting the shared material", 
   const saved = within(savedHeading.closest("article"));
   fireEvent.click(saved.getByRole("button", { name: /More actions/ }));
   fireEvent.click(saved.getByRole("button", { name: "Remove download" }));
+  const confirmation = await screen.findByRole("dialog", {name:"Remove this download?"});
+  fireEvent.click(within(confirmation).getByRole("button", {name:"Remove download"}));
   await screen.findByRole("heading", {
     name: "No saved downloads yet",
   });
@@ -361,12 +363,13 @@ it("suspends and reactivates educators through the installed audited RPC with a 
     ["Reactivate", "active", "Fixture review completed"],
   ]) {
     fireEvent.click(await screen.findByRole("button", { name: label, exact: true }));
-    const dialog = screen.getByRole("dialog");
-    expect(within(dialog).getByRole("textbox", { name: "Reason" }).required).toBe(true);
-    fireEvent.change(within(dialog).getByRole("textbox", { name: "Reason" }), {
+    const dialog = await screen.findByRole("dialog", {name:`${label} educator`});
+    const input = within(dialog).getByRole("textbox");
+    expect(input.required).toBe(true);
+    fireEvent.input(input, {
       target: { value: reason },
     });
-    fireEvent.submit(within(dialog).getByRole("button", { name: "Confirm account status" }).closest("form"));
+    fireEvent.click(within(dialog).getByRole("button", { name: `${label} educator` }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBe(null));
     expect(rpc).toHaveBeenLastCalledWith("admin_update_educator", {
       p_id: "preview-educator", p_status: status, p_reason: reason,

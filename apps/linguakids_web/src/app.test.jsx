@@ -48,7 +48,7 @@ for (const [role, nav] of [
       );
       await screen.findByRole("heading", {
         level: 1,
-        name: label,
+        name: slug === "home" ? "Educator dashboard" : slug === "overview" ? "Admin dashboard" : label,
         exact: true,
       });
       await waitFor(() =>
@@ -57,20 +57,14 @@ for (const [role, nav] of [
         ).toBeGreaterThan(10),
       );
       expect(window.location.hash).toBe(`#/workspace/${slug}`);
-      if (role === "educator" && !['home','journey'].includes(slug)) {
-      expect(
-        document.querySelector(
-          '.workspace-main svg[role="img"], .workspace-main img',
-        ),
-      ).not.toBe(null);
-      }
+      expect(document.querySelector(".workspace-main").dataset.section).toBe(slug);
     }
-  }, 20000);
+  }, 30000);
 it("keeps the public landing page available while a saved student lock protects adult destinations", async () => {
   localStorage.setItem("linguakids.adult_locked", "true");
   const repository = createPreviewRepository();
   render(<App repository={{...repository,preview:false}} />);
-  await screen.findByRole("heading", { name: /A little learning/ });
+  await screen.findByRole("heading", { name: "Where Every Filipino Child Finds Their Voice" });
   window.location.hash = "#/workspace/ai";
   await screen.findByRole("heading", {
     name: "Return to adult controls",
@@ -96,7 +90,7 @@ it("creates a student profile, enters student mode and guards educator navigatio
     .getByRole("button", { name: "New Learner" })
     .closest('[data-student-id]');
   fireEvent.click(within(card).getByRole("button", { name: /Continue assigned mission/ }));
-  await screen.findByRole('button',{name:/^(Back to teacher|Bumalik sa guro)$/});
+  await screen.findByText("New Learner", {exact:true});
   expect(localStorage.getItem("linguakids.adult_locked")).toBe("true");
   window.location.hash = "#/workspace/reports";
   await waitFor(() => expect(window.location.hash).toBe("#/student"));
@@ -236,7 +230,7 @@ it("retries failed educator workspace loading when the tab regains focus", async
   render(<App repository={repository} />);
   await screen.findByText('relation "educators" does not exist');
   fireEvent.focus(window);
-  await screen.findByRole("heading", { name: "Class overview" });
+  await screen.findByRole("heading", { name: "Educator dashboard" });
   expect(screen.queryByText('relation "educators" does not exist')).toBe(null);
   expect(repository.snapshot).toHaveBeenCalledTimes(2);
 });

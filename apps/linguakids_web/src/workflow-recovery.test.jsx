@@ -74,11 +74,14 @@ it('paginates educators and combines trimmed search with account status and grad
 it('rejects whitespace suspension reasons and keeps the teacher unchanged when the server rejects a status update',async()=>{
   const repo=await mount('/workspace/educators','administrator',async repo=>{const d=await repo.snapshot();d.educators=[{id:'teacher',role:'educator',name:'Test Teacher',email:'teacher@example.org',status:'active',grade_levels:[1]}];repo.snapshot=async()=>d;});
   const original=repo.rpc;repo.rpc=vi.fn((name,p)=>name==='admin_update_educator'?Promise.reject(new Error('Unable to update account')):original(name,p));
-  fireEvent.click(screen.getByRole('button',{name:'Suspend',exact:true}));const dialog=screen.getByRole('dialog');
-  fireEvent.change(within(dialog).getByRole('textbox',{name:'Reason',exact:true}),{target:{value:'   '}});fireEvent.submit(dialog.querySelector('form'));
+  fireEvent.click(screen.getByRole('button',{name:'Suspend',exact:true}));
+  const dialog=await screen.findByRole('dialog',{name:'Suspend educator'});
+  const reason=within(dialog).getByRole('textbox');
+  const confirm=within(dialog).getByRole('button',{name:'Suspend educator'});
+  fireEvent.input(reason,{target:{value:'   '}});fireEvent.click(confirm);
   await within(dialog).findByText('Enter a reason with at least 3 characters.');expect(repo.rpc).not.toHaveBeenCalled();
-  fireEvent.change(within(dialog).getByRole('textbox',{name:'Reason',exact:true}),{target:{value:'Review access'}});fireEvent.submit(dialog.querySelector('form'));
-  await within(dialog).findByText('Unable to update account');expect(within(dialog).getByRole('textbox',{name:'Reason'}).value).toBe('Review access');
+  fireEvent.input(reason,{target:{value:'Review access'}});fireEvent.click(confirm);
+  await within(dialog).findByText('Unable to update account');expect(reason.value).toBe('Review access');
   expect((await repo.snapshot()).educators[0].status).toBe('active');
 });
 

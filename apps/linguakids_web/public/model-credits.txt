@@ -84,6 +84,10 @@ The updated recognition classifier was fitted with additional Open Images V7
 photos, including labeled flower, candle, lamp, pillow, sandal and bread.
 Image IDs, normalized boxes and split are recorded in
 ml/data/object_recognition_open_images_v7.json. Annotations: Google LLC (CC BY 4.0).
+The 73-class release also incorporates a DINOv2 classifier fitted using 8,000
+additional Open Images V7 crops, with 1,000 separate validation crops and 1,000
+separate test crops. The fitted classifier includes its held-out evaluation.
+The training photos are stored separately from the application.
 
 Everyday object vocabulary
 The secondary DINOv2 classifier uses labeled crops from LVIS, COCO, Open

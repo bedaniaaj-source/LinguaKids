@@ -11,6 +11,7 @@ import { ClassReadingOverview } from './ClassReadingOverview';
 import { DashboardLink } from '../dashboard-cards';
 import { RosterProfileConfirmation, TeacherStudentAccess, useRosterStudentSession } from './TeacherStudentAccess';
 import { ReadingLevels, readingLevelsByStudent, SchoolMissionReport } from './school-mission-report';
+import { quizPercent } from './teacher-progress';
 
 export function useManihalaReadingWorkspace(enabled = true) {
   const { repository, user, data } = useApp();
@@ -69,22 +70,72 @@ export function ManihalaAdviserDirectory() {
 }
 
 const practiceKinds = [
+  ['game', 'Game'],
   ['lesson', 'Lesson'],
   ['story', 'Story'],
-  ['game', 'Game'],
+  ['quiz', 'Quiz'],
 ];
 
-function PupilPracticePreview({ pupil, materials, onClose }) {
+export function recommendedPupilPractice(pupil, materials, attempts) {
+  const currentLevels = new Map();
+  const sortedLevels = [...pupil.levels].sort((a, b) =>
+    String(b.data.assessment_date ?? '').localeCompare(String(a.data.assessment_date ?? '')));
+  for (const {data} of sortedLevels) {
+    if (!currentLevels.has(data.language)) currentLevels.set(data.language, data.reading_profile);
+  }
+  const pupilIds = new Set([pupil.key, pupil.childId].filter(Boolean));
+  const quiz = attempts.filter(attempt => pupilIds.has(attempt.child_id) && attempt.activity_kind === 'quiz' &&
+    quizPercent(attempt) !== null && Number.isFinite(Date.parse(attempt.completed_at)))
+    .sort((a, b) => Date.parse(b.completed_at) - Date.parse(a.completed_at))[0];
+  const scoresNeedPractice = quiz && quizPercent(quiz) < 75;
+  const levels = [...currentLevels.values()];
+  const needsWordPractice = levels.some(level =>
+    /beginner|beginning|emerging|developing|frustration|non[- ]?passer|refresher/i.test(level));
+  const needsGuidedPractice = levels.some(level => /transitioning|instructional|grades? below/i.test(level));
+  const readyForStory = levels.length > 0 && levels.every(level =>
+    /^(reading )?at grade level|^independent|^fluent/i.test(level));
+  const kind = needsWordPractice ? 'game' : needsGuidedPractice || scoresNeedPractice ? 'lesson' :
+    readyForStory ? 'story' : null;
+  const preferred = kind === 'game' ? materials.find(item => item.kind === kind &&
+    /match|word|salita|pares/i.test(item.title)) : undefined;
+  return { suggestion: preferred ?? materials.find(item => item.kind === kind), quiz };
+}
+
+function PupilPracticePreview({ pupil, materials, attempts, onClose }) {
+  const { repository } = useApp();
   const [material, setMaterial] = useState(null);
+  const [classQuizzes, setClassQuizzes] = useState([]);
+  useEffect(() => {
+    let current = true;
+    repository.rpc('manihala_classroom_activity_list').then(result => {
+      if (!current) return;
+      setClassQuizzes((result?.assignments ?? []).filter(row =>
+        row.kind === 'quiz' && Number(row.grade_level) === pupil.grade
+      ).flatMap(row => (row.progress ?? []).filter(attempt => attempt.pupil_id === pupil.key).map(attempt => ({
+        ...attempt, child_id: pupil.key, activity_kind: 'quiz',
+      }))));
+    }).catch(() => {});
+    return () => { current = false; };
+  }, [repository, pupil.grade, pupil.key]);
   const eligible = learningShelf(materials).filter(item =>
     item.grade_level === pupil.grade && item.status === 'published');
+  const {suggestion, quiz} = recommendedPupilPractice(pupil, eligible, [...attempts, ...classQuizzes]);
   const activities = practiceKinds.flatMap(([kind, label]) => {
     const item = eligible.find(entry => entry.kind === kind);
     return item ? [{ item, label }] : [];
   });
   if (material) return <MaterialReader key={material.id} material={material} previewOnly onClose={() => setMaterial(null)}/>;
   return <Modal title={uiText('Practice for {0}', [pupil.nickname])} onClose={onClose}>
-    <p>{uiText('Grade {0} practice · Educator demo preview', [pupil.grade])}</p>
+    <p>{uiText('Grade {0} practice', [pupil.grade])}</p>
+    <ReadingLevels rows={pupil.levels} showMissing/>
+    {quiz && <p>{uiText('Latest scored quiz · {0}%', [Math.round(quizPercent(quiz))])}</p>}
+    {suggestion && <div className="panel stack">
+      <strong>{uiText('Recommended practice')}</strong>
+      <Button type="button" variant="secondary" icon="eye" onClick={() => setMaterial(suggestion)}>
+        {suggestion.title}
+      </Button>
+      <p>{uiText('Preview this recommendation or choose another activity below.')}</p>
+    </div>}
     {activities.length ? <ul className="stack">
       {activities.map(({ item, label }) => <li key={item.id}>
         <Button type="button" variant="secondary" onClick={() => setMaterial(item)}>
@@ -142,7 +193,8 @@ export function TeacherStudentsPage({ renderProfiles }) {
       educatorLayout rosterOnly onPractice={profilesView ? undefined : setPreview}
       onProfile={profilesView ? pupil => { reset(); setProfile(pupil); } : undefined}/>
     {preview && roster.some(child => child.id === preview.key) &&
-      <PupilPracticePreview pupil={preview} materials={data.materials ?? []} onClose={() => setPreview(null)}/>}
+      <PupilPracticePreview pupil={preview} materials={data.materials ?? []} attempts={data.attempts ?? []}
+        onClose={() => setPreview(null)}/>}
     {profilesView && profile && roster.some(child => child.id === profile.key) &&
       <Modal title={profile.nickname} className="educator-class-dialog" onClose={() => { if (!action.busy) setProfile(null); }}>
         {review ? <RosterProfileConfirmation key={review.pupil.id} session={session}/> : <>
@@ -154,6 +206,10 @@ export function TeacherStudentsPage({ renderProfiles }) {
             .map(source => <li key={source}>{source}</li>)}
         </ul>}
         {action.error && <Notice error>{action.error}</Notice>}
+        <Button type="button" variant="secondary" icon="eye" disabled={action.busy}
+          onClick={() => { setPreview(profile); setProfile(null); }}>
+          {uiText('Preview practice')}
+        </Button>
         <Button type="button" icon="graduation" disabled={action.busy}
           onClick={() => void start({ id: profile.key, nickname: profile.nickname })}
         >{uiText(action.busy ? 'Opening student view…' : 'Start student session')}</Button>

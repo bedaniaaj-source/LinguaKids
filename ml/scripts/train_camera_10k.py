@@ -9,6 +9,7 @@ from time import monotonic, sleep
 
 import numpy as np
 import onnxruntime as ort
+from PIL import Image, ImageEnhance, ImageFilter
 from scipy.special import softmax
 from sklearn.linear_model import LogisticRegression
 from threadpoolctl import threadpool_limits
@@ -33,6 +34,26 @@ def unique_rows(rows, excluded=()):
             yield row
 
 
+def augment_photos(rows, output):
+    """Keep each synthetic view in its source photo’s split."""
+    output.mkdir(parents=True, exist_ok=True)
+    for row in rows:
+        seed = int(sha256(photo_id(row).encode()).hexdigest()[:8], 16)
+        if seed % 10 != 0:
+            continue
+        mode = "low-light" if (seed // 10) % 2 == 0 else "blur"
+        source = row["path"]
+        destination = output / f"v1-{seed:08x}-{mode}-{source.name}"
+        if not destination.is_file() or destination.stat().st_size != 224 * 224 * 3:
+            image = Image.frombytes("RGB", (224, 224), source.read_bytes())
+            changed = (ImageEnhance.Brightness(image).enhance(.45) if mode == "low-light" else
+                       image.filter(ImageFilter.GaussianBlur(1.6)))
+            temporary = destination.with_suffix(".tmp")
+            temporary.write_bytes(changed.tobytes())
+            temporary.replace(destination)
+        yield {**row, "path": destination, "augmentation": mode}
+
+
 def encoded(session, rows, cache, model_key):
     if not rows:
         raise ValueError("No photos available for an evaluation split.")
@@ -47,13 +68,27 @@ def encoded(session, rows, cache, model_key):
 
 
 def encode_download(session, dataset, cache, model_key, follow):
-    expected_size = len(json.loads((dataset / "selection.json").read_text(encoding="utf-8")))
+    selection = json.loads((dataset / "selection.json").read_text(encoding="utf-8"))
+    expected = {photo_id(row): (row["label"], row["split"]) for row in selection}
+    expected_size = len(expected)
+    if expected_size != len(selection):
+        raise ValueError("Photo IDs must be unique in the 10K selection.")
     vectors = []
     previous_count = 0
     last_update = monotonic()
     while True:
         rows = read_manifest(dataset)
+        if len(rows) > expected_size:
+            raise ValueError("Prepared photos exceed the saved selection.")
+        if len(rows) < expected_size and not follow:
+            raise ValueError(f"Prepared {len(rows)} of {expected_size} photos. Resume the dataset download first.")
         finished = len(rows) >= expected_size or not follow
+        if finished:
+            prepared = {photo_id(row): (row["label"], row["split"]) for row in rows}
+            if prepared != expected:
+                raise ValueError("Prepared photos or their splits differ from the saved selection.")
+            if any(not row["path"].is_file() or row["path"].stat().st_size != 224 * 224 * 3 for row in rows):
+                raise ValueError("A prepared photo crop is missing or incomplete. Resume the dataset download first.")
         training = [row for row in rows if row["split"] == "train"]
         for start in range(250 * len(vectors), len(training), 250):
             group = training[start:start + 250]
@@ -131,6 +166,7 @@ def main():
     parser.add_argument("--seed", type=Path, action="append", default=[])
     parser.add_argument("--seed-only", action="store_true")
     parser.add_argument("--follow-download", action="store_true")
+    parser.add_argument("--augment", action="store_true", help="Add bounded low-light and blur training variants and report a separate degraded holdout.")
     args = parser.parse_args()
     baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
     known = set(baseline["classes"])
@@ -169,9 +205,13 @@ def main():
     expected_test = np.asarray([row["label"] for row in test])
     expected_regression = np.asarray([row["label"] for row in legacy_test])
     validation_vectors = encoded(session, validation, cache, model_key)
+    learning = np.concatenate([old_vectors, new_vectors])
+    augmented = list(augment_photos(training, args.dataset / "augmented")) if args.augment else []
+    if augmented:
+        learning = np.concatenate([learning, encoded(session, augmented, cache, model_key)])
+        labels.extend(row["label"] for row in augmented)
     artifact, validation_baseline = fit_candidate(
-        np.concatenate([old_vectors, new_vectors]), labels,
-        validation_vectors, expected_validation, baseline,
+        learning, labels, validation_vectors, expected_validation, baseline,
     )
     print("Evaluating the candidate on unseen photos", flush=True)
     test_vectors = encoded(session, test, cache, model_key)
@@ -193,6 +233,16 @@ def main():
             "candidate": report(predictions(regression, artifact), expected_regression, artifact),
         },
     }
+    if args.augment:
+        degraded = list(augment_photos(test, args.dataset / "augmented"))
+        if degraded:
+            degraded_expected = np.asarray([row["label"] for row in degraded])
+            degraded_vectors = encoded(session, degraded, cache, model_key)
+            metrics["augmented_training_views"] = dict(Counter(row["augmentation"] for row in augmented))
+            metrics["degraded_test"] = {
+                "baseline": report(predictions(degraded_vectors, baseline), degraded_expected, baseline),
+                "candidate": report(predictions(degraded_vectors, artifact), degraded_expected, artifact),
+            }
     artifact["evaluation"] = metrics
     (args.dataset / "camera-classifier-candidate.json").write_text(
         json.dumps(artifact, separators=(",", ":")) + "\n", encoding="utf-8",

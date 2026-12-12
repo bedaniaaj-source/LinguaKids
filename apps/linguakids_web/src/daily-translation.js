@@ -6,6 +6,16 @@ export const DAILY_SENTENCES = 10;
 export const SCHOOL_DAY_MS = 86_400_000;
 export const MANILA_OFFSET_MS = 8 * 3_600_000;
 const firstPracticeDay = Date.UTC(2026, 10, 30);
+const contextNotes = {
+  'My bag is heavy.': [
+    '“A light bag” describes weight. In Filipino, that is “magaan na bag.”',
+    'Ang “a light bag” ay tungkol sa timbang. Ang salin nito ay “magaan na bag.”',
+  ],
+  'Dad turned off the light before going out.': [
+    'Here, “light” means “ilaw.” “Turn on the light” is “Buksan ang ilaw.”',
+    'Sa pangungusap na ito, “ilaw” ang “light.” Ang “turn on the light” ay “Buksan ang ilaw.”',
+  ],
+};
 
 const spellingVariants = {
   anunsyo: 'anunsiyo',
@@ -55,7 +65,7 @@ export function practiceDayNumber(day, firstDay) {
 
 export function dailyExercises(grade, day, sequenceStartDay, version = 1) {
   const exercise = ([prompt, reference, ...alternates]) =>
-    ({prompt, reference, alternates, hints: dailyTranslationModel(prompt)?.hints});
+    ({prompt, reference, alternates, hints: dailyTranslationModel(prompt)?.hints, contextNote: contextNotes[prompt]});
   const legacy = [translationExercise(grade), ...bank[grade].map(exercise)];
   const items = version === 2 ? [...legacy, ...expansion[grade].map(exercise)] : legacy;
   const dayNumber = practiceDayNumber(day, sequenceStartDay);
